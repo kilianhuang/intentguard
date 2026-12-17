@@ -465,7 +465,7 @@ def run_cohort4_ablations_and_alrashed(cluster: Cohort4NaturalTimeoutCluster) ->
                             db_calls += 1
                             st1, r1, _ = cluster.execute_ai_query(cand1, timeout_ms=C4_TIMEOUT_MS, session_id=f"{mtag}_{meth}", trace_id=tid)
 
-                        cand1_true_ok = check_4inst(tid, cand1) if st1 == "ok" else False
+                        cand1_for_audit = cand1 if st1 == "ok" else ""
                         if _rem() <= 0:
                             outcome = "WALL_DEADLINE_EXCEEDED"
                         elif st1 == "ok" and llm_calls < MAX_POST_T1_LLM_CALLS and _rem() > 0.4:
@@ -473,32 +473,32 @@ def run_cohort4_ablations_and_alrashed(cluster: Cohort4NaturalTimeoutCluster) ->
                             if meth == "V_RT_Alrashed_PVLDB26":
                                 v_raw = call_llm(mid, [{"role": "system", "content": RT_PROMPT}, {"role": "user", "content": f"DDL:\n{sc.ddl_text}\n\nOriginal User Question:\n{tk['question']}\n\nCandidate SQL:\n{cand1}"}], 320)
                                 v_obj = parse_json_obj(v_raw)
-                                v_accept = bool(v_obj.get("accept", True))
+                                v_accept = bool(v_obj.get("accept", False))
                                 v_diag = str(v_obj.get("diagnosis", "Round-trip intent mismatch"))
                             else:
                                 v_raw = call_llm(mid, [{"role": "system", "content": SE_PROMPT}, {"role": "user", "content": f"DDL:\n{sc.ddl_text}\n\nUser Question:\n{tk['question']}"}], 420)
                                 v_obj = parse_json_obj(v_raw)
                                 setup_s = str(v_obj.get("setup_sql", ""))
                                 exp_sc = v_obj.get("expected_scalar", None)
-                                v_accept = True
-                                v_diag = ""
+                                v_accept = False
+                                v_diag = "Synthetic unit test failed or mismatched expected output."
                                 if setup_s and exp_sc is not None:
                                     try:
                                         s_mem = sqlite3.connect(":memory:")
-                                        s_mem.executescript(re.sub(r"\bBIGINT\b|\bNUMERIC\([^)]+\)|\bTIMESTAMP\b", "TEXT", setup_s, flags=re.I))
-                                        # Adapt basic PG cast syntax if present for toy unit test
+                                        s_mem.executescript(re.sub(r"\bBIGINT\b|\bNUMERIC\([^)]+\)|\bTIMESTAMP(?:\(\d+\))?\b", "TEXT", setup_s, flags=re.I))
                                         c_lite = re.sub(r"::[a-zA-Z0-9_]+", "", cand1)
                                         got_row = s_mem.execute(c_lite).fetchone()
                                         s_mem.close()
                                         got_val = float(got_row[0]) if (got_row and got_row[0] is not None) else 0.0
-                                        if abs(got_val - float(exp_sc)) > 1e-4:
-                                            v_accept = False
+                                        if abs(got_val - float(exp_sc)) <= 1e-4:
+                                            v_accept = True
+                                        else:
                                             v_diag = f"Synthetic unit test mismatch: SQL returned {got_val} vs expected {exp_sc} on toy instance."
-                                    except Exception:
-                                        # Toy harness unparseable -> conservative inconclusive
-                                        v_accept = True
+                                    except Exception as ex_se:
+                                        v_accept = False
+                                        v_diag = f"Synthetic unit test execution failed ({str(ex_se)[:120]}); verify date/join semantics."
 
-                            verif_meta = {"cand1_true_ok": cand1_true_ok, "verifier_accept": v_accept}
+                            verif_meta = {"cand1_sql": cand1_for_audit, "verifier_accept": v_accept}
                             if _rem() <= 0:
                                 outcome = "WALL_DEADLINE_EXCEEDED"
                             elif v_accept:
@@ -524,7 +524,10 @@ def run_cohort4_ablations_and_alrashed(cluster: Cohort4NaturalTimeoutCluster) ->
                         elif st1 == "ok":
                             final_sql = cand1; outcome = "DELIVERED"
 
+                # STOP ONLINE CLOCK STRICTLY BEFORE ANY OFFLINE 4-INSTANCE EVALUATION (`zero gold-scoring leakage in e2e_s!`)
                 e2e_s = round(time.perf_counter() - t_start, 3)
+                if verif_meta.get("cand1_sql") is not None:
+                    verif_meta["cand1_true_ok"] = check_4inst(tid, verif_meta["cand1_sql"]) if verif_meta["cand1_sql"] else False
                 exact_ok = int(outcome == "DELIVERED" and e2e_s <= E2E_WALL_CAP_SEC and check_4inst(tid, final_sql))
                 silent_err = int(outcome == "DELIVERED" and not exact_ok)
                 res_methods[meth] = {
@@ -547,8 +550,13 @@ def run_cohort4_ablations_and_alrashed(cluster: Cohort4NaturalTimeoutCluster) ->
         recs.sort(key=lambda r: r["id"])
 
         n_tot = len(recs)
-        v_m4 = [int(m4_by_id[r["id"]]["exact_4instance_ok"]) for r in recs]
-        m_summary: dict[str, Any] = {}
+        # Re-score saved `M1`, `M2`, `M3 (SQLens)`, and `M4 (IntentGuard)` `final_sql` on the EXACT SAME upgraded `cf1` (with `23:59:59.500000` microsecond shock!)
+        rescored_baselines = {}
+        for bmeth, bmap in [("M2_Diag_Only", m2_by_id), ("M3_Diag_SQLens", m3_by_id), ("M4_Diag_IntentGuard", m4_by_id)]:
+            b_ok = [int(bmap[r["id"]]["outcome"] == "DELIVERED" and bmap[r["id"]]["e2e_sec"] <= E2E_WALL_CAP_SEC and check_4inst(r["id"], bmap[r["id"]]["final_sql"])) for r in recs]
+            rescored_baselines[bmeth] = f"{sum(b_ok)}/{n_tot} ({100*sum(b_ok)/n_tot:.1f}%)"
+        v_m4 = [int(m4_by_id[r["id"]]["outcome"] == "DELIVERED" and m4_by_id[r["id"]]["e2e_sec"] <= E2E_WALL_CAP_SEC and check_4inst(r["id"], m4_by_id[r["id"]]["final_sql"])) for r in recs]
+        m_summary: dict[str, Any] = {"rescored_with_23_59_59_500_shock": rescored_baselines}
         for meth in new_methods:
             vx = [r["methods"][meth]["exact"] for r in recs]
             sw = sum(r["methods"][meth]["silent_wrong"] for r in recs)
@@ -575,7 +583,7 @@ def run_cohort4_ablations_and_alrashed(cluster: Cohort4NaturalTimeoutCluster) ->
                 "median_e2e_s": round(e2es[n_tot // 2], 2),
                 "p95_e2e_s": round(e2es[int(0.95 * (n_tot - 1))], 2),
                 "M4_vs_this_WL": f"{w}W/{l}L",
-                "M4_vs_this_mcnemar_p": round(pv, 6),
+                "M4_vs_this_mcnemar_p": f"{pv:.3e}",
                 **far_info,
             }
         # Also include Non-NYC (`n=39` / `n=22`) breakdown for `M4p_ContractPrompt_NoSymbolicGate` and `S0_StaticRule_NoContract`!
