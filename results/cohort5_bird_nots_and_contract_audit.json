@@ -1,0 +1,119 @@
+{
+  "receipt": {
+    "protocol": "P12 Cohort V: Zero-Timestamp Official BIRD-Dev Multi-Table Multiplicity Timeout Suite (Equal <=3 Calls & <=15s Budget)",
+    "frozen_at_utc": "2026-12-17T11:00:33Z",
+    "sha256_tasks": "673e932a588013a367ed63e3ebc1c50bcbf4f6b0869649ac4a69c033112399ec",
+    "sha256_intent_guard_v4": "726cb725cd86bbd65e7f012afcf23aefc47c9c04bd0b39be78a3770f34401e6c"
+  },
+  "pg16_bird_row_counts": {
+    "fin_account": 4500,
+    "fin_loan": 682,
+    "fin_order": 6471,
+    "fin_trans": 550000,
+    "f1_results": 23657,
+    "f1_pitstops": 6070,
+    "f1_laptimes": 420369
+  },
+  "models": {
+    "gpt41_mini": {
+      "M2_Diag_Only": {
+        "exact": "0/0 (0.0%)",
+        "wilson_ci95": [
+          0.0,
+          79.35
+        ],
+        "silent_wrong": "0/0 (0.0%)",
+        "mean_calls": NaN,
+        "median_e2e_s": NaN
+      },
+      "M3_Diag_SQLens": {
+        "exact": "0/0 (0.0%)",
+        "wilson_ci95": [
+          0.0,
+          79.35
+        ],
+        "silent_wrong": "0/0 (0.0%)",
+        "mean_calls": NaN,
+        "median_e2e_s": NaN
+      },
+      "M4_Diag_IntentGuard": {
+        "exact": "0/0 (0.0%)",
+        "wilson_ci95": [
+          0.0,
+          79.35
+        ],
+        "silent_wrong": "0/0 (0.0%)",
+        "mean_calls": NaN,
+        "median_e2e_s": NaN
+      },
+      "M4_vs_M2_Diag_Only": {
+        "wins": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "exact_mcnemar_p": 1.0
+      },
+      "M4_vs_M3_Diag_SQLens": {
+        "wins": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "exact_mcnemar_p": 1.0
+      }
+    },
+    "gpt41_flagship": {
+      "M2_Diag_Only": {
+        "exact": "9/10 (90.0%)",
+        "wilson_ci95": [
+          59.58,
+          98.21
+        ],
+        "silent_wrong": "1/10 (10.0%)",
+        "mean_calls": 1.3,
+        "median_e2e_s": 7.45
+      },
+      "M3_Diag_SQLens": {
+        "exact": "2/10 (20.0%)",
+        "wilson_ci95": [
+          5.67,
+          50.98
+        ],
+        "silent_wrong": "5/10 (50.0%)",
+        "mean_calls": 3.0,
+        "median_e2e_s": 11.7
+      },
+      "M4_Diag_IntentGuard": {
+        "exact": "8/10 (80.0%)",
+        "wilson_ci95": [
+          49.02,
+          94.33
+        ],
+        "silent_wrong": "2/10 (20.0%)",
+        "mean_calls": 2.1,
+        "median_e2e_s": 8.21
+      },
+      "M4_vs_M2_Diag_Only": {
+        "wins": 0,
+        "losses": 1,
+        "delta_pp": -10.0,
+        "exact_mcnemar_p": 1.0
+      },
+      "M4_vs_M3_Diag_SQLens": {
+        "wins": 6,
+        "losses": 0,
+        "delta_pp": 60.0,
+        "exact_mcnemar_p": 0.03125
+      }
+    }
+  },
+  "contract_compiler_audit": {
+    "Cohort3_WellSpecified_vs_Ambiguous_88": {
+      "ambiguous_recall": "16/16 (100.0%)",
+      "valid_pass_specificity": "72/72 (100.0%)",
+      "false_abstain_on_valid": 0,
+      "false_block_turns_repaired_within_budget": 9
+    },
+    "Cohort4_Contract_Admissibility_On_GoldSQL_59": {
+      "entity_table_exact": "59/59 (100.0%)",
+      "full_contract_admits_gold_sql": "59/59 (100.0%)"
+    }
+  }
+}

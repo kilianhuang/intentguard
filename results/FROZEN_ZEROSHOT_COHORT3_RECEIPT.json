@@ -1,0 +1,9 @@
+{
+  "protocol": "P12 Prospective Zero-Shot Natural-Language 2x2 Blind Benchmark (Oracle SH + Edu/HW/Web + Baseball on PG16)",
+  "frozen_at_utc": "2026-12-17T08:02:44Z",
+  "zero_spoonfed_sql": true,
+  "sha256": {
+    "intent_guard_v3.py": "e8359abab9c5a26b3474b668492a0f651815dfa6e9275862e02adf939dac0147",
+    "zeroshot_cohort3_88.json": "871dd88341ff4c33c9acc328bebc7038daaba377a01a029a47a5572833bfd1f3"
+  }
+}

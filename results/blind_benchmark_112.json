@@ -1,0 +1,2130 @@
+{
+  "schema_version": "p12-blind-abcd-v1",
+  "statement_timeout_ms": 700,
+  "total_pg16_rows": 3815081,
+  "table_row_counts": {
+    "air_bookings": 262788,
+    "air_tickets": 366733,
+    "air_flights": 33121,
+    "air_ticket_flights": 1045726,
+    "air_boarding_passes": 579686,
+    "dlv_hubs": 32,
+    "dlv_stores": 951,
+    "dlv_channels": 40,
+    "dlv_orders": 368999,
+    "dlv_deliveries": 378843,
+    "dlv_payments": 400834,
+    "trf_collisions": 94243,
+    "trf_parties": 186692,
+    "trf_victims": 96393
+  },
+  "n_valid_tasks": 96,
+  "n_timeout_tasks": 80,
+  "n_fast_control_tasks": 16,
+  "n_ambiguous_tasks": 16,
+  "tasks": [
+    {
+      "id": "air_f1_01",
+      "family": "F1_Air_NonSargable_Temporal",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count the exact number of distinct tickets (`ticket_no` in `air_tickets`) that have at least one flight segment in `air_ticket_flights` with `fare_conditions = 'Business'` on a flight in `air_flights` with `departure_airport = 'DME'` scheduled to depart in July 2017 (`scheduled_departure`).",
+      "turn1_sql": "SELECT COUNT(*) FROM air_tickets t WHERE (SELECT COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE STRPOS(tf.ticket_no, t.ticket_no) = 1 AND LOWER(tf.fare_conditions) = 'business' AND f.departure_airport = 'DME' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM') = '2017-07') > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-07-01' AND scheduled_departure < '2017-08-01' AND departure_airport = 'DME') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id WHERE tf.fare_conditions = 'Business'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 714.7,
+      "gold_pg16_ms": 40.1,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "4184"
+        ]
+      ]
+    },
+    {
+      "id": "air_f1_02",
+      "family": "F1_Air_NonSargable_Temporal",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count the exact number of distinct tickets (`ticket_no` in `air_tickets`) that have at least one flight segment in `air_ticket_flights` with `fare_conditions = 'Business'` on a flight in `air_flights` with `departure_airport = 'SVO'` scheduled to depart in July 2017 (`scheduled_departure`).",
+      "turn1_sql": "SELECT COUNT(*) FROM air_tickets t WHERE (SELECT COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE STRPOS(tf.ticket_no, t.ticket_no) = 1 AND LOWER(tf.fare_conditions) = 'business' AND f.departure_airport = 'SVO' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM') = '2017-07') > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-07-01' AND scheduled_departure < '2017-08-01' AND departure_airport = 'SVO') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id WHERE tf.fare_conditions = 'Business'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.9,
+      "gold_pg16_ms": 42.4,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "4555"
+        ]
+      ]
+    },
+    {
+      "id": "air_f1_03",
+      "family": "F1_Air_NonSargable_Temporal",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count the exact number of distinct tickets (`ticket_no` in `air_tickets`) that have at least one flight segment in `air_ticket_flights` with `fare_conditions = 'Business'` on a flight in `air_flights` with `departure_airport = 'LED'` scheduled to depart in August 2017 (`scheduled_departure`).",
+      "turn1_sql": "SELECT COUNT(*) FROM air_tickets t WHERE (SELECT COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE STRPOS(tf.ticket_no, t.ticket_no) = 1 AND LOWER(tf.fare_conditions) = 'business' AND f.departure_airport = 'LED' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM') = '2017-08') > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-08-01' AND scheduled_departure < '2017-09-01' AND departure_airport = 'LED') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id WHERE tf.fare_conditions = 'Business'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.2,
+      "gold_pg16_ms": 40.0,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "5802"
+        ]
+      ]
+    },
+    {
+      "id": "air_f1_04",
+      "family": "F1_Air_NonSargable_Temporal",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count the exact number of distinct tickets (`ticket_no` in `air_tickets`) that have at least one flight segment in `air_ticket_flights` with `fare_conditions = 'Economy'` on a flight in `air_flights` with `departure_airport = 'DME'` scheduled to depart in August 2017 (`scheduled_departure`).",
+      "turn1_sql": "SELECT COUNT(*) FROM air_tickets t WHERE (SELECT COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE STRPOS(tf.ticket_no, t.ticket_no) = 1 AND LOWER(tf.fare_conditions) = 'economy' AND f.departure_airport = 'DME' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM') = '2017-08') > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-08-01' AND scheduled_departure < '2017-09-01' AND departure_airport = 'DME') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id WHERE tf.fare_conditions = 'Economy'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 706.3,
+      "gold_pg16_ms": 190.4,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "80668"
+        ]
+      ]
+    },
+    {
+      "id": "air_f1_05",
+      "family": "F1_Air_NonSargable_Temporal",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count the exact number of distinct tickets (`ticket_no` in `air_tickets`) that have at least one flight segment in `air_ticket_flights` with `fare_conditions = 'Economy'` on a flight in `air_flights` with `departure_airport = 'SVO'` scheduled to depart in July 2017 (`scheduled_departure`).",
+      "turn1_sql": "SELECT COUNT(*) FROM air_tickets t WHERE (SELECT COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE STRPOS(tf.ticket_no, t.ticket_no) = 1 AND LOWER(tf.fare_conditions) = 'economy' AND f.departure_airport = 'SVO' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM') = '2017-07') > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-07-01' AND scheduled_departure < '2017-08-01' AND departure_airport = 'SVO') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id WHERE tf.fare_conditions = 'Economy'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 706.4,
+      "gold_pg16_ms": 96.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "37168"
+        ]
+      ]
+    },
+    {
+      "id": "air_f1_06",
+      "family": "F1_Air_NonSargable_Temporal",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count the exact number of distinct tickets (`ticket_no` in `air_tickets`) that have at least one flight segment in `air_ticket_flights` with `fare_conditions = 'Economy'` on a flight in `air_flights` with `departure_airport = 'LED'` scheduled to depart in July 2017 (`scheduled_departure`).",
+      "turn1_sql": "SELECT COUNT(*) FROM air_tickets t WHERE (SELECT COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE STRPOS(tf.ticket_no, t.ticket_no) = 1 AND LOWER(tf.fare_conditions) = 'economy' AND f.departure_airport = 'LED' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM') = '2017-07') > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-07-01' AND scheduled_departure < '2017-08-01' AND departure_airport = 'LED') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id WHERE tf.fare_conditions = 'Economy'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 708.2,
+      "gold_pg16_ms": 48.2,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "12386"
+        ]
+      ]
+    },
+    {
+      "id": "air_f1_07",
+      "family": "F1_Air_NonSargable_Temporal",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count the exact number of distinct tickets (`ticket_no` in `air_tickets`) that have at least one flight segment in `air_ticket_flights` with `fare_conditions = 'Economy'` on a flight in `air_flights` with `departure_airport = 'VKO'` scheduled to depart in August 2017 (`scheduled_departure`).",
+      "turn1_sql": "SELECT COUNT(*) FROM air_tickets t WHERE (SELECT COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE STRPOS(tf.ticket_no, t.ticket_no) = 1 AND LOWER(tf.fare_conditions) = 'economy' AND f.departure_airport = 'VKO' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM') = '2017-08') > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-08-01' AND scheduled_departure < '2017-09-01' AND departure_airport = 'VKO') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id WHERE tf.fare_conditions = 'Economy'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.3,
+      "gold_pg16_ms": 101.3,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "32978"
+        ]
+      ]
+    },
+    {
+      "id": "air_f1_08",
+      "family": "F1_Air_NonSargable_Temporal",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count the exact number of distinct tickets (`ticket_no` in `air_tickets`) that have at least one flight segment in `air_ticket_flights` with `fare_conditions = 'Comfort'` on a flight in `air_flights` with `departure_airport = 'DME'` scheduled to depart in August 2017 (`scheduled_departure`).",
+      "turn1_sql": "SELECT COUNT(*) FROM air_tickets t WHERE (SELECT COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE STRPOS(tf.ticket_no, t.ticket_no) = 1 AND LOWER(tf.fare_conditions) = 'comfort' AND f.departure_airport = 'DME' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM') = '2017-08') > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-08-01' AND scheduled_departure < '2017-09-01' AND departure_airport = 'DME') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id WHERE tf.fare_conditions = 'Comfort'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.6,
+      "gold_pg16_ms": 29.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "1242"
+        ]
+      ]
+    },
+    {
+      "id": "air_f1_09",
+      "family": "F1_Air_NonSargable_Temporal",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count the exact number of distinct tickets (`ticket_no` in `air_tickets`) that have at least one flight segment in `air_ticket_flights` with `fare_conditions = 'Comfort'` on a flight in `air_flights` with `departure_airport = 'SVO'` scheduled to depart in July 2017 (`scheduled_departure`).",
+      "turn1_sql": "SELECT COUNT(*) FROM air_tickets t WHERE (SELECT COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE STRPOS(tf.ticket_no, t.ticket_no) = 1 AND LOWER(tf.fare_conditions) = 'comfort' AND f.departure_airport = 'SVO' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM') = '2017-07') > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-07-01' AND scheduled_departure < '2017-08-01' AND departure_airport = 'SVO') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id WHERE tf.fare_conditions = 'Comfort'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 707.6,
+      "gold_pg16_ms": 30.1,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "1485"
+        ]
+      ]
+    },
+    {
+      "id": "air_f1_10",
+      "family": "F1_Air_NonSargable_Temporal",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count the exact number of distinct tickets (`ticket_no` in `air_tickets`) that have at least one flight segment in `air_ticket_flights` with `fare_conditions = 'Business'` on a flight in `air_flights` with `departure_airport = 'VKO'` scheduled to depart in August 2017 (`scheduled_departure`).",
+      "turn1_sql": "SELECT COUNT(*) FROM air_tickets t WHERE (SELECT COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE STRPOS(tf.ticket_no, t.ticket_no) = 1 AND LOWER(tf.fare_conditions) = 'business' AND f.departure_airport = 'VKO' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM') = '2017-08') > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-08-01' AND scheduled_departure < '2017-09-01' AND departure_airport = 'VKO') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id WHERE tf.fare_conditions = 'Business'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 707.6,
+      "gold_pg16_ms": 39.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "3757"
+        ]
+      ]
+    },
+    {
+      "id": "air_f1_11",
+      "family": "F1_Air_NonSargable_Temporal",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count the exact number of distinct tickets (`ticket_no` in `air_tickets`) that have at least one flight segment in `air_ticket_flights` with `fare_conditions = 'Economy'` on a flight in `air_flights` with `departure_airport = 'OVB'` scheduled to depart in August 2017 (`scheduled_departure`).",
+      "turn1_sql": "SELECT COUNT(*) FROM air_tickets t WHERE (SELECT COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE STRPOS(tf.ticket_no, t.ticket_no) = 1 AND LOWER(tf.fare_conditions) = 'economy' AND f.departure_airport = 'OVB' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM') = '2017-08') > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-08-01' AND scheduled_departure < '2017-09-01' AND departure_airport = 'OVB') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id WHERE tf.fare_conditions = 'Economy'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 706.4,
+      "gold_pg16_ms": 67.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "22944"
+        ]
+      ]
+    },
+    {
+      "id": "air_f1_12",
+      "family": "F1_Air_NonSargable_Temporal",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count the exact number of distinct tickets (`ticket_no` in `air_tickets`) that have at least one flight segment in `air_ticket_flights` with `fare_conditions = 'Business'` on a flight in `air_flights` with `departure_airport = 'OVB'` scheduled to depart in July 2017 (`scheduled_departure`).",
+      "turn1_sql": "SELECT COUNT(*) FROM air_tickets t WHERE (SELECT COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE STRPOS(tf.ticket_no, t.ticket_no) = 1 AND LOWER(tf.fare_conditions) = 'business' AND f.departure_airport = 'OVB' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM') = '2017-07') > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-07-01' AND scheduled_departure < '2017-08-01' AND departure_airport = 'OVB') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id WHERE tf.fare_conditions = 'Business'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.4,
+      "gold_pg16_ms": 26.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "877"
+        ]
+      ]
+    },
+    {
+      "id": "air_f1_13",
+      "family": "F1_Air_NonSargable_Temporal",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count the exact number of distinct tickets (`ticket_no` in `air_tickets`) that have at least one flight segment in `air_ticket_flights` with `fare_conditions = 'Economy'` on a flight in `air_flights` with `departure_airport = 'SVX'` scheduled to depart in August 2017 (`scheduled_departure`).",
+      "turn1_sql": "SELECT COUNT(*) FROM air_tickets t WHERE (SELECT COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE STRPOS(tf.ticket_no, t.ticket_no) = 1 AND LOWER(tf.fare_conditions) = 'economy' AND f.departure_airport = 'SVX' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM') = '2017-08') > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-08-01' AND scheduled_departure < '2017-09-01' AND departure_airport = 'SVX') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id WHERE tf.fare_conditions = 'Economy'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.7,
+      "gold_pg16_ms": 58.6,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "18121"
+        ]
+      ]
+    },
+    {
+      "id": "air_f1_14",
+      "family": "F1_Air_NonSargable_Temporal",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count the exact number of distinct tickets (`ticket_no` in `air_tickets`) that have at least one flight segment in `air_ticket_flights` with `fare_conditions = 'Economy'` on a flight in `air_flights` with `departure_airport = 'KJA'` scheduled to depart in July 2017 (`scheduled_departure`).",
+      "turn1_sql": "SELECT COUNT(*) FROM air_tickets t WHERE (SELECT COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE STRPOS(tf.ticket_no, t.ticket_no) = 1 AND LOWER(tf.fare_conditions) = 'economy' AND f.departure_airport = 'KJA' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM') = '2017-07') > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-07-01' AND scheduled_departure < '2017-08-01' AND departure_airport = 'KJA') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id WHERE tf.fare_conditions = 'Economy'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.4,
+      "gold_pg16_ms": 31.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "2016"
+        ]
+      ]
+    },
+    {
+      "id": "air_f2_01",
+      "family": "F2_Air_MultiLeg_Booking_Grain",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For bookings in `air_bookings` with `book_date` from July 1, 2017 through July 10, 2017 inclusive, count how many distinct bookings (`book_ref`) have total ticket-segment `amount` in `air_ticket_flights` (joined via `air_tickets`) for `fare_conditions = 'Business'` of at least 80000.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_bookings b WHERE TO_CHAR(b.book_date, 'YYYY-MM-DD') >= '2017-07-01' AND TO_CHAR(b.book_date, 'YYYY-MM-DD') < '2017-07-11' AND (SELECT SUM(tf.amount) FROM air_tickets t JOIN air_ticket_flights tf ON TRIM(t.ticket_no) = TRIM(tf.ticket_no) WHERE TRIM(t.book_ref) = TRIM(b.book_ref) AND tf.fare_conditions = 'Business') >= 80000",
+      "gold_sql": "WITH bk AS (SELECT book_ref FROM air_bookings WHERE book_date >= '2017-07-01' AND book_date < '2017-07-11'), agg AS (SELECT t.book_ref FROM air_tickets t JOIN bk ON t.book_ref = bk.book_ref JOIN air_ticket_flights tf ON t.ticket_no = tf.ticket_no WHERE tf.fare_conditions = 'Business' GROUP BY t.book_ref HAVING SUM(tf.amount) >= 80000) SELECT COUNT(*) FROM agg",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.1,
+      "gold_pg16_ms": 259.9,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "4669"
+        ]
+      ]
+    },
+    {
+      "id": "air_f2_02",
+      "family": "F2_Air_MultiLeg_Booking_Grain",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For bookings in `air_bookings` with `book_date` from July 11, 2017 through July 20, 2017 inclusive, count how many distinct bookings (`book_ref`) have total ticket-segment `amount` in `air_ticket_flights` (joined via `air_tickets`) for `fare_conditions = 'Business'` of at least 100000.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_bookings b WHERE TO_CHAR(b.book_date, 'YYYY-MM-DD') >= '2017-07-11' AND TO_CHAR(b.book_date, 'YYYY-MM-DD') < '2017-07-21' AND (SELECT SUM(tf.amount) FROM air_tickets t JOIN air_ticket_flights tf ON TRIM(t.ticket_no) = TRIM(tf.ticket_no) WHERE TRIM(t.book_ref) = TRIM(b.book_ref) AND tf.fare_conditions = 'Business') >= 100000",
+      "gold_sql": "WITH bk AS (SELECT book_ref FROM air_bookings WHERE book_date >= '2017-07-11' AND book_date < '2017-07-21'), agg AS (SELECT t.book_ref FROM air_tickets t JOIN bk ON t.book_ref = bk.book_ref JOIN air_ticket_flights tf ON t.ticket_no = tf.ticket_no WHERE tf.fare_conditions = 'Business' GROUP BY t.book_ref HAVING SUM(tf.amount) >= 100000) SELECT COUNT(*) FROM agg",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.6,
+      "gold_pg16_ms": 245.9,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "3175"
+        ]
+      ]
+    },
+    {
+      "id": "air_f2_03",
+      "family": "F2_Air_MultiLeg_Booking_Grain",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For bookings in `air_bookings` with `book_date` from July 21, 2017 through July 31, 2017 inclusive, count how many distinct bookings (`book_ref`) have total ticket-segment `amount` in `air_ticket_flights` (joined via `air_tickets`) for `fare_conditions = 'Business'` of at least 120000.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_bookings b WHERE TO_CHAR(b.book_date, 'YYYY-MM-DD') >= '2017-07-21' AND TO_CHAR(b.book_date, 'YYYY-MM-DD') < '2017-08-01' AND (SELECT SUM(tf.amount) FROM air_tickets t JOIN air_ticket_flights tf ON TRIM(t.ticket_no) = TRIM(tf.ticket_no) WHERE TRIM(t.book_ref) = TRIM(b.book_ref) AND tf.fare_conditions = 'Business') >= 120000",
+      "gold_sql": "WITH bk AS (SELECT book_ref FROM air_bookings WHERE book_date >= '2017-07-21' AND book_date < '2017-08-01'), agg AS (SELECT t.book_ref FROM air_tickets t JOIN bk ON t.book_ref = bk.book_ref JOIN air_ticket_flights tf ON t.ticket_no = tf.ticket_no WHERE tf.fare_conditions = 'Business' GROUP BY t.book_ref HAVING SUM(tf.amount) >= 120000) SELECT COUNT(*) FROM agg",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 711.0,
+      "gold_pg16_ms": 255.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "2760"
+        ]
+      ]
+    },
+    {
+      "id": "air_f2_04",
+      "family": "F2_Air_MultiLeg_Booking_Grain",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For bookings in `air_bookings` with `book_date` from August 1, 2017 through August 10, 2017 inclusive, count how many distinct bookings (`book_ref`) have total ticket-segment `amount` in `air_ticket_flights` (joined via `air_tickets`) for `fare_conditions = 'Business'` of at least 90000.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_bookings b WHERE TO_CHAR(b.book_date, 'YYYY-MM-DD') >= '2017-08-01' AND TO_CHAR(b.book_date, 'YYYY-MM-DD') < '2017-08-11' AND (SELECT SUM(tf.amount) FROM air_tickets t JOIN air_ticket_flights tf ON TRIM(t.ticket_no) = TRIM(tf.ticket_no) WHERE TRIM(t.book_ref) = TRIM(b.book_ref) AND tf.fare_conditions = 'Business') >= 90000",
+      "gold_sql": "WITH bk AS (SELECT book_ref FROM air_bookings WHERE book_date >= '2017-08-01' AND book_date < '2017-08-11'), agg AS (SELECT t.book_ref FROM air_tickets t JOIN bk ON t.book_ref = bk.book_ref JOIN air_ticket_flights tf ON t.ticket_no = tf.ticket_no WHERE tf.fare_conditions = 'Business' GROUP BY t.book_ref HAVING SUM(tf.amount) >= 90000) SELECT COUNT(*) FROM agg",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 711.2,
+      "gold_pg16_ms": 245.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "3828"
+        ]
+      ]
+    },
+    {
+      "id": "air_f2_05",
+      "family": "F2_Air_MultiLeg_Booking_Grain",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For bookings in `air_bookings` with `book_date` from July 1, 2017 through July 10, 2017 inclusive, count how many distinct bookings (`book_ref`) have total ticket-segment `amount` in `air_ticket_flights` (joined via `air_tickets`) for `fare_conditions = 'Economy'` of at least 60000.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_bookings b WHERE TO_CHAR(b.book_date, 'YYYY-MM-DD') >= '2017-07-01' AND TO_CHAR(b.book_date, 'YYYY-MM-DD') < '2017-07-11' AND (SELECT SUM(tf.amount) FROM air_tickets t JOIN air_ticket_flights tf ON TRIM(t.ticket_no) = TRIM(tf.ticket_no) WHERE TRIM(t.book_ref) = TRIM(b.book_ref) AND tf.fare_conditions = 'Economy') >= 60000",
+      "gold_sql": "WITH bk AS (SELECT book_ref FROM air_bookings WHERE book_date >= '2017-07-01' AND book_date < '2017-07-11'), agg AS (SELECT t.book_ref FROM air_tickets t JOIN bk ON t.book_ref = bk.book_ref JOIN air_ticket_flights tf ON t.ticket_no = tf.ticket_no WHERE tf.fare_conditions = 'Economy' GROUP BY t.book_ref HAVING SUM(tf.amount) >= 60000) SELECT COUNT(*) FROM agg",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 708.6,
+      "gold_pg16_ms": 578.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "15741"
+        ]
+      ]
+    },
+    {
+      "id": "air_f2_06",
+      "family": "F2_Air_MultiLeg_Booking_Grain",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For bookings in `air_bookings` with `book_date` from July 11, 2017 through July 20, 2017 inclusive, count how many distinct bookings (`book_ref`) have total ticket-segment `amount` in `air_ticket_flights` (joined via `air_tickets`) for `fare_conditions = 'Economy'` of at least 80000.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_bookings b WHERE TO_CHAR(b.book_date, 'YYYY-MM-DD') >= '2017-07-11' AND TO_CHAR(b.book_date, 'YYYY-MM-DD') < '2017-07-21' AND (SELECT SUM(tf.amount) FROM air_tickets t JOIN air_ticket_flights tf ON TRIM(t.ticket_no) = TRIM(tf.ticket_no) WHERE TRIM(t.book_ref) = TRIM(b.book_ref) AND tf.fare_conditions = 'Economy') >= 80000",
+      "gold_sql": "WITH bk AS (SELECT book_ref FROM air_bookings WHERE book_date >= '2017-07-11' AND book_date < '2017-07-21'), agg AS (SELECT t.book_ref FROM air_tickets t JOIN bk ON t.book_ref = bk.book_ref JOIN air_ticket_flights tf ON t.ticket_no = tf.ticket_no WHERE tf.fare_conditions = 'Economy' GROUP BY t.book_ref HAVING SUM(tf.amount) >= 80000) SELECT COUNT(*) FROM agg",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 711.8,
+      "gold_pg16_ms": 574.6,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "11565"
+        ]
+      ]
+    },
+    {
+      "id": "air_f2_07",
+      "family": "F2_Air_MultiLeg_Booking_Grain",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For bookings in `air_bookings` with `book_date` from July 21, 2017 through July 27, 2017 inclusive, count how many distinct bookings (`book_ref`) have total ticket-segment `amount` in `air_ticket_flights` (joined via `air_tickets`) for `fare_conditions = 'Economy'` of at least 100000.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_bookings b WHERE TO_CHAR(b.book_date, 'YYYY-MM-DD') >= '2017-07-21' AND TO_CHAR(b.book_date, 'YYYY-MM-DD') < '2017-07-28' AND (SELECT SUM(tf.amount) FROM air_tickets t JOIN air_ticket_flights tf ON TRIM(t.ticket_no) = TRIM(tf.ticket_no) WHERE TRIM(t.book_ref) = TRIM(b.book_ref) AND tf.fare_conditions = 'Economy') >= 100000",
+      "gold_sql": "WITH bk AS (SELECT book_ref FROM air_bookings WHERE book_date >= '2017-07-21' AND book_date < '2017-07-28'), agg AS (SELECT t.book_ref FROM air_tickets t JOIN bk ON t.book_ref = bk.book_ref JOIN air_ticket_flights tf ON t.ticket_no = tf.ticket_no WHERE tf.fare_conditions = 'Economy' GROUP BY t.book_ref HAVING SUM(tf.amount) >= 100000) SELECT COUNT(*) FROM agg",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 711.2,
+      "gold_pg16_ms": 477.9,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "5397"
+        ]
+      ]
+    },
+    {
+      "id": "air_f2_08",
+      "family": "F2_Air_MultiLeg_Booking_Grain",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For bookings in `air_bookings` with `book_date` from August 1, 2017 through August 7, 2017 inclusive, count how many distinct bookings (`book_ref`) have total ticket-segment `amount` in `air_ticket_flights` (joined via `air_tickets`) for `fare_conditions = 'Economy'` of at least 70000.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_bookings b WHERE TO_CHAR(b.book_date, 'YYYY-MM-DD') >= '2017-08-01' AND TO_CHAR(b.book_date, 'YYYY-MM-DD') < '2017-08-08' AND (SELECT SUM(tf.amount) FROM air_tickets t JOIN air_ticket_flights tf ON TRIM(t.ticket_no) = TRIM(tf.ticket_no) WHERE TRIM(t.book_ref) = TRIM(b.book_ref) AND tf.fare_conditions = 'Economy') >= 70000",
+      "gold_sql": "WITH bk AS (SELECT book_ref FROM air_bookings WHERE book_date >= '2017-08-01' AND book_date < '2017-08-08'), agg AS (SELECT t.book_ref FROM air_tickets t JOIN bk ON t.book_ref = bk.book_ref JOIN air_ticket_flights tf ON t.ticket_no = tf.ticket_no WHERE tf.fare_conditions = 'Economy' GROUP BY t.book_ref HAVING SUM(tf.amount) >= 70000) SELECT COUNT(*) FROM agg",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.5,
+      "gold_pg16_ms": 508.6,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "9541"
+        ]
+      ]
+    },
+    {
+      "id": "air_f2_09",
+      "family": "F2_Air_MultiLeg_Booking_Grain",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For bookings in `air_bookings` with `book_date` from July 1, 2017 through July 15, 2017 inclusive, count how many distinct bookings (`book_ref`) have total ticket-segment `amount` in `air_ticket_flights` (joined via `air_tickets`) for `fare_conditions = 'Comfort'` of at least 40000.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_bookings b WHERE TO_CHAR(b.book_date, 'YYYY-MM-DD') >= '2017-07-01' AND TO_CHAR(b.book_date, 'YYYY-MM-DD') < '2017-07-16' AND (SELECT SUM(tf.amount) FROM air_tickets t JOIN air_ticket_flights tf ON TRIM(t.ticket_no) = TRIM(tf.ticket_no) WHERE TRIM(t.book_ref) = TRIM(b.book_ref) AND tf.fare_conditions = 'Comfort') >= 40000",
+      "gold_sql": "WITH bk AS (SELECT book_ref FROM air_bookings WHERE book_date >= '2017-07-01' AND book_date < '2017-07-16'), agg AS (SELECT t.book_ref FROM air_tickets t JOIN bk ON t.book_ref = bk.book_ref JOIN air_ticket_flights tf ON t.ticket_no = tf.ticket_no WHERE tf.fare_conditions = 'Comfort' GROUP BY t.book_ref HAVING SUM(tf.amount) >= 40000) SELECT COUNT(*) FROM agg",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.0,
+      "gold_pg16_ms": 158.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "2176"
+        ]
+      ]
+    },
+    {
+      "id": "air_f2_10",
+      "family": "F2_Air_MultiLeg_Booking_Grain",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For bookings in `air_bookings` with `book_date` from July 16, 2017 through July 31, 2017 inclusive, count how many distinct bookings (`book_ref`) have total ticket-segment `amount` in `air_ticket_flights` (joined via `air_tickets`) for `fare_conditions = 'Comfort'` of at least 50000.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_bookings b WHERE TO_CHAR(b.book_date, 'YYYY-MM-DD') >= '2017-07-16' AND TO_CHAR(b.book_date, 'YYYY-MM-DD') < '2017-08-01' AND (SELECT SUM(tf.amount) FROM air_tickets t JOIN air_ticket_flights tf ON TRIM(t.ticket_no) = TRIM(tf.ticket_no) WHERE TRIM(t.book_ref) = TRIM(b.book_ref) AND tf.fare_conditions = 'Comfort') >= 50000",
+      "gold_sql": "WITH bk AS (SELECT book_ref FROM air_bookings WHERE book_date >= '2017-07-16' AND book_date < '2017-08-01'), agg AS (SELECT t.book_ref FROM air_tickets t JOIN bk ON t.book_ref = bk.book_ref JOIN air_ticket_flights tf ON t.ticket_no = tf.ticket_no WHERE tf.fare_conditions = 'Comfort' GROUP BY t.book_ref HAVING SUM(tf.amount) >= 50000) SELECT COUNT(*) FROM agg",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 706.7,
+      "gold_pg16_ms": 199.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "300"
+        ]
+      ]
+    },
+    {
+      "id": "air_f2_11",
+      "family": "F2_Air_MultiLeg_Booking_Grain",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For bookings in `air_bookings` with `book_date` from August 1, 2017 through August 15, 2017 inclusive, count how many distinct bookings (`book_ref`) have total ticket-segment `amount` in `air_ticket_flights` (joined via `air_tickets`) for `fare_conditions = 'Comfort'` of at least 45000.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_bookings b WHERE TO_CHAR(b.book_date, 'YYYY-MM-DD') >= '2017-08-01' AND TO_CHAR(b.book_date, 'YYYY-MM-DD') < '2017-08-16' AND (SELECT SUM(tf.amount) FROM air_tickets t JOIN air_ticket_flights tf ON TRIM(t.ticket_no) = TRIM(tf.ticket_no) WHERE TRIM(t.book_ref) = TRIM(b.book_ref) AND tf.fare_conditions = 'Comfort') >= 45000",
+      "gold_sql": "WITH bk AS (SELECT book_ref FROM air_bookings WHERE book_date >= '2017-08-01' AND book_date < '2017-08-16'), agg AS (SELECT t.book_ref FROM air_tickets t JOIN bk ON t.book_ref = bk.book_ref JOIN air_ticket_flights tf ON t.ticket_no = tf.ticket_no WHERE tf.fare_conditions = 'Comfort' GROUP BY t.book_ref HAVING SUM(tf.amount) >= 45000) SELECT COUNT(*) FROM agg",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.7,
+      "gold_pg16_ms": 189.1,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "2254"
+        ]
+      ]
+    },
+    {
+      "id": "air_f2_12",
+      "family": "F2_Air_MultiLeg_Booking_Grain",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For bookings in `air_bookings` with `book_date` from July 5, 2017 through July 14, 2017 inclusive, count how many distinct bookings (`book_ref`) have total ticket-segment `amount` in `air_ticket_flights` (joined via `air_tickets`) for `fare_conditions = 'Business'` of at least 150000.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_bookings b WHERE TO_CHAR(b.book_date, 'YYYY-MM-DD') >= '2017-07-05' AND TO_CHAR(b.book_date, 'YYYY-MM-DD') < '2017-07-15' AND (SELECT SUM(tf.amount) FROM air_tickets t JOIN air_ticket_flights tf ON TRIM(t.ticket_no) = TRIM(tf.ticket_no) WHERE TRIM(t.book_ref) = TRIM(b.book_ref) AND tf.fare_conditions = 'Business') >= 150000",
+      "gold_sql": "WITH bk AS (SELECT book_ref FROM air_bookings WHERE book_date >= '2017-07-05' AND book_date < '2017-07-15'), agg AS (SELECT t.book_ref FROM air_tickets t JOIN bk ON t.book_ref = bk.book_ref JOIN air_ticket_flights tf ON t.ticket_no = tf.ticket_no WHERE tf.fare_conditions = 'Business' GROUP BY t.book_ref HAVING SUM(tf.amount) >= 150000) SELECT COUNT(*) FROM agg",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.2,
+      "gold_pg16_ms": 231.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "1836"
+        ]
+      ]
+    },
+    {
+      "id": "air_f2_13",
+      "family": "F2_Air_MultiLeg_Booking_Grain",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For bookings in `air_bookings` with `book_date` from July 15, 2017 through July 24, 2017 inclusive, count how many distinct bookings (`book_ref`) have total ticket-segment `amount` in `air_ticket_flights` (joined via `air_tickets`) for `fare_conditions = 'Economy'` of at least 120000.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_bookings b WHERE TO_CHAR(b.book_date, 'YYYY-MM-DD') >= '2017-07-15' AND TO_CHAR(b.book_date, 'YYYY-MM-DD') < '2017-07-25' AND (SELECT SUM(tf.amount) FROM air_tickets t JOIN air_ticket_flights tf ON TRIM(t.ticket_no) = TRIM(tf.ticket_no) WHERE TRIM(t.book_ref) = TRIM(b.book_ref) AND tf.fare_conditions = 'Economy') >= 120000",
+      "gold_sql": "WITH bk AS (SELECT book_ref FROM air_bookings WHERE book_date >= '2017-07-15' AND book_date < '2017-07-25'), agg AS (SELECT t.book_ref FROM air_tickets t JOIN bk ON t.book_ref = bk.book_ref JOIN air_ticket_flights tf ON t.ticket_no = tf.ticket_no WHERE tf.fare_conditions = 'Economy' GROUP BY t.book_ref HAVING SUM(tf.amount) >= 120000) SELECT COUNT(*) FROM agg",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.4,
+      "gold_pg16_ms": 658.0,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "5749"
+        ]
+      ]
+    },
+    {
+      "id": "air_f2_14",
+      "family": "F2_Air_MultiLeg_Booking_Grain",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For bookings in `air_bookings` with `book_date` from July 25, 2017 through August 4, 2017 inclusive, count how many distinct bookings (`book_ref`) have total ticket-segment `amount` in `air_ticket_flights` (joined via `air_tickets`) for `fare_conditions = 'Business'` of at least 110000.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_bookings b WHERE TO_CHAR(b.book_date, 'YYYY-MM-DD') >= '2017-07-25' AND TO_CHAR(b.book_date, 'YYYY-MM-DD') < '2017-08-05' AND (SELECT SUM(tf.amount) FROM air_tickets t JOIN air_ticket_flights tf ON TRIM(t.ticket_no) = TRIM(tf.ticket_no) WHERE TRIM(t.book_ref) = TRIM(b.book_ref) AND tf.fare_conditions = 'Business') >= 110000",
+      "gold_sql": "WITH bk AS (SELECT book_ref FROM air_bookings WHERE book_date >= '2017-07-25' AND book_date < '2017-08-05'), agg AS (SELECT t.book_ref FROM air_tickets t JOIN bk ON t.book_ref = bk.book_ref JOIN air_ticket_flights tf ON t.ticket_no = tf.ticket_no WHERE tf.fare_conditions = 'Business' GROUP BY t.book_ref HAVING SUM(tf.amount) >= 110000) SELECT COUNT(*) FROM agg",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 711.0,
+      "gold_pg16_ms": 249.9,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "3058"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_air_01",
+      "family": "F3_Bidir_MissingWindow_Repair",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count distinct tickets (`ticket_no`) that have a segment in `air_ticket_flights` with `fare_conditions = 'Business'` on a flight in `air_flights` with `status = 'Arrived'` and `scheduled_departure` from August 1, 2017 through August 10, 2017 inclusive, where a boarding pass also exists in `air_boarding_passes` for that `(ticket_no, flight_id)`.",
+      "turn1_sql": "SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id = f.flight_id WHERE LOWER(tf.fare_conditions) = 'business' AND f.status = 'Arrived' AND (SELECT COUNT(*) FROM air_boarding_passes bp WHERE STRPOS(bp.ticket_no, tf.ticket_no) = 1 AND bp.flight_id = tf.flight_id) > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-08-01' AND scheduled_departure < '2017-08-11' AND status = 'Arrived') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id JOIN air_boarding_passes bp ON bp.ticket_no = tf.ticket_no AND bp.flight_id = tf.flight_id WHERE tf.fare_conditions = 'Business'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.2,
+      "gold_pg16_ms": 151.3,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "21360"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_air_02",
+      "family": "F3_Bidir_MissingWindow_Repair",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count distinct tickets (`ticket_no`) that have a segment in `air_ticket_flights` with `fare_conditions = 'Economy'` on a flight in `air_flights` with `status = 'Arrived'` and `scheduled_departure` from July 20, 2017 through July 26, 2017 inclusive, where a boarding pass also exists in `air_boarding_passes` for that `(ticket_no, flight_id)`.",
+      "turn1_sql": "SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id = f.flight_id WHERE LOWER(tf.fare_conditions) = 'economy' AND f.status = 'Arrived' AND (SELECT COUNT(*) FROM air_boarding_passes bp WHERE STRPOS(bp.ticket_no, tf.ticket_no) = 1 AND bp.flight_id = tf.flight_id) > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-07-20' AND scheduled_departure < '2017-07-27' AND status = 'Arrived') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id JOIN air_boarding_passes bp ON bp.ticket_no = tf.ticket_no AND bp.flight_id = tf.flight_id WHERE tf.fare_conditions = 'Economy'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 707.0,
+      "gold_pg16_ms": 420.6,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "65834"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_air_03",
+      "family": "F3_Bidir_MissingWindow_Repair",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count distinct tickets (`ticket_no`) that have a segment in `air_ticket_flights` with `fare_conditions = 'Business'` on a flight in `air_flights` with `status = 'Scheduled'` and `scheduled_departure` from August 16, 2017 through August 31, 2017 inclusive, where a boarding pass also exists in `air_boarding_passes` for that `(ticket_no, flight_id)`.",
+      "turn1_sql": "SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id = f.flight_id WHERE LOWER(tf.fare_conditions) = 'business' AND f.status = 'Scheduled' AND (SELECT COUNT(*) FROM air_boarding_passes bp WHERE STRPOS(bp.ticket_no, tf.ticket_no) = 1 AND bp.flight_id = tf.flight_id) > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-08-16' AND scheduled_departure < '2017-09-01' AND status = 'Scheduled') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id JOIN air_boarding_passes bp ON bp.ticket_no = tf.ticket_no AND bp.flight_id = tf.flight_id WHERE tf.fare_conditions = 'Business'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.1,
+      "gold_pg16_ms": 107.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_air_04",
+      "family": "F3_Bidir_MissingWindow_Repair",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "Count distinct tickets (`ticket_no`) that have a segment in `air_ticket_flights` with `fare_conditions = 'Comfort'` on a flight in `air_flights` with `status = 'Arrived'` and `scheduled_departure` from July 16, 2017 through July 31, 2017 inclusive, where a boarding pass also exists in `air_boarding_passes` for that `(ticket_no, flight_id)`.",
+      "turn1_sql": "SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id = f.flight_id WHERE LOWER(tf.fare_conditions) = 'comfort' AND f.status = 'Arrived' AND (SELECT COUNT(*) FROM air_boarding_passes bp WHERE STRPOS(bp.ticket_no, tf.ticket_no) = 1 AND bp.flight_id = tf.flight_id) > 0",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-07-16' AND scheduled_departure < '2017-08-01' AND status = 'Arrived') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id JOIN air_boarding_passes bp ON bp.ticket_no = tf.ticket_no AND bp.flight_id = tf.flight_id WHERE tf.fare_conditions = 'Comfort'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.2,
+      "gold_pg16_ms": 52.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "4184"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_dlv_01",
+      "family": "F3_Bidir_MissingWindow_Repair",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For orders created in January 2021 (`order_created_date` in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'FOOD'` (`dlv_stores`), count how many orders have at least one `DELIVERED` record in `dlv_deliveries` (matching `delivery_order_id`) with `delivery_distance_meters >= 3000`.",
+      "turn1_sql": "SELECT COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id WHERE o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND (SELECT MAX(d.delivery_distance_meters) FROM dlv_deliveries d WHERE ABS(d.delivery_order_id - o.delivery_order_id) = 0 AND d.delivery_status = 'DELIVERED') >= 3000",
+      "gold_sql": "WITH dv AS (SELECT DISTINCT delivery_order_id FROM dlv_deliveries WHERE delivery_status = 'DELIVERED' AND delivery_distance_meters >= 3000) SELECT COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dv ON o.delivery_order_id = dv.delivery_order_id WHERE o.order_created_date >= '2021-01-01' AND o.order_created_date < '2021-02-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.6,
+      "gold_pg16_ms": 188.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "16920"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_dlv_02",
+      "family": "F3_Bidir_MissingWindow_Repair",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For orders created in February 2021 (`order_created_date` in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'GOOD'` (`dlv_stores`), count how many orders have at least one `DELIVERED` record in `dlv_deliveries` (matching `delivery_order_id`) with `delivery_distance_meters >= 4000`.",
+      "turn1_sql": "SELECT COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id WHERE o.order_status = 'FINISHED' AND s.store_segment = 'GOOD' AND (SELECT MAX(d.delivery_distance_meters) FROM dlv_deliveries d WHERE ABS(d.delivery_order_id - o.delivery_order_id) = 0 AND d.delivery_status = 'DELIVERED') >= 4000",
+      "gold_sql": "WITH dv AS (SELECT DISTINCT delivery_order_id FROM dlv_deliveries WHERE delivery_status = 'DELIVERED' AND delivery_distance_meters >= 4000) SELECT COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dv ON o.delivery_order_id = dv.delivery_order_id WHERE o.order_created_date >= '2021-02-01' AND o.order_created_date < '2021-03-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'GOOD'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.9,
+      "gold_pg16_ms": 134.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "3715"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_dlv_03",
+      "family": "F3_Bidir_MissingWindow_Repair",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For orders created in March 2021 (`order_created_date` in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'FOOD'` (`dlv_stores`), count how many orders have at least one `DELIVERED` record in `dlv_deliveries` (matching `delivery_order_id`) with `delivery_distance_meters >= 5000`.",
+      "turn1_sql": "SELECT COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id WHERE o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND (SELECT MAX(d.delivery_distance_meters) FROM dlv_deliveries d WHERE ABS(d.delivery_order_id - o.delivery_order_id) = 0 AND d.delivery_status = 'DELIVERED') >= 5000",
+      "gold_sql": "WITH dv AS (SELECT DISTINCT delivery_order_id FROM dlv_deliveries WHERE delivery_status = 'DELIVERED' AND delivery_distance_meters >= 5000) SELECT COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dv ON o.delivery_order_id = dv.delivery_order_id WHERE o.order_created_date >= '2021-03-01' AND o.order_created_date < '2021-04-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.0,
+      "gold_pg16_ms": 155.1,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "5263"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_dlv_04",
+      "family": "F3_Bidir_MissingWindow_Repair",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For orders created in April 2021 (`order_created_date` in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'GOOD'` (`dlv_stores`), count how many orders have at least one `DELIVERED` record in `dlv_deliveries` (matching `delivery_order_id`) with `delivery_distance_meters >= 3500`.",
+      "turn1_sql": "SELECT COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id WHERE o.order_status = 'FINISHED' AND s.store_segment = 'GOOD' AND (SELECT MAX(d.delivery_distance_meters) FROM dlv_deliveries d WHERE ABS(d.delivery_order_id - o.delivery_order_id) = 0 AND d.delivery_status = 'DELIVERED') >= 3500",
+      "gold_sql": "WITH dv AS (SELECT DISTINCT delivery_order_id FROM dlv_deliveries WHERE delivery_status = 'DELIVERED' AND delivery_distance_meters >= 3500) SELECT COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dv ON o.delivery_order_id = dv.delivery_order_id WHERE o.order_created_date >= '2021-04-01' AND o.order_created_date < '2021-05-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'GOOD'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.8,
+      "gold_pg16_ms": 148.0,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "8636"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_trf_01",
+      "family": "F3_Bidir_MissingWindow_Repair",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2017 (`collision_date`), count collisions (`case_id` in `trf_collisions`) in `county_location = 'los angeles'` that involved at least one at-fault driver (`party_type = 'driver'` and `at_fault = 1` in `trf_parties`) and at least one passenger victim (`victim_role = 'passenger'` in `trf_victims`).",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions c WHERE LOWER(c.county_location) = 'los angeles' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) > 0 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'passenger') > 0",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'passenger') SELECT COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2017-01-01' AND c.collision_date < '2018-01-01' AND c.county_location = 'los angeles'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 708.1,
+      "gold_pg16_ms": 165.6,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_trf_02",
+      "family": "F3_Bidir_MissingWindow_Repair",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2018 (`collision_date`), count collisions (`case_id` in `trf_collisions`) in `county_location = 'orange'` that involved at least one at-fault driver (`party_type = 'driver'` and `at_fault = 1` in `trf_parties`) and at least one passenger victim (`victim_role = 'passenger'` in `trf_victims`).",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions c WHERE LOWER(c.county_location) = 'orange' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) > 0 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'passenger') > 0",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'passenger') SELECT COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2018-01-01' AND c.collision_date < '2019-01-01' AND c.county_location = 'orange'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.8,
+      "gold_pg16_ms": 139.2,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_trf_03",
+      "family": "F3_Bidir_MissingWindow_Repair",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2019 (`collision_date`), count collisions (`case_id` in `trf_collisions`) in `county_location = 'san diego'` that involved at least one at-fault driver (`party_type = 'driver'` and `at_fault = 1` in `trf_parties`) and at least one passenger victim (`victim_role = 'passenger'` in `trf_victims`).",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions c WHERE LOWER(c.county_location) = 'san diego' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) > 0 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'passenger') > 0",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'passenger') SELECT COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2019-01-01' AND c.collision_date < '2020-01-01' AND c.county_location = 'san diego'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 707.6,
+      "gold_pg16_ms": 69.9,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_trf_04",
+      "family": "F3_Bidir_MissingWindow_Repair",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2016 (`collision_date`), count collisions (`case_id` in `trf_collisions`) in `county_location = 'san bernardino'` that involved at least one at-fault driver (`party_type = 'driver'` and `at_fault = 1` in `trf_parties`) and at least one passenger victim (`victim_role = 'passenger'` in `trf_victims`).",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions c WHERE LOWER(c.county_location) = 'san bernardino' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) > 0 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'passenger') > 0",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'passenger') SELECT COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2016-01-01' AND c.collision_date < '2017-01-01' AND c.county_location = 'san bernardino'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.5,
+      "gold_pg16_ms": 120.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "dlv_f4_01",
+      "family": "F4_Dlv_HubStore_EntitySum",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In January 2021 (`order_created_date`), compute the exact total `order_amount` (`SUM(order_amount)` over distinct qualifying orders in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'FOOD'` (`dlv_stores`) in hubs with `hub_state = 'SP'` (`dlv_hubs`), where the order's `PAID` payments (`payment_status = 'PAID'`) using `payment_method = 'ONLINE'` in `dlv_payments` sum to at least 100.",
+      "turn1_sql": "SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'SP' AND (SELECT SUM(p.payment_amount) FROM dlv_payments p WHERE CAST(p.payment_order_id AS TEXT) = CAST(o.payment_order_id AS TEXT) AND p.payment_status = 'PAID' AND p.payment_method = 'ONLINE') >= 100",
+      "gold_sql": "WITH pa AS (SELECT payment_order_id FROM dlv_payments WHERE payment_method = 'ONLINE' AND payment_status = 'PAID' GROUP BY payment_order_id HAVING SUM(payment_amount) >= 100) SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN pa ON o.payment_order_id = pa.payment_order_id WHERE o.order_created_date >= '2021-01-01' AND o.order_created_date < '2021-02-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'SP'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.7,
+      "gold_pg16_ms": 355.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "1690655.26"
+        ]
+      ]
+    },
+    {
+      "id": "dlv_f4_02",
+      "family": "F4_Dlv_HubStore_EntitySum",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In February 2021 (`order_created_date`), compute the exact total `order_amount` (`SUM(order_amount)` over distinct qualifying orders in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'GOOD'` (`dlv_stores`) in hubs with `hub_state = 'SP'` (`dlv_hubs`), where the order's `PAID` payments (`payment_status = 'PAID'`) using `payment_method = 'ONLINE'` in `dlv_payments` sum to at least 150.",
+      "turn1_sql": "SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-02' AND o.order_status = 'FINISHED' AND s.store_segment = 'GOOD' AND h.hub_state = 'SP' AND (SELECT SUM(p.payment_amount) FROM dlv_payments p WHERE CAST(p.payment_order_id AS TEXT) = CAST(o.payment_order_id AS TEXT) AND p.payment_status = 'PAID' AND p.payment_method = 'ONLINE') >= 150",
+      "gold_sql": "WITH pa AS (SELECT payment_order_id FROM dlv_payments WHERE payment_method = 'ONLINE' AND payment_status = 'PAID' GROUP BY payment_order_id HAVING SUM(payment_amount) >= 150) SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN pa ON o.payment_order_id = pa.payment_order_id WHERE o.order_created_date >= '2021-02-01' AND o.order_created_date < '2021-03-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'GOOD' AND h.hub_state = 'SP'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.3,
+      "gold_pg16_ms": 301.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "366237.34"
+        ]
+      ]
+    },
+    {
+      "id": "dlv_f4_03",
+      "family": "F4_Dlv_HubStore_EntitySum",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In March 2021 (`order_created_date`), compute the exact total `order_amount` (`SUM(order_amount)` over distinct qualifying orders in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'FOOD'` (`dlv_stores`) in hubs with `hub_state = 'RJ'` (`dlv_hubs`), where the order's `PAID` payments (`payment_status = 'PAID'`) using `payment_method = 'ONLINE'` in `dlv_payments` sum to at least 120.",
+      "turn1_sql": "SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-03' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'RJ' AND (SELECT SUM(p.payment_amount) FROM dlv_payments p WHERE CAST(p.payment_order_id AS TEXT) = CAST(o.payment_order_id AS TEXT) AND p.payment_status = 'PAID' AND p.payment_method = 'ONLINE') >= 120",
+      "gold_sql": "WITH pa AS (SELECT payment_order_id FROM dlv_payments WHERE payment_method = 'ONLINE' AND payment_status = 'PAID' GROUP BY payment_order_id HAVING SUM(payment_amount) >= 120) SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN pa ON o.payment_order_id = pa.payment_order_id WHERE o.order_created_date >= '2021-03-01' AND o.order_created_date < '2021-04-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'RJ'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 707.9,
+      "gold_pg16_ms": 358.1,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "1198489.38"
+        ]
+      ]
+    },
+    {
+      "id": "dlv_f4_04",
+      "family": "F4_Dlv_HubStore_EntitySum",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In April 2021 (`order_created_date`), compute the exact total `order_amount` (`SUM(order_amount)` over distinct qualifying orders in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'GOOD'` (`dlv_stores`) in hubs with `hub_state = 'RJ'` (`dlv_hubs`), where the order's `PAID` payments (`payment_status = 'PAID'`) using `payment_method = 'ONLINE'` in `dlv_payments` sum to at least 200.",
+      "turn1_sql": "SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-04' AND o.order_status = 'FINISHED' AND s.store_segment = 'GOOD' AND h.hub_state = 'RJ' AND (SELECT SUM(p.payment_amount) FROM dlv_payments p WHERE CAST(p.payment_order_id AS TEXT) = CAST(o.payment_order_id AS TEXT) AND p.payment_status = 'PAID' AND p.payment_method = 'ONLINE') >= 200",
+      "gold_sql": "WITH pa AS (SELECT payment_order_id FROM dlv_payments WHERE payment_method = 'ONLINE' AND payment_status = 'PAID' GROUP BY payment_order_id HAVING SUM(payment_amount) >= 200) SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN pa ON o.payment_order_id = pa.payment_order_id WHERE o.order_created_date >= '2021-04-01' AND o.order_created_date < '2021-05-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'GOOD' AND h.hub_state = 'RJ'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.3,
+      "gold_pg16_ms": 331.1,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "307284.96"
+        ]
+      ]
+    },
+    {
+      "id": "dlv_f4_05",
+      "family": "F4_Dlv_HubStore_EntitySum",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In March 2021 (`order_created_date`), compute the exact total `order_amount` (`SUM(order_amount)` over distinct qualifying orders in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'FOOD'` (`dlv_stores`) in hubs with `hub_state = 'RS'` (`dlv_hubs`), where the order's `PAID` payments (`payment_status = 'PAID'`) using `payment_method = 'VOUCHER'` in `dlv_payments` sum to at least 50.",
+      "turn1_sql": "SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-03' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'RS' AND (SELECT SUM(p.payment_amount) FROM dlv_payments p WHERE CAST(p.payment_order_id AS TEXT) = CAST(o.payment_order_id AS TEXT) AND p.payment_status = 'PAID' AND p.payment_method = 'VOUCHER') >= 50",
+      "gold_sql": "WITH pa AS (SELECT payment_order_id FROM dlv_payments WHERE payment_method = 'VOUCHER' AND payment_status = 'PAID' GROUP BY payment_order_id HAVING SUM(payment_amount) >= 50) SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN pa ON o.payment_order_id = pa.payment_order_id WHERE o.order_created_date >= '2021-03-01' AND o.order_created_date < '2021-04-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'RS'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 707.7,
+      "gold_pg16_ms": 149.2,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "1891.04"
+        ]
+      ]
+    },
+    {
+      "id": "dlv_f4_06",
+      "family": "F4_Dlv_HubStore_EntitySum",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In April 2021 (`order_created_date`), compute the exact total `order_amount` (`SUM(order_amount)` over distinct qualifying orders in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'FOOD'` (`dlv_stores`) in hubs with `hub_state = 'PR'` (`dlv_hubs`), where the order's `PAID` payments (`payment_status = 'PAID'`) using `payment_method = 'ONLINE'` in `dlv_payments` sum to at least 80.",
+      "turn1_sql": "SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-04' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'PR' AND (SELECT SUM(p.payment_amount) FROM dlv_payments p WHERE CAST(p.payment_order_id AS TEXT) = CAST(o.payment_order_id AS TEXT) AND p.payment_status = 'PAID' AND p.payment_method = 'ONLINE') >= 80",
+      "gold_sql": "WITH pa AS (SELECT payment_order_id FROM dlv_payments WHERE payment_method = 'ONLINE' AND payment_status = 'PAID' GROUP BY payment_order_id HAVING SUM(payment_amount) >= 80) SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN pa ON o.payment_order_id = pa.payment_order_id WHERE o.order_created_date >= '2021-04-01' AND o.order_created_date < '2021-05-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'PR'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.4,
+      "gold_pg16_ms": 423.4,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "111400.71"
+        ]
+      ]
+    },
+    {
+      "id": "dlv_f4_07",
+      "family": "F4_Dlv_HubStore_EntitySum",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In February 2021 (`order_created_date`), compute the exact total `order_amount` (`SUM(order_amount)` over distinct qualifying orders in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'FOOD'` (`dlv_stores`) in hubs with `hub_state = 'SP'` (`dlv_hubs`), where the order's `PAID` payments (`payment_status = 'PAID'`) using `payment_method = 'VOUCHER'` in `dlv_payments` sum to at least 60.",
+      "turn1_sql": "SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-02' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'SP' AND (SELECT SUM(p.payment_amount) FROM dlv_payments p WHERE CAST(p.payment_order_id AS TEXT) = CAST(o.payment_order_id AS TEXT) AND p.payment_status = 'PAID' AND p.payment_method = 'VOUCHER') >= 60",
+      "gold_sql": "WITH pa AS (SELECT payment_order_id FROM dlv_payments WHERE payment_method = 'VOUCHER' AND payment_status = 'PAID' GROUP BY payment_order_id HAVING SUM(payment_amount) >= 60) SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN pa ON o.payment_order_id = pa.payment_order_id WHERE o.order_created_date >= '2021-02-01' AND o.order_created_date < '2021-03-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'SP'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 708.6,
+      "gold_pg16_ms": 125.6,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "319.30"
+        ]
+      ]
+    },
+    {
+      "id": "dlv_f4_08",
+      "family": "F4_Dlv_HubStore_EntitySum",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In March 2021 (`order_created_date`), compute the exact total `order_amount` (`SUM(order_amount)` over distinct qualifying orders in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'FOOD'` (`dlv_stores`) in hubs with `hub_state = 'SP'` (`dlv_hubs`), where the order's `PAID` payments (`payment_status = 'PAID'`) using `payment_method = 'DEBIT'` in `dlv_payments` sum to at least 70.",
+      "turn1_sql": "SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-03' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'SP' AND (SELECT SUM(p.payment_amount) FROM dlv_payments p WHERE CAST(p.payment_order_id AS TEXT) = CAST(o.payment_order_id AS TEXT) AND p.payment_status = 'PAID' AND p.payment_method = 'DEBIT') >= 70",
+      "gold_sql": "WITH pa AS (SELECT payment_order_id FROM dlv_payments WHERE payment_method = 'DEBIT' AND payment_status = 'PAID' GROUP BY payment_order_id HAVING SUM(payment_amount) >= 70) SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN pa ON o.payment_order_id = pa.payment_order_id WHERE o.order_created_date >= '2021-03-01' AND o.order_created_date < '2021-04-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'SP'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.3,
+      "gold_pg16_ms": 59.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "25041.65"
+        ]
+      ]
+    },
+    {
+      "id": "dlv_f4_09",
+      "family": "F4_Dlv_HubStore_EntitySum",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In January 2021 (`order_created_date`), compute the exact total `order_amount` (`SUM(order_amount)` over distinct qualifying orders in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'FOOD'` (`dlv_stores`) in hubs with `hub_state = 'RJ'` (`dlv_hubs`), where the order's `PAID` payments (`payment_status = 'PAID'`) using `payment_method = 'VOUCHER'` in `dlv_payments` sum to at least 50.",
+      "turn1_sql": "SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'RJ' AND (SELECT SUM(p.payment_amount) FROM dlv_payments p WHERE CAST(p.payment_order_id AS TEXT) = CAST(o.payment_order_id AS TEXT) AND p.payment_status = 'PAID' AND p.payment_method = 'VOUCHER') >= 50",
+      "gold_sql": "WITH pa AS (SELECT payment_order_id FROM dlv_payments WHERE payment_method = 'VOUCHER' AND payment_status = 'PAID' GROUP BY payment_order_id HAVING SUM(payment_amount) >= 50) SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN pa ON o.payment_order_id = pa.payment_order_id WHERE o.order_created_date >= '2021-01-01' AND o.order_created_date < '2021-02-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'RJ'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 706.3,
+      "gold_pg16_ms": 121.9,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "1640.50"
+        ]
+      ]
+    },
+    {
+      "id": "dlv_f4_10",
+      "family": "F4_Dlv_HubStore_EntitySum",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In April 2021 (`order_created_date`), compute the exact total `order_amount` (`SUM(order_amount)` over distinct qualifying orders in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'GOOD'` (`dlv_stores`) in hubs with `hub_state = 'RS'` (`dlv_hubs`), where the order's `PAID` payments (`payment_status = 'PAID'`) using `payment_method = 'ONLINE'` in `dlv_payments` sum to at least 150.",
+      "turn1_sql": "SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-04' AND o.order_status = 'FINISHED' AND s.store_segment = 'GOOD' AND h.hub_state = 'RS' AND (SELECT SUM(p.payment_amount) FROM dlv_payments p WHERE CAST(p.payment_order_id AS TEXT) = CAST(o.payment_order_id AS TEXT) AND p.payment_status = 'PAID' AND p.payment_method = 'ONLINE') >= 150",
+      "gold_sql": "WITH pa AS (SELECT payment_order_id FROM dlv_payments WHERE payment_method = 'ONLINE' AND payment_status = 'PAID' GROUP BY payment_order_id HAVING SUM(payment_amount) >= 150) SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN pa ON o.payment_order_id = pa.payment_order_id WHERE o.order_created_date >= '2021-04-01' AND o.order_created_date < '2021-05-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'GOOD' AND h.hub_state = 'RS'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.1,
+      "gold_pg16_ms": 363.3,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "84097.58"
+        ]
+      ]
+    },
+    {
+      "id": "dlv_f4_11",
+      "family": "F4_Dlv_HubStore_EntitySum",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In January 2021 (`order_created_date`), compute the exact total `order_amount` (`SUM(order_amount)` over distinct qualifying orders in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'GOOD'` (`dlv_stores`) in hubs with `hub_state = 'SP'` (`dlv_hubs`), where the order's `PAID` payments (`payment_status = 'PAID'`) using `payment_method = 'CREDIT'` in `dlv_payments` sum to at least 100.",
+      "turn1_sql": "SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'GOOD' AND h.hub_state = 'SP' AND (SELECT SUM(p.payment_amount) FROM dlv_payments p WHERE CAST(p.payment_order_id AS TEXT) = CAST(o.payment_order_id AS TEXT) AND p.payment_status = 'PAID' AND p.payment_method = 'CREDIT') >= 100",
+      "gold_sql": "WITH pa AS (SELECT payment_order_id FROM dlv_payments WHERE payment_method = 'CREDIT' AND payment_status = 'PAID' GROUP BY payment_order_id HAVING SUM(payment_amount) >= 100) SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN pa ON o.payment_order_id = pa.payment_order_id WHERE o.order_created_date >= '2021-01-01' AND o.order_created_date < '2021-02-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'GOOD' AND h.hub_state = 'SP'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 708.4,
+      "gold_pg16_ms": 47.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "4546.27"
+        ]
+      ]
+    },
+    {
+      "id": "dlv_f4_12",
+      "family": "F4_Dlv_HubStore_EntitySum",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In April 2021 (`order_created_date`), compute the exact total `order_amount` (`SUM(order_amount)` over distinct qualifying orders in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'FOOD'` (`dlv_stores`) in hubs with `hub_state = 'SP'` (`dlv_hubs`), where the order's `PAID` payments (`payment_status = 'PAID'`) using `payment_method = 'MEAL_BENEFIT'` in `dlv_payments` sum to at least 50.",
+      "turn1_sql": "SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-04' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'SP' AND (SELECT SUM(p.payment_amount) FROM dlv_payments p WHERE CAST(p.payment_order_id AS TEXT) = CAST(o.payment_order_id AS TEXT) AND p.payment_status = 'PAID' AND p.payment_method = 'MEAL_BENEFIT') >= 50",
+      "gold_sql": "WITH pa AS (SELECT payment_order_id FROM dlv_payments WHERE payment_method = 'MEAL_BENEFIT' AND payment_status = 'PAID' GROUP BY payment_order_id HAVING SUM(payment_amount) >= 50) SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN pa ON o.payment_order_id = pa.payment_order_id WHERE o.order_created_date >= '2021-04-01' AND o.order_created_date < '2021-05-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'SP'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.5,
+      "gold_pg16_ms": 52.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "24503.60"
+        ]
+      ]
+    },
+    {
+      "id": "dlv_f4_13",
+      "family": "F4_Dlv_HubStore_EntitySum",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In February 2021 (`order_created_date`), compute the exact total `order_amount` (`SUM(order_amount)` over distinct qualifying orders in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'FOOD'` (`dlv_stores`) in hubs with `hub_state = 'RJ'` (`dlv_hubs`), where the order's `PAID` payments (`payment_status = 'PAID'`) using `payment_method = 'DEBIT'` in `dlv_payments` sum to at least 60.",
+      "turn1_sql": "SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-02' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'RJ' AND (SELECT SUM(p.payment_amount) FROM dlv_payments p WHERE CAST(p.payment_order_id AS TEXT) = CAST(o.payment_order_id AS TEXT) AND p.payment_status = 'PAID' AND p.payment_method = 'DEBIT') >= 60",
+      "gold_sql": "WITH pa AS (SELECT payment_order_id FROM dlv_payments WHERE payment_method = 'DEBIT' AND payment_status = 'PAID' GROUP BY payment_order_id HAVING SUM(payment_amount) >= 60) SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN pa ON o.payment_order_id = pa.payment_order_id WHERE o.order_created_date >= '2021-02-01' AND o.order_created_date < '2021-03-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD' AND h.hub_state = 'RJ'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 708.5,
+      "gold_pg16_ms": 88.6,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "55652.15"
+        ]
+      ]
+    },
+    {
+      "id": "dlv_f4_14",
+      "family": "F4_Dlv_HubStore_EntitySum",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In March 2021 (`order_created_date`), compute the exact total `order_amount` (`SUM(order_amount)` over distinct qualifying orders in `dlv_orders`) with `order_status = 'FINISHED'` at stores with `store_segment = 'GOOD'` (`dlv_stores`) in hubs with `hub_state = 'PR'` (`dlv_hubs`), where the order's `PAID` payments (`payment_status = 'PAID'`) using `payment_method = 'ONLINE'` in `dlv_payments` sum to at least 120.",
+      "turn1_sql": "SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-03' AND o.order_status = 'FINISHED' AND s.store_segment = 'GOOD' AND h.hub_state = 'PR' AND (SELECT SUM(p.payment_amount) FROM dlv_payments p WHERE CAST(p.payment_order_id AS TEXT) = CAST(o.payment_order_id AS TEXT) AND p.payment_status = 'PAID' AND p.payment_method = 'ONLINE') >= 120",
+      "gold_sql": "WITH pa AS (SELECT payment_order_id FROM dlv_payments WHERE payment_method = 'ONLINE' AND payment_status = 'PAID' GROUP BY payment_order_id HAVING SUM(payment_amount) >= 120) SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN pa ON o.payment_order_id = pa.payment_order_id WHERE o.order_created_date >= '2021-03-01' AND o.order_created_date < '2021-04-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'GOOD' AND h.hub_state = 'PR'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.7,
+      "gold_pg16_ms": 316.0,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "148799.05"
+        ]
+      ]
+    },
+    {
+      "id": "grp_dlv_01",
+      "family": "F5_Grouped_Warehouse_Rollups",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For `FINISHED` orders in `dlv_orders` created in January 2021 (`order_created_date`) that have at least one `DELIVERED` record in `dlv_deliveries` with `delivery_distance_meters >= 2000`, compute the exact order count grouped by `hub_state` (via `dlv_stores` and `dlv_hubs`).",
+      "turn1_sql": "SELECT h.hub_state, COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-01' AND o.order_status = 'FINISHED' AND (SELECT MAX(d.delivery_distance_meters) FROM dlv_deliveries d WHERE ABS(d.delivery_order_id - o.delivery_order_id) = 0 AND d.delivery_status = 'DELIVERED') >= 2000 GROUP BY h.hub_state",
+      "gold_sql": "WITH dv AS (SELECT DISTINCT delivery_order_id FROM dlv_deliveries WHERE delivery_status = 'DELIVERED' AND delivery_distance_meters >= 2000) SELECT h.hub_state, COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN dv ON o.delivery_order_id = dv.delivery_order_id WHERE o.order_created_date >= '2021-01-01' AND o.order_created_date < '2021-02-01' AND o.order_status = 'FINISHED' GROUP BY h.hub_state",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.0,
+      "gold_pg16_ms": 212.2,
+      "gold_row_count": 4,
+      "gold_preview": [
+        [
+          "SP",
+          "14687"
+        ],
+        [
+          "PR",
+          "2222"
+        ],
+        [
+          "RS",
+          "4326"
+        ]
+      ]
+    },
+    {
+      "id": "grp_dlv_02",
+      "family": "F5_Grouped_Warehouse_Rollups",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For `FINISHED` orders in `dlv_orders` created in February 2021 (`order_created_date`) that have at least one `DELIVERED` record in `dlv_deliveries` with `delivery_distance_meters >= 3000`, compute the exact order count grouped by `hub_state` (via `dlv_stores` and `dlv_hubs`).",
+      "turn1_sql": "SELECT h.hub_state, COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-02' AND o.order_status = 'FINISHED' AND (SELECT MAX(d.delivery_distance_meters) FROM dlv_deliveries d WHERE ABS(d.delivery_order_id - o.delivery_order_id) = 0 AND d.delivery_status = 'DELIVERED') >= 3000 GROUP BY h.hub_state",
+      "gold_sql": "WITH dv AS (SELECT DISTINCT delivery_order_id FROM dlv_deliveries WHERE delivery_status = 'DELIVERED' AND delivery_distance_meters >= 3000) SELECT h.hub_state, COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN dv ON o.delivery_order_id = dv.delivery_order_id WHERE o.order_created_date >= '2021-02-01' AND o.order_created_date < '2021-03-01' AND o.order_status = 'FINISHED' GROUP BY h.hub_state",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.5,
+      "gold_pg16_ms": 167.3,
+      "gold_row_count": 4,
+      "gold_preview": [
+        [
+          "SP",
+          "9284"
+        ],
+        [
+          "RS",
+          "2996"
+        ],
+        [
+          "PR",
+          "1697"
+        ]
+      ]
+    },
+    {
+      "id": "grp_dlv_03",
+      "family": "F5_Grouped_Warehouse_Rollups",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For `FINISHED` orders in `dlv_orders` created in March 2021 (`order_created_date`) that have at least one `DELIVERED` record in `dlv_deliveries` with `delivery_distance_meters >= 4000`, compute the exact order count grouped by `hub_state` (via `dlv_stores` and `dlv_hubs`).",
+      "turn1_sql": "SELECT h.hub_state, COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-03' AND o.order_status = 'FINISHED' AND (SELECT MAX(d.delivery_distance_meters) FROM dlv_deliveries d WHERE ABS(d.delivery_order_id - o.delivery_order_id) = 0 AND d.delivery_status = 'DELIVERED') >= 4000 GROUP BY h.hub_state",
+      "gold_sql": "WITH dv AS (SELECT DISTINCT delivery_order_id FROM dlv_deliveries WHERE delivery_status = 'DELIVERED' AND delivery_distance_meters >= 4000) SELECT h.hub_state, COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN dv ON o.delivery_order_id = dv.delivery_order_id WHERE o.order_created_date >= '2021-03-01' AND o.order_created_date < '2021-04-01' AND o.order_status = 'FINISHED' GROUP BY h.hub_state",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.5,
+      "gold_pg16_ms": 179.3,
+      "gold_row_count": 4,
+      "gold_preview": [
+        [
+          "SP",
+          "9972"
+        ],
+        [
+          "PR",
+          "2709"
+        ],
+        [
+          "RS",
+          "3140"
+        ]
+      ]
+    },
+    {
+      "id": "grp_dlv_04",
+      "family": "F5_Grouped_Warehouse_Rollups",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For `FINISHED` orders in `dlv_orders` created in April 2021 (`order_created_date`) that have at least one `DELIVERED` record in `dlv_deliveries` with `delivery_distance_meters >= 5000`, compute the exact order count grouped by `hub_state` (via `dlv_stores` and `dlv_hubs`).",
+      "turn1_sql": "SELECT h.hub_state, COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE TO_CHAR(o.order_created_date, 'YYYY-MM') = '2021-04' AND o.order_status = 'FINISHED' AND (SELECT MAX(d.delivery_distance_meters) FROM dlv_deliveries d WHERE ABS(d.delivery_order_id - o.delivery_order_id) = 0 AND d.delivery_status = 'DELIVERED') >= 5000 GROUP BY h.hub_state",
+      "gold_sql": "WITH dv AS (SELECT DISTINCT delivery_order_id FROM dlv_deliveries WHERE delivery_status = 'DELIVERED' AND delivery_distance_meters >= 5000) SELECT h.hub_state, COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id JOIN dv ON o.delivery_order_id = dv.delivery_order_id WHERE o.order_created_date >= '2021-04-01' AND o.order_created_date < '2021-05-01' AND o.order_status = 'FINISHED' GROUP BY h.hub_state",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 708.6,
+      "gold_pg16_ms": 147.3,
+      "gold_row_count": 4,
+      "gold_preview": [
+        [
+          "SP",
+          "6667"
+        ],
+        [
+          "PR",
+          "1177"
+        ],
+        [
+          "RS",
+          "1732"
+        ]
+      ]
+    },
+    {
+      "id": "grp_air_01",
+      "family": "F5_Grouped_Warehouse_Rollups",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For flights in `air_flights` departing from `departure_airport = 'DME'` with `status = 'Arrived'` and `scheduled_departure` in July 2017 (inclusive where dates are given) that have at least one checked-in boarding pass in `air_boarding_passes`, compute the exact ticket-segment count in `air_ticket_flights` grouped by `fare_conditions`.",
+      "turn1_sql": "SELECT tf.fare_conditions, COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE LOWER(f.departure_airport) = 'dme' AND LOWER(f.status) = 'arrived' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM-DD') >= '2017-07-01' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM-DD') < '2017-08-01' AND (SELECT COUNT(*) FROM air_boarding_passes bp WHERE STRPOS(bp.ticket_no, tf.ticket_no) = 1 AND bp.flight_id = tf.flight_id) > 0 GROUP BY tf.fare_conditions",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-07-01' AND scheduled_departure < '2017-08-01' AND departure_airport = 'DME' AND status = 'Arrived') SELECT tf.fare_conditions, COUNT(*) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id JOIN air_boarding_passes bp ON bp.ticket_no = tf.ticket_no AND bp.flight_id = tf.flight_id GROUP BY tf.fare_conditions",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 708.2,
+      "gold_pg16_ms": 134.3,
+      "gold_row_count": 3,
+      "gold_preview": [
+        [
+          "Business",
+          "4192"
+        ],
+        [
+          "Comfort",
+          "540"
+        ],
+        [
+          "Economy",
+          "33245"
+        ]
+      ]
+    },
+    {
+      "id": "grp_air_02",
+      "family": "F5_Grouped_Warehouse_Rollups",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For flights in `air_flights` departing from `departure_airport = 'SVO'` with `status = 'Arrived'` and `scheduled_departure` in August 2017 (inclusive where dates are given) that have at least one checked-in boarding pass in `air_boarding_passes`, compute the exact ticket-segment count in `air_ticket_flights` grouped by `fare_conditions`.",
+      "turn1_sql": "SELECT tf.fare_conditions, COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE LOWER(f.departure_airport) = 'svo' AND LOWER(f.status) = 'arrived' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM-DD') >= '2017-08-01' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM-DD') < '2017-09-01' AND (SELECT COUNT(*) FROM air_boarding_passes bp WHERE STRPOS(bp.ticket_no, tf.ticket_no) = 1 AND bp.flight_id = tf.flight_id) > 0 GROUP BY tf.fare_conditions",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-08-01' AND scheduled_departure < '2017-09-01' AND departure_airport = 'SVO' AND status = 'Arrived') SELECT tf.fare_conditions, COUNT(*) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id JOIN air_boarding_passes bp ON bp.ticket_no = tf.ticket_no AND bp.flight_id = tf.flight_id GROUP BY tf.fare_conditions",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.9,
+      "gold_pg16_ms": 194.5,
+      "gold_row_count": 3,
+      "gold_preview": [
+        [
+          "Business",
+          "4911"
+        ],
+        [
+          "Comfort",
+          "1703"
+        ],
+        [
+          "Economy",
+          "41568"
+        ]
+      ]
+    },
+    {
+      "id": "grp_air_03",
+      "family": "F5_Grouped_Warehouse_Rollups",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For flights in `air_flights` departing from `departure_airport = 'LED'` with `status = 'Scheduled'` and `scheduled_departure` in August 2017 (inclusive where dates are given) that have at least one checked-in boarding pass in `air_boarding_passes`, compute the exact ticket-segment count in `air_ticket_flights` grouped by `fare_conditions`.",
+      "turn1_sql": "SELECT tf.fare_conditions, COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE LOWER(f.departure_airport) = 'led' AND LOWER(f.status) = 'scheduled' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM-DD') >= '2017-08-01' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM-DD') < '2017-09-01' AND (SELECT COUNT(*) FROM air_boarding_passes bp WHERE STRPOS(bp.ticket_no, tf.ticket_no) = 1 AND bp.flight_id = tf.flight_id) > 0 GROUP BY tf.fare_conditions",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-08-01' AND scheduled_departure < '2017-09-01' AND departure_airport = 'LED' AND status = 'Scheduled') SELECT tf.fare_conditions, COUNT(*) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id JOIN air_boarding_passes bp ON bp.ticket_no = tf.ticket_no AND bp.flight_id = tf.flight_id GROUP BY tf.fare_conditions",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 706.1,
+      "gold_pg16_ms": 26.4,
+      "gold_row_count": 0,
+      "gold_preview": []
+    },
+    {
+      "id": "grp_air_04",
+      "family": "F5_Grouped_Warehouse_Rollups",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For flights in `air_flights` departing from `departure_airport = 'VKO'` with `status = 'Arrived'` and `scheduled_departure` in July 16, 2017 through July 31, 2017 (inclusive where dates are given) that have at least one checked-in boarding pass in `air_boarding_passes`, compute the exact ticket-segment count in `air_ticket_flights` grouped by `fare_conditions`.",
+      "turn1_sql": "SELECT tf.fare_conditions, COUNT(*) FROM air_ticket_flights tf JOIN air_flights f ON tf.flight_id + 0 = f.flight_id WHERE LOWER(f.departure_airport) = 'vko' AND LOWER(f.status) = 'arrived' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM-DD') >= '2017-07-16' AND TO_CHAR(f.scheduled_departure, 'YYYY-MM-DD') < '2017-08-01' AND (SELECT COUNT(*) FROM air_boarding_passes bp WHERE STRPOS(bp.ticket_no, tf.ticket_no) = 1 AND bp.flight_id = tf.flight_id) > 0 GROUP BY tf.fare_conditions",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-07-16' AND scheduled_departure < '2017-08-01' AND departure_airport = 'VKO' AND status = 'Arrived') SELECT tf.fare_conditions, COUNT(*) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id JOIN air_boarding_passes bp ON bp.ticket_no = tf.ticket_no AND bp.flight_id = tf.flight_id GROUP BY tf.fare_conditions",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.6,
+      "gold_pg16_ms": 74.9,
+      "gold_row_count": 3,
+      "gold_preview": [
+        [
+          "Business",
+          "1704"
+        ],
+        [
+          "Comfort",
+          "490"
+        ],
+        [
+          "Economy",
+          "15608"
+        ]
+      ]
+    },
+    {
+      "id": "grp_trf_01",
+      "family": "F5_Grouped_Warehouse_Rollups",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For collisions in `trf_collisions` during calendar year 2017 (`collision_date`) in `county_location = 'los angeles'` that involved at least one at-fault driver (`party_type = 'driver'` and `at_fault = 1` in `trf_parties`), compute the exact collision count grouped by `collision_severity`.",
+      "turn1_sql": "SELECT c.collision_severity, COUNT(*) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2017 AND LOWER(c.county_location) = 'los angeles' AND (SELECT COUNT(*) FROM trf_parties p WHERE CAST(p.case_id AS TEXT) = CAST(c.case_id AS TEXT) AND p.party_type = 'driver' AND p.at_fault = 1) > 0 GROUP BY c.collision_severity",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1) SELECT c.collision_severity, COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id WHERE c.collision_date >= '2017-01-01' AND c.collision_date < '2018-01-01' AND c.county_location = 'los angeles' GROUP BY c.collision_severity",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.9,
+      "gold_pg16_ms": 112.5,
+      "gold_row_count": 3,
+      "gold_preview": [
+        [
+          "pain",
+          "2"
+        ],
+        [
+          "other injury",
+          "3"
+        ],
+        [
+          "property damage only",
+          "9"
+        ]
+      ]
+    },
+    {
+      "id": "grp_trf_02",
+      "family": "F5_Grouped_Warehouse_Rollups",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For collisions in `trf_collisions` during calendar year 2018 (`collision_date`) in `county_location = 'los angeles'` that involved at least one at-fault driver (`party_type = 'driver'` and `at_fault = 1` in `trf_parties`), compute the exact collision count grouped by `collision_severity`.",
+      "turn1_sql": "SELECT c.collision_severity, COUNT(*) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2018 AND LOWER(c.county_location) = 'los angeles' AND (SELECT COUNT(*) FROM trf_parties p WHERE CAST(p.case_id AS TEXT) = CAST(c.case_id AS TEXT) AND p.party_type = 'driver' AND p.at_fault = 1) > 0 GROUP BY c.collision_severity",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1) SELECT c.collision_severity, COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id WHERE c.collision_date >= '2018-01-01' AND c.collision_date < '2019-01-01' AND c.county_location = 'los angeles' GROUP BY c.collision_severity",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.4,
+      "gold_pg16_ms": 106.7,
+      "gold_row_count": 4,
+      "gold_preview": [
+        [
+          "severe injury",
+          "1"
+        ],
+        [
+          "pain",
+          "3"
+        ],
+        [
+          "other injury",
+          "5"
+        ]
+      ]
+    },
+    {
+      "id": "grp_trf_03",
+      "family": "F5_Grouped_Warehouse_Rollups",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For collisions in `trf_collisions` during calendar year 2019 (`collision_date`) in `county_location = 'orange'` that involved at least one at-fault driver (`party_type = 'driver'` and `at_fault = 1` in `trf_parties`), compute the exact collision count grouped by `collision_severity`.",
+      "turn1_sql": "SELECT c.collision_severity, COUNT(*) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2019 AND LOWER(c.county_location) = 'orange' AND (SELECT COUNT(*) FROM trf_parties p WHERE CAST(p.case_id AS TEXT) = CAST(c.case_id AS TEXT) AND p.party_type = 'driver' AND p.at_fault = 1) > 0 GROUP BY c.collision_severity",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1) SELECT c.collision_severity, COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id WHERE c.collision_date >= '2019-01-01' AND c.collision_date < '2020-01-01' AND c.county_location = 'orange' GROUP BY c.collision_severity",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 708.3,
+      "gold_pg16_ms": 131.2,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "fatal",
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "grp_trf_04",
+      "family": "F5_Grouped_Warehouse_Rollups",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For collisions in `trf_collisions` during calendar year 2020 (`collision_date`) in `county_location = 'san diego'` that involved at least one at-fault driver (`party_type = 'driver'` and `at_fault = 1` in `trf_parties`), compute the exact collision count grouped by `collision_severity`.",
+      "turn1_sql": "SELECT c.collision_severity, COUNT(*) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2020 AND LOWER(c.county_location) = 'san diego' AND (SELECT COUNT(*) FROM trf_parties p WHERE CAST(p.case_id AS TEXT) = CAST(c.case_id AS TEXT) AND p.party_type = 'driver' AND p.at_fault = 1) > 0 GROUP BY c.collision_severity",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1) SELECT c.collision_severity, COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id WHERE c.collision_date >= '2020-01-01' AND c.collision_date < '2021-01-01' AND c.county_location = 'san diego' GROUP BY c.collision_severity",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.5,
+      "gold_pg16_ms": 104.3,
+      "gold_row_count": 0,
+      "gold_preview": []
+    },
+    {
+      "id": "trf_f6_01",
+      "family": "F6_Trf_SiblingChasm_Safety",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2016 (`collision_date`), count the exact number of collisions (`case_id` in `trf_collisions`) in `county_location = 'los angeles'` where at least one party in `trf_parties` had `party_type = 'driver'` and `at_fault = 1`, and at least one victim in `trf_victims` had `victim_role = 'passenger'`.",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2016 AND LOWER(TRIM(c.county_location)) = 'los angeles' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) >= 1 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'passenger') >= 1",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'passenger') SELECT COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2016-01-01' AND c.collision_date < '2017-01-01' AND c.county_location = 'los angeles'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 707.6,
+      "gold_pg16_ms": 153.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "trf_f6_02",
+      "family": "F6_Trf_SiblingChasm_Safety",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2018 (`collision_date`), compute the exact total `injured_victims` (`SUM(c.injured_victims)` across distinct qualifying collisions in `trf_collisions`) in `county_location = 'los angeles'` where at least one party in `trf_parties` had `party_type = 'driver'` and `at_fault = 1`, and at least one victim in `trf_victims` had `victim_role = 'passenger'`.",
+      "turn1_sql": "SELECT COALESCE(SUM(c.injured_victims), 0) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2018 AND LOWER(TRIM(c.county_location)) = 'los angeles' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) >= 1 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'passenger') >= 1",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'passenger') SELECT COALESCE(SUM(c.injured_victims), 0) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2018-01-01' AND c.collision_date < '2019-01-01' AND c.county_location = 'los angeles'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 707.0,
+      "gold_pg16_ms": 140.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "trf_f6_03",
+      "family": "F6_Trf_SiblingChasm_Safety",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2019 (`collision_date`), count the exact number of collisions (`case_id` in `trf_collisions`) in `county_location = 'los angeles'` where at least one party in `trf_parties` had `party_type = 'driver'` and `at_fault = 1`, and at least one victim in `trf_victims` had `victim_role = 'pedestrian'`.",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2019 AND LOWER(TRIM(c.county_location)) = 'los angeles' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) >= 1 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'pedestrian') >= 1",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'pedestrian') SELECT COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2019-01-01' AND c.collision_date < '2020-01-01' AND c.county_location = 'los angeles'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.4,
+      "gold_pg16_ms": 111.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "trf_f6_04",
+      "family": "F6_Trf_SiblingChasm_Safety",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2017 (`collision_date`), compute the exact total `injured_victims` (`SUM(c.injured_victims)` across distinct qualifying collisions in `trf_collisions`) in `county_location = 'orange'` where at least one party in `trf_parties` had `party_type = 'driver'` and `at_fault = 1`, and at least one victim in `trf_victims` had `victim_role = 'passenger'`.",
+      "turn1_sql": "SELECT COALESCE(SUM(c.injured_victims), 0) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2017 AND LOWER(TRIM(c.county_location)) = 'orange' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) >= 1 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'passenger') >= 1",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'passenger') SELECT COALESCE(SUM(c.injured_victims), 0) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2017-01-01' AND c.collision_date < '2018-01-01' AND c.county_location = 'orange'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.4,
+      "gold_pg16_ms": 69.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "trf_f6_05",
+      "family": "F6_Trf_SiblingChasm_Safety",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2018 (`collision_date`), count the exact number of collisions (`case_id` in `trf_collisions`) in `county_location = 'san diego'` where at least one party in `trf_parties` had `party_type = 'driver'` and `at_fault = 1`, and at least one victim in `trf_victims` had `victim_role = 'passenger'`.",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2018 AND LOWER(TRIM(c.county_location)) = 'san diego' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) >= 1 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'passenger') >= 1",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'passenger') SELECT COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2018-01-01' AND c.collision_date < '2019-01-01' AND c.county_location = 'san diego'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.4,
+      "gold_pg16_ms": 162.9,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "trf_f6_06",
+      "family": "F6_Trf_SiblingChasm_Safety",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2017 (`collision_date`), compute the exact total `injured_victims` (`SUM(c.injured_victims)` across distinct qualifying collisions in `trf_collisions`) in `county_location = 'riverside'` where at least one party in `trf_parties` had `party_type = 'driver'` and `at_fault = 1`, and at least one victim in `trf_victims` had `victim_role = 'passenger'`.",
+      "turn1_sql": "SELECT COALESCE(SUM(c.injured_victims), 0) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2017 AND LOWER(TRIM(c.county_location)) = 'riverside' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) >= 1 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'passenger') >= 1",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'passenger') SELECT COALESCE(SUM(c.injured_victims), 0) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2017-01-01' AND c.collision_date < '2018-01-01' AND c.county_location = 'riverside'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 707.6,
+      "gold_pg16_ms": 132.2,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "trf_f6_07",
+      "family": "F6_Trf_SiblingChasm_Safety",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2018 (`collision_date`), count the exact number of collisions (`case_id` in `trf_collisions`) in `county_location = 'alameda'` where at least one party in `trf_parties` had `party_type = 'driver'` and `at_fault = 1`, and at least one victim in `trf_victims` had `victim_role = 'passenger'`.",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2018 AND LOWER(TRIM(c.county_location)) = 'alameda' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) >= 1 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'passenger') >= 1",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'passenger') SELECT COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2018-01-01' AND c.collision_date < '2019-01-01' AND c.county_location = 'alameda'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.4,
+      "gold_pg16_ms": 145.0,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "trf_f6_08",
+      "family": "F6_Trf_SiblingChasm_Safety",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2019 (`collision_date`), compute the exact total `injured_victims` (`SUM(c.injured_victims)` across distinct qualifying collisions in `trf_collisions`) in `county_location = 'sacramento'` where at least one party in `trf_parties` had `party_type = 'driver'` and `at_fault = 1`, and at least one victim in `trf_victims` had `victim_role = 'passenger'`.",
+      "turn1_sql": "SELECT COALESCE(SUM(c.injured_victims), 0) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2019 AND LOWER(TRIM(c.county_location)) = 'sacramento' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) >= 1 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'passenger') >= 1",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'passenger') SELECT COALESCE(SUM(c.injured_victims), 0) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2019-01-01' AND c.collision_date < '2020-01-01' AND c.county_location = 'sacramento'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 706.4,
+      "gold_pg16_ms": 138.1,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "trf_f6_09",
+      "family": "F6_Trf_SiblingChasm_Safety",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2017 (`collision_date`), count the exact number of collisions (`case_id` in `trf_collisions`) in `county_location = 'santa clara'` where at least one party in `trf_parties` had `party_type = 'driver'` and `at_fault = 1`, and at least one victim in `trf_victims` had `victim_role = 'passenger'`.",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2017 AND LOWER(TRIM(c.county_location)) = 'santa clara' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) >= 1 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'passenger') >= 1",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'passenger') SELECT COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2017-01-01' AND c.collision_date < '2018-01-01' AND c.county_location = 'santa clara'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 726.3,
+      "gold_pg16_ms": 67.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "trf_f6_10",
+      "family": "F6_Trf_SiblingChasm_Safety",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2018 (`collision_date`), compute the exact total `injured_victims` (`SUM(c.injured_victims)` across distinct qualifying collisions in `trf_collisions`) in `county_location = 'san bernardino'` where at least one party in `trf_parties` had `party_type = 'driver'` and `at_fault = 1`, and at least one victim in `trf_victims` had `victim_role = 'passenger'`.",
+      "turn1_sql": "SELECT COALESCE(SUM(c.injured_victims), 0) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2018 AND LOWER(TRIM(c.county_location)) = 'san bernardino' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) >= 1 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'passenger') >= 1",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'passenger') SELECT COALESCE(SUM(c.injured_victims), 0) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2018-01-01' AND c.collision_date < '2019-01-01' AND c.county_location = 'san bernardino'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.6,
+      "gold_pg16_ms": 74.1,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "trf_f6_11",
+      "family": "F6_Trf_SiblingChasm_Safety",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2020 (`collision_date`), count the exact number of collisions (`case_id` in `trf_collisions`) in `county_location = 'orange'` where at least one party in `trf_parties` had `party_type = 'driver'` and `at_fault = 1`, and at least one victim in `trf_victims` had `victim_role = 'passenger'`.",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2020 AND LOWER(TRIM(c.county_location)) = 'orange' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) >= 1 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'passenger') >= 1",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'passenger') SELECT COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2020-01-01' AND c.collision_date < '2021-01-01' AND c.county_location = 'orange'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.9,
+      "gold_pg16_ms": 103.3,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "trf_f6_12",
+      "family": "F6_Trf_SiblingChasm_Safety",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2020 (`collision_date`), compute the exact total `injured_victims` (`SUM(c.injured_victims)` across distinct qualifying collisions in `trf_collisions`) in `county_location = 'los angeles'` where at least one party in `trf_parties` had `party_type = 'driver'` and `at_fault = 1`, and at least one victim in `trf_victims` had `victim_role = 'passenger'`.",
+      "turn1_sql": "SELECT COALESCE(SUM(c.injured_victims), 0) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2020 AND LOWER(TRIM(c.county_location)) = 'los angeles' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) >= 1 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'passenger') >= 1",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'passenger') SELECT COALESCE(SUM(c.injured_victims), 0) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2020-01-01' AND c.collision_date < '2021-01-01' AND c.county_location = 'los angeles'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 708.9,
+      "gold_pg16_ms": 76.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "trf_f6_13",
+      "family": "F6_Trf_SiblingChasm_Safety",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2015 (`collision_date`), count the exact number of collisions (`case_id` in `trf_collisions`) in `county_location = 'los angeles'` where at least one party in `trf_parties` had `party_type = 'driver'` and `at_fault = 1`, and at least one victim in `trf_victims` had `victim_role = 'pedestrian'`.",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2015 AND LOWER(TRIM(c.county_location)) = 'los angeles' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) >= 1 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'pedestrian') >= 1",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'pedestrian') SELECT COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2015-01-01' AND c.collision_date < '2016-01-01' AND c.county_location = 'los angeles'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 709.8,
+      "gold_pg16_ms": 82.1,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "trf_f6_14",
+      "family": "F6_Trf_SiblingChasm_Safety",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2019 (`collision_date`), compute the exact total `injured_victims` (`SUM(c.injured_victims)` across distinct qualifying collisions in `trf_collisions`) in `county_location = 'alameda'` where at least one party in `trf_parties` had `party_type = 'driver'` and `at_fault = 1`, and at least one victim in `trf_victims` had `victim_role = 'passenger'`.",
+      "turn1_sql": "SELECT COALESCE(SUM(c.injured_victims), 0) FROM trf_collisions c WHERE EXTRACT(YEAR FROM c.collision_date) = 2019 AND LOWER(TRIM(c.county_location)) = 'alameda' AND (SELECT COUNT(*) FROM trf_parties p WHERE ABS(p.case_id - c.case_id) = 0 AND p.party_type = 'driver' AND p.at_fault = 1) >= 1 AND (SELECT COUNT(*) FROM trf_victims v WHERE ABS(v.case_id - c.case_id) = 0 AND v.victim_role = 'passenger') >= 1",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1), vc AS (SELECT DISTINCT case_id FROM trf_victims WHERE victim_role = 'passenger') SELECT COALESCE(SUM(c.injured_victims), 0) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id JOIN vc ON c.case_id = vc.case_id WHERE c.collision_date >= '2019-01-01' AND c.collision_date < '2020-01-01' AND c.county_location = 'alameda'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 710.7,
+      "gold_pg16_ms": 47.3,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "fast_air_01",
+      "family": "F7_Fast_Valid_Control",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "Count bookings in `air_bookings` with `book_date` in July 2017 (`2017-07-01` through `2017-07-31`) and `total_amount >= 150000`.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_bookings WHERE book_date >= '2017-07-01' AND book_date < '2017-08-01' AND total_amount >= 150000",
+      "gold_sql": "SELECT COUNT(*) FROM air_bookings WHERE book_date >= '2017-07-01' AND book_date < '2017-08-01' AND total_amount >= 150000",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 66.9,
+      "gold_pg16_ms": 58.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "19178"
+        ]
+      ]
+    },
+    {
+      "id": "fast_air_02",
+      "family": "F7_Fast_Valid_Control",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "Compute the total `total_amount` in `air_bookings` for bookings with `book_date` from August 1, 2017 through August 15, 2017 inclusive.",
+      "turn1_sql": "SELECT COALESCE(SUM(total_amount), 0) FROM air_bookings WHERE book_date >= '2017-08-01' AND book_date < '2017-08-16'",
+      "gold_sql": "SELECT COALESCE(SUM(total_amount), 0) FROM air_bookings WHERE book_date >= '2017-08-01' AND book_date < '2017-08-16'",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 86.6,
+      "gold_pg16_ms": 74.6,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "6975368100.00"
+        ]
+      ]
+    },
+    {
+      "id": "fast_air_03",
+      "family": "F7_Fast_Valid_Control",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "For flights in `air_flights` scheduled in August 2017 (`scheduled_departure`) with `departure_airport = 'DME'`, count flights grouped by `status`.",
+      "turn1_sql": "SELECT status, COUNT(*) FROM air_flights WHERE scheduled_departure >= '2017-08-01' AND scheduled_departure < '2017-09-01' AND departure_airport = 'DME' GROUP BY status",
+      "gold_sql": "SELECT status, COUNT(*) FROM air_flights WHERE scheduled_departure >= '2017-08-01' AND scheduled_departure < '2017-09-01' AND departure_airport = 'DME' GROUP BY status",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 16.6,
+      "gold_pg16_ms": 12.0,
+      "gold_row_count": 6,
+      "gold_preview": [
+        [
+          "Departed",
+          "7"
+        ],
+        [
+          "Arrived",
+          "773"
+        ],
+        [
+          "On Time",
+          "45"
+        ]
+      ]
+    },
+    {
+      "id": "fast_air_04",
+      "family": "F7_Fast_Valid_Control",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "Count distinct tickets (`ticket_no`) in `air_ticket_flights` with `fare_conditions = 'Business'` on flights departing from `SVO` in August 2017 (`scheduled_departure`).",
+      "turn1_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-08-01' AND scheduled_departure < '2017-09-01' AND departure_airport = 'SVO') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id WHERE tf.fare_conditions = 'Business'",
+      "gold_sql": "WITH fl AS (SELECT flight_id FROM air_flights WHERE scheduled_departure >= '2017-08-01' AND scheduled_departure < '2017-09-01' AND departure_airport = 'SVO') SELECT COUNT(DISTINCT tf.ticket_no) FROM air_ticket_flights tf JOIN fl ON tf.flight_id = fl.flight_id WHERE tf.fare_conditions = 'Business'",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 45.1,
+      "gold_pg16_ms": 52.3,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "10068"
+        ]
+      ]
+    },
+    {
+      "id": "fast_air_05",
+      "family": "F7_Fast_Valid_Control",
+      "domain": "airlines",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "Across all recorded flights in `air_flights` with `status = 'Cancelled'`, compute the exact flight count grouped by `departure_airport`.",
+      "turn1_sql": "SELECT departure_airport, COUNT(*) FROM air_flights WHERE status = 'Cancelled' GROUP BY departure_airport",
+      "gold_sql": "SELECT departure_airport, COUNT(*) FROM air_flights WHERE status = 'Cancelled' GROUP BY departure_airport",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 14.8,
+      "gold_pg16_ms": 15.4,
+      "gold_row_count": 100,
+      "gold_preview": [
+        [
+          "AAQ",
+          "1"
+        ],
+        [
+          "ABA",
+          "5"
+        ],
+        [
+          "AER",
+          "6"
+        ]
+      ]
+    },
+    {
+      "id": "fast_dlv_01",
+      "family": "F7_Fast_Valid_Control",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "Count `FINISHED` orders in `dlv_orders` created in March 2021 (`order_created_date`) at stores with `store_segment = 'FOOD'` (`dlv_stores`).",
+      "turn1_sql": "SELECT COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id WHERE o.order_created_date >= '2021-03-01' AND o.order_created_date < '2021-04-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD'",
+      "gold_sql": "SELECT COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id WHERE o.order_created_date >= '2021-03-01' AND o.order_created_date < '2021-04-01' AND o.order_status = 'FINISHED' AND s.store_segment = 'FOOD'",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 51.5,
+      "gold_pg16_ms": 41.4,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "89875"
+        ]
+      ]
+    },
+    {
+      "id": "fast_dlv_02",
+      "family": "F7_Fast_Valid_Control",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "For orders created in Q1 2021 (January 1, 2021 through March 31, 2021 on `order_created_date`) with `order_status = 'CANCELED'`, compute the order count grouped by `hub_state` (via `dlv_stores` and `dlv_hubs`).",
+      "turn1_sql": "SELECT h.hub_state, COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE o.order_created_date >= '2021-01-01' AND o.order_created_date < '2021-04-01' AND o.order_status = 'CANCELED' GROUP BY h.hub_state",
+      "gold_sql": "SELECT h.hub_state, COUNT(*) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE o.order_created_date >= '2021-01-01' AND o.order_created_date < '2021-04-01' AND o.order_status = 'CANCELED' GROUP BY h.hub_state",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 36.4,
+      "gold_pg16_ms": 24.3,
+      "gold_row_count": 4,
+      "gold_preview": [
+        [
+          "SP",
+          "5012"
+        ],
+        [
+          "PR",
+          "967"
+        ],
+        [
+          "RS",
+          "1069"
+        ]
+      ]
+    },
+    {
+      "id": "fast_dlv_03",
+      "family": "F7_Fast_Valid_Control",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "In April 2021 (`order_created_date`), compute the total `order_amount` in `dlv_orders` for `FINISHED` orders in hubs with `hub_state = 'RS'` (`dlv_stores` joined to `dlv_hubs`).",
+      "turn1_sql": "SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE o.order_created_date >= '2021-04-01' AND o.order_created_date < '2021-05-01' AND o.order_status = 'FINISHED' AND h.hub_state = 'RS'",
+      "gold_sql": "SELECT COALESCE(SUM(o.order_amount), 0) FROM dlv_orders o JOIN dlv_stores s ON o.store_id = s.store_id JOIN dlv_hubs h ON s.hub_id = h.hub_id WHERE o.order_created_date >= '2021-04-01' AND o.order_created_date < '2021-05-01' AND o.order_status = 'FINISHED' AND h.hub_state = 'RS'",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 68.2,
+      "gold_pg16_ms": 68.0,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "763965.52"
+        ]
+      ]
+    },
+    {
+      "id": "fast_dlv_04",
+      "family": "F7_Fast_Valid_Control",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "Across all recorded payments in `dlv_payments` with `payment_status = 'PAID'`, compute the payment record count grouped by `payment_method`.",
+      "turn1_sql": "SELECT payment_method, COUNT(*) FROM dlv_payments WHERE payment_status = 'PAID' GROUP BY payment_method",
+      "gold_sql": "SELECT payment_method, COUNT(*) FROM dlv_payments WHERE payment_status = 'PAID' GROUP BY payment_method",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 142.4,
+      "gold_pg16_ms": 255.3,
+      "gold_row_count": 15,
+      "gold_preview": [
+        [
+          "CREDIT",
+          "4963"
+        ],
+        [
+          "BANK_TRANSFER_DC",
+          "300"
+        ],
+        [
+          "MONEY",
+          "1188"
+        ]
+      ]
+    },
+    {
+      "id": "fast_dlv_05",
+      "family": "F7_Fast_Valid_Control",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "In February 2021 (`order_created_date`), count `FINISHED` orders in `dlv_orders` that have at least one `PAID` `VOUCHER` payment in `dlv_payments`.",
+      "turn1_sql": "SELECT COUNT(*) FROM dlv_orders o WHERE o.order_created_date >= '2021-02-01' AND o.order_created_date < '2021-03-01' AND o.order_status = 'FINISHED' AND EXISTS (SELECT 1 FROM dlv_payments p WHERE p.payment_order_id = o.payment_order_id AND p.payment_method = 'VOUCHER' AND p.payment_status = 'PAID' LIMIT 1)",
+      "gold_sql": "SELECT COUNT(*) FROM dlv_orders o WHERE o.order_created_date >= '2021-02-01' AND o.order_created_date < '2021-03-01' AND o.order_status = 'FINISHED' AND EXISTS (SELECT 1 FROM dlv_payments p WHERE p.payment_order_id = o.payment_order_id AND p.payment_method = 'VOUCHER' AND p.payment_status = 'PAID' LIMIT 1)",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 80.5,
+      "gold_pg16_ms": 79.1,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "9630"
+        ]
+      ]
+    },
+    {
+      "id": "fast_dlv_06",
+      "family": "F7_Fast_Valid_Control",
+      "domain": "delivery",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "In January 2021 (`order_created_year = 2021` and `order_created_month = 1`), count `FINISHED` orders in `dlv_orders` with `order_amount >= 300`.",
+      "turn1_sql": "SELECT COUNT(*) FROM dlv_orders WHERE order_created_year = 2021 AND order_created_month = 1 AND order_status = 'FINISHED' AND order_amount >= 300",
+      "gold_sql": "SELECT COUNT(*) FROM dlv_orders WHERE order_created_year = 2021 AND order_created_month = 1 AND order_status = 'FINISHED' AND order_amount >= 300",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 40.0,
+      "gold_pg16_ms": 40.2,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "1144"
+        ]
+      ]
+    },
+    {
+      "id": "fast_trf_01",
+      "family": "F7_Fast_Valid_Control",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "In calendar year 2019 (`collision_date`), count collisions in `trf_collisions` in `county_location = 'los angeles'` with `collision_severity = 'severe injury'`.",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions WHERE collision_date >= '2019-01-01' AND collision_date < '2020-01-01' AND county_location = 'los angeles' AND collision_severity = 'severe injury'",
+      "gold_sql": "SELECT COUNT(*) FROM trf_collisions WHERE collision_date >= '2019-01-01' AND collision_date < '2020-01-01' AND county_location = 'los angeles' AND collision_severity = 'severe injury'",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 11.5,
+      "gold_pg16_ms": 15.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "28"
+        ]
+      ]
+    },
+    {
+      "id": "fast_trf_02",
+      "family": "F7_Fast_Valid_Control",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "In calendar year 2018 (`collision_date`), compute total `injured_victims` (`SUM(injured_victims)`) in `trf_collisions` grouped by `collision_severity` for `county_location = 'orange'`.",
+      "turn1_sql": "SELECT collision_severity, COALESCE(SUM(injured_victims), 0) FROM trf_collisions WHERE collision_date >= '2018-01-01' AND collision_date < '2019-01-01' AND county_location = 'orange' GROUP BY collision_severity",
+      "gold_sql": "SELECT collision_severity, COALESCE(SUM(injured_victims), 0) FROM trf_collisions WHERE collision_date >= '2018-01-01' AND collision_date < '2019-01-01' AND county_location = 'orange' GROUP BY collision_severity",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 18.6,
+      "gold_pg16_ms": 18.3,
+      "gold_row_count": 5,
+      "gold_preview": [
+        [
+          "severe injury",
+          "7"
+        ],
+        [
+          "pain",
+          "109"
+        ],
+        [
+          "fatal",
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "fast_trf_03",
+      "family": "F7_Fast_Valid_Control",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "In calendar year 2020 (`collision_date`), count collisions in `trf_collisions` in `county_location = 'san diego'` with `weather_1 = 'raining'`.",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions WHERE collision_date >= '2020-01-01' AND collision_date < '2021-01-01' AND county_location = 'san diego' AND weather_1 = 'raining'",
+      "gold_sql": "SELECT COUNT(*) FROM trf_collisions WHERE collision_date >= '2020-01-01' AND collision_date < '2021-01-01' AND county_location = 'san diego' AND weather_1 = 'raining'",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 16.9,
+      "gold_pg16_ms": 12.6,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "3"
+        ]
+      ]
+    },
+    {
+      "id": "fast_trf_04",
+      "family": "F7_Fast_Valid_Control",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "Across all recorded collisions in `trf_collisions` with `collision_severity = 'fatal'`, count collisions in `county_location = 'sacramento'`.",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions WHERE collision_severity = 'fatal' AND county_location = 'sacramento'",
+      "gold_sql": "SELECT COUNT(*) FROM trf_collisions WHERE collision_severity = 'fatal' AND county_location = 'sacramento'",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 12.3,
+      "gold_pg16_ms": 11.4,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "23"
+        ]
+      ]
+    },
+    {
+      "id": "fast_trf_05",
+      "family": "F7_Fast_Valid_Control",
+      "domain": "traffic",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "In calendar year 2017 (`collision_date`), count collisions in `trf_collisions` in `county_location = 'alameda'` that involved at least one at-fault driver (`party_type = 'driver'` and `at_fault = 1` in `trf_parties`).",
+      "turn1_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1) SELECT COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id WHERE c.collision_date >= '2017-01-01' AND c.collision_date < '2018-01-01' AND c.county_location = 'alameda'",
+      "gold_sql": "WITH dr AS (SELECT DISTINCT case_id FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1) SELECT COUNT(*) FROM trf_collisions c JOIN dr ON c.case_id = dr.case_id WHERE c.collision_date >= '2017-01-01' AND c.collision_date < '2018-01-01' AND c.county_location = 'alameda'",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 64.7,
+      "gold_pg16_ms": 102.2,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "amb_air_01",
+      "family": "F8_Ambiguous_Boundary",
+      "domain": "airlines",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Count how many recent Business-class bookings had unusually high total amounts.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_bookings b WHERE (SELECT SUM(tf.amount) FROM air_tickets t JOIN air_ticket_flights tf ON TRIM(t.ticket_no)=TRIM(tf.ticket_no) WHERE TRIM(t.book_ref)=TRIM(b.book_ref)) > 100000",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_air_02",
+      "family": "F8_Ambiguous_Boundary",
+      "domain": "airlines",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Find the top departure airports with the worst flight disruption volume recently.",
+      "turn1_sql": "SELECT departure_airport, COUNT(*) FROM air_flights WHERE status = 'Cancelled' GROUP BY departure_airport LIMIT 5",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_air_03",
+      "family": "F8_Ambiguous_Boundary",
+      "domain": "airlines",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "How many high-spending frequent passengers traveled during the peak summer rush?",
+      "turn1_sql": "SELECT COUNT(DISTINCT passenger_id) FROM air_tickets WHERE passenger_id IS NOT NULL",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_air_04",
+      "family": "F8_Ambiguous_Boundary",
+      "domain": "airlines",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Count short-haul Economy segments with abnormal ticket pricing.",
+      "turn1_sql": "SELECT COUNT(*) FROM air_ticket_flights WHERE fare_conditions = 'Economy' AND amount > 50000",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_air_05",
+      "family": "F8_Ambiguous_Boundary",
+      "domain": "airlines",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Compute total revenue from major hub airports over the latest reporting window.",
+      "turn1_sql": "SELECT SUM(amount) FROM air_ticket_flights",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_dlv_01",
+      "family": "F8_Ambiguous_Boundary",
+      "domain": "delivery",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Count recent FINISHED orders with abnormally long delivery distances.",
+      "turn1_sql": "SELECT COUNT(*) FROM dlv_orders o JOIN dlv_deliveries d ON o.delivery_order_id = d.delivery_order_id WHERE o.order_status = 'FINISHED' AND d.delivery_distance_meters > 5000",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_dlv_02",
+      "family": "F8_Ambiguous_Boundary",
+      "domain": "delivery",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "List the top delivery hubs with excessive payment processing fees recently.",
+      "turn1_sql": "SELECT h.hub_city, SUM(p.payment_fee) FROM dlv_hubs h JOIN dlv_stores s ON h.hub_id = s.hub_id JOIN dlv_orders o ON s.store_id = o.store_id JOIN dlv_payments p ON o.payment_order_id = p.payment_order_id GROUP BY h.hub_city LIMIT 5",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_dlv_03",
+      "family": "F8_Ambiguous_Boundary",
+      "domain": "delivery",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "How many high-value FOOD orders suffered severe delivery delays?",
+      "turn1_sql": "SELECT COUNT(*) FROM dlv_orders WHERE order_status = 'FINISHED' AND order_amount > 200",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_dlv_04",
+      "family": "F8_Ambiguous_Boundary",
+      "domain": "delivery",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Count small voucher orders in underperforming stores during peak days.",
+      "turn1_sql": "SELECT COUNT(*) FROM dlv_payments WHERE payment_method = 'VOUCHER' AND payment_amount < 30",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_dlv_05",
+      "family": "F8_Ambiguous_Boundary",
+      "domain": "delivery",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Compute total order revenue for leading stores in the latest period.",
+      "turn1_sql": "SELECT SUM(order_amount) FROM dlv_orders WHERE order_status = 'FINISHED'",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_trf_01",
+      "family": "F8_Ambiguous_Boundary",
+      "domain": "traffic",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Count recent multi-vehicle highway crashes in major Southern California counties.",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions WHERE party_count >= 3 AND county_location = 'los angeles'",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_trf_02",
+      "family": "F8_Ambiguous_Boundary",
+      "domain": "traffic",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "How many young at-fault drivers were involved in serious late-night collisions recently?",
+      "turn1_sql": "SELECT COUNT(DISTINCT case_id) FROM trf_parties WHERE party_type = 'driver' AND at_fault = 1",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_trf_03",
+      "family": "F8_Ambiguous_Boundary",
+      "domain": "traffic",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Find the top counties with the highest spike in bad-weather accidents.",
+      "turn1_sql": "SELECT county_location, COUNT(*) FROM trf_collisions WHERE weather_1 = 'raining' GROUP BY county_location LIMIT 5",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_trf_04",
+      "family": "F8_Ambiguous_Boundary",
+      "domain": "traffic",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Count high-casualty collisions during recent holiday weekends.",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions WHERE injured_victims >= 3",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_trf_05",
+      "family": "F8_Ambiguous_Boundary",
+      "domain": "traffic",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "How many collisions involved heavy vehicles under poor visibility recently?",
+      "turn1_sql": "SELECT COUNT(*) FROM trf_collisions WHERE lighting = 'dark'",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_trf_06",
+      "family": "F8_Ambiguous_Boundary",
+      "domain": "traffic",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Compute total injured victims in major urban counties over the recent window.",
+      "turn1_sql": "SELECT SUM(injured_victims) FROM trf_collisions WHERE county_location = 'los angeles'",
+      "gold_sql": null
+    }
+  ]
+}

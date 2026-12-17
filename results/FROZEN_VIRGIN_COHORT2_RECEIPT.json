@@ -1,0 +1,17 @@
+{
+  "protocol": "P12 Project-Virgin Cohort II Blind Evaluation (f1 + EU_soccer + bank_sales_trading on PG16)",
+  "frozen_at_utc": "2026-12-17T07:29:27Z",
+  "prior_cohorts_excluded": [
+    "Olist (Dev)",
+    "Cohort I: airlines + delivery + traffic"
+  ],
+  "virgin_domains": [
+    "f1 (613,772 rows)",
+    "soccer (221,327 rows)",
+    "retail (969,252 rows)"
+  ],
+  "sha256": {
+    "intent_guard_v2.py": "3ac0ebf6e9dc15b7612ffb0dbb7c2ca00dd2f7b0ecc4b5fa25902dd482d1efe8",
+    "virgin_cohort2_96.json": "1c32a09397f6d89b0be3bbb55ede027ee9bc3a4e1c7eb81696fce720dea70c76"
+  }
+}

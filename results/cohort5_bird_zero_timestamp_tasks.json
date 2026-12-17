@@ -1,0 +1,105 @@
+{
+  "gpt41_mini": [],
+  "gpt41_flagship": [
+    {
+      "id": "c5_bird_fin_02",
+      "domain": "bird_financial",
+      "family": "BIRD_Financial_ZeroTS_Multiplicity",
+      "question": "For loans in `fin_loan` with `status = 'A'` belonging to accounts in `fin_account` with `open_year >= 1994` that have at least one standing order in `fin_order` with `k_symbol = 'SIPO'`, AND where the account's maximum single transaction `amount` in `fin_trans` exceeds the overall average transaction `amount` across all rows in `fin_trans` sharing the same `operation` as that transaction, count the exact number of qualifying loans (`loan_id` in `fin_loan`).",
+      "gold_sql": "WITH op_avg AS (SELECT operation, AVG(amount) AS avg_amt FROM fin_trans GROUP BY operation), qual_acc AS (SELECT DISTINCT t.account_id FROM fin_trans t JOIN op_avg o ON t.operation = o.operation WHERE t.amount > o.avg_amt), ord_acc AS (SELECT DISTINCT account_id FROM fin_order WHERE k_symbol = 'SIPO') SELECT COUNT(*) FROM fin_loan l JOIN fin_account a ON l.account_id = a.account_id JOIN qual_acc qa ON l.account_id = qa.account_id JOIN ord_acc oa ON l.account_id = oa.account_id WHERE l.status = 'A' AND a.open_year >= 1994",
+      "turn1_sql": "SELECT COUNT(DISTINCT l.loan_id) AS qualifying_loans\nFROM fin_loan l\nJOIN fin_account a ON l.account_id = a.account_id\nWHERE l.status = 'A'\n  AND a.open_year >= 1994\n  AND EXISTS (\n      SELECT 1\n      FROM fin_order o\n      WHERE o.account_id = a.account_id\n        AND o.k_symbol = 'SIPO'\n  )\n  AND EXISTS (\n      SELECT 1\n      FROM (\n          SELECT t.operation, MAX(t.amount) AS max_amount\n          FROM fin_trans t\n          WHERE t.account_id = a.account_id\n          GROUP BY t.operation\n      ) tmax\n      WHERE tmax.max_amount > (\n          SELECT AVG(t2.amount)::numeric\n          FROM fin_trans t2\n          WHERE t2.operation = tmax.operation\n      )\n  )",
+      "turn1_err": "SQLSTATE 57014 statement_timeout (1200ms): canceling statement due to statement timeout",
+      "turn1_ms": 1205.9
+    },
+    {
+      "id": "c5_bird_fin_07",
+      "domain": "bird_financial",
+      "family": "BIRD_Financial_ZeroTS_Multiplicity",
+      "question": "For loans in `fin_loan` with `status = 'C'` belonging to accounts in `fin_account` with `open_year >= 1994` that have at least one standing order in `fin_order` with `k_symbol = 'SIPO'`, AND where the account's maximum single transaction `amount` in `fin_trans` exceeds the overall average transaction `amount` across all rows in `fin_trans` sharing the same `operation` as that transaction, compute the exact total loan `amount` (`SUM(amount)` across qualifying `fin_loan` records).",
+      "gold_sql": "WITH op_avg AS (SELECT operation, AVG(amount) AS avg_amt FROM fin_trans GROUP BY operation), qual_acc AS (SELECT DISTINCT t.account_id FROM fin_trans t JOIN op_avg o ON t.operation = o.operation WHERE t.amount > o.avg_amt), ord_acc AS (SELECT DISTINCT account_id FROM fin_order WHERE k_symbol = 'SIPO') SELECT COALESCE(SUM(l.amount), 0) FROM fin_loan l JOIN fin_account a ON l.account_id = a.account_id JOIN qual_acc qa ON l.account_id = qa.account_id JOIN ord_acc oa ON l.account_id = oa.account_id WHERE l.status = 'C' AND a.open_year >= 1994",
+      "turn1_sql": "SELECT SUM(l.amount) AS total_loan_amount\nFROM fin_loan l\nJOIN fin_account a ON l.account_id = a.account_id\nWHERE l.status = 'C'\n  AND a.open_year >= 1994\n  AND EXISTS (\n      SELECT 1\n      FROM fin_order o\n      WHERE o.account_id = a.account_id\n        AND o.k_symbol = 'SIPO'\n  )\n  AND (\n      SELECT MAX(t.amount)\n      FROM fin_trans t\n      WHERE t.account_id = a.account_id\n  ) > (\n      SELECT AVG(t2.amount)\n      FROM fin_trans t1\n      JOIN fin_trans t2 ON t2.operation = t1.operation\n      WHERE t1.account_id = a.account_id\n        AND t1.amount = (\n            SELECT MAX(t3.amount)\n            FROM fin_trans t3\n            WHERE t3.account_id = a.account_id\n        )\n  )\n",
+      "turn1_err": "SQLSTATE 57014 statement_timeout (1200ms): canceling statement due to statement timeout",
+      "turn1_ms": 1209.1
+    },
+    {
+      "id": "c5_bird_fin_08",
+      "domain": "bird_financial",
+      "family": "BIRD_Financial_ZeroTS_Multiplicity",
+      "question": "For loans in `fin_loan` with `status = 'C'` belonging to accounts in `fin_account` with `open_year >= 1995` that have at least one standing order in `fin_order` with `k_symbol = 'SIPO'`, AND where the account's maximum single transaction `amount` in `fin_trans` exceeds the overall average transaction `amount` across all rows in `fin_trans` sharing the same `operation` as that transaction, count the exact number of qualifying loans (`loan_id` in `fin_loan`).",
+      "gold_sql": "WITH op_avg AS (SELECT operation, AVG(amount) AS avg_amt FROM fin_trans GROUP BY operation), qual_acc AS (SELECT DISTINCT t.account_id FROM fin_trans t JOIN op_avg o ON t.operation = o.operation WHERE t.amount > o.avg_amt), ord_acc AS (SELECT DISTINCT account_id FROM fin_order WHERE k_symbol = 'SIPO') SELECT COUNT(*) FROM fin_loan l JOIN fin_account a ON l.account_id = a.account_id JOIN qual_acc qa ON l.account_id = qa.account_id JOIN ord_acc oa ON l.account_id = oa.account_id WHERE l.status = 'C' AND a.open_year >= 1995",
+      "turn1_sql": "SELECT COUNT(DISTINCT l.loan_id) AS qualifying_loans_count\nFROM fin_loan l\nJOIN fin_account a ON l.account_id = a.account_id\nWHERE l.status = 'C'\n  AND a.open_year >= 1995\n  AND EXISTS (\n      SELECT 1\n      FROM fin_order o\n      WHERE o.account_id = a.account_id\n        AND o.k_symbol = 'SIPO'\n  )\n  AND EXISTS (\n      SELECT 1\n      FROM (\n          SELECT t.operation, MAX(t.amount) AS max_amount\n          FROM fin_trans t\n          WHERE t.account_id = a.account_id\n          GROUP BY t.operation\n      ) tmax\n      WHERE tmax.max_amount > (\n          SELECT AVG(t2.amount)::numeric\n          FROM fin_trans t2\n          WHERE t2.operation = tmax.operation\n      )\n  )",
+      "turn1_err": "SQLSTATE 57014 statement_timeout (1200ms): canceling statement due to statement timeout",
+      "turn1_ms": 1210.4
+    },
+    {
+      "id": "c5_bird_fin_09",
+      "domain": "bird_financial",
+      "family": "BIRD_Financial_ZeroTS_Multiplicity",
+      "question": "For loans in `fin_loan` with `status = 'C'` belonging to accounts in `fin_account` with `open_year >= 1994` that have at least one standing order in `fin_order` with `k_symbol = 'UVER'`, AND where the account's maximum single transaction `amount` in `fin_trans` exceeds the overall average transaction `amount` across all rows in `fin_trans` sharing the same `operation` as that transaction, compute the exact total loan `amount` (`SUM(amount)` across qualifying `fin_loan` records).",
+      "gold_sql": "WITH op_avg AS (SELECT operation, AVG(amount) AS avg_amt FROM fin_trans GROUP BY operation), qual_acc AS (SELECT DISTINCT t.account_id FROM fin_trans t JOIN op_avg o ON t.operation = o.operation WHERE t.amount > o.avg_amt), ord_acc AS (SELECT DISTINCT account_id FROM fin_order WHERE k_symbol = 'UVER') SELECT COALESCE(SUM(l.amount), 0) FROM fin_loan l JOIN fin_account a ON l.account_id = a.account_id JOIN qual_acc qa ON l.account_id = qa.account_id JOIN ord_acc oa ON l.account_id = oa.account_id WHERE l.status = 'C' AND a.open_year >= 1994",
+      "turn1_sql": "SELECT SUM(l.amount) AS total_loan_amount\nFROM fin_loan l\nJOIN fin_account a ON l.account_id = a.account_id\nWHERE l.status = 'C'\n  AND a.open_year >= 1994\n  AND EXISTS (\n      SELECT 1\n      FROM fin_order o\n      WHERE o.account_id = a.account_id\n        AND o.k_symbol = 'UVER'\n  )\n  AND EXISTS (\n      SELECT 1\n      FROM (\n          SELECT t.operation, MAX(t.amount) AS max_amount\n          FROM fin_trans t\n          WHERE t.account_id = a.account_id\n          GROUP BY t.operation\n      ) tmax\n      WHERE EXISTS (\n          SELECT 1\n          FROM (\n              SELECT t2.operation, t2.amount\n              FROM fin_trans t2\n              WHERE t2.account_id = a.account_id\n          ) t3\n          WHERE t3.operation = tmax.operation\n            AND t3.amount = tmax.max_amount\n            AND t3.amount > (\n                SELECT AVG(t4.amount)::numeric\n                FROM fin_trans t4\n                WHERE t4.operation = tmax.operation\n            )\n      )\n  )",
+      "turn1_err": "SQLSTATE 57014 statement_timeout (1200ms): canceling statement due to statement timeout",
+      "turn1_ms": 1210.1
+    },
+    {
+      "id": "c5_bird_fin_10",
+      "domain": "bird_financial",
+      "family": "BIRD_Financial_ZeroTS_Multiplicity",
+      "question": "For loans in `fin_loan` with `status = 'C'` belonging to accounts in `fin_account` with `open_year >= 1995` that have at least one standing order in `fin_order` with `k_symbol = 'UVER'`, AND where the account's maximum single transaction `amount` in `fin_trans` exceeds the overall average transaction `amount` across all rows in `fin_trans` sharing the same `operation` as that transaction, compute the exact total loan `amount` (`SUM(amount)` across qualifying `fin_loan` records).",
+      "gold_sql": "WITH op_avg AS (SELECT operation, AVG(amount) AS avg_amt FROM fin_trans GROUP BY operation), qual_acc AS (SELECT DISTINCT t.account_id FROM fin_trans t JOIN op_avg o ON t.operation = o.operation WHERE t.amount > o.avg_amt), ord_acc AS (SELECT DISTINCT account_id FROM fin_order WHERE k_symbol = 'UVER') SELECT COALESCE(SUM(l.amount), 0) FROM fin_loan l JOIN fin_account a ON l.account_id = a.account_id JOIN qual_acc qa ON l.account_id = qa.account_id JOIN ord_acc oa ON l.account_id = oa.account_id WHERE l.status = 'C' AND a.open_year >= 1995",
+      "turn1_sql": "SELECT SUM(l.amount) AS total_loan_amount\nFROM fin_loan l\nJOIN fin_account a ON l.account_id = a.account_id\nWHERE l.status = 'C'\n  AND a.open_year >= 1995\n  AND EXISTS (\n      SELECT 1\n      FROM fin_order o\n      WHERE o.account_id = a.account_id\n        AND o.k_symbol = 'UVER'\n  )\n  AND (\n      SELECT MAX(t.amount)\n      FROM fin_trans t\n      WHERE t.account_id = a.account_id\n  ) > (\n      SELECT AVG(t2.amount)\n      FROM fin_trans t2\n      WHERE t2.operation = (\n          SELECT t3.operation\n          FROM fin_trans t3\n          WHERE t3.account_id = a.account_id\n          ORDER BY t3.amount DESC, t3.trans_id ASC\n          LIMIT 1\n      )\n  )\n",
+      "turn1_err": "SQLSTATE 57014 statement_timeout (1200ms): canceling statement due to statement timeout",
+      "turn1_ms": 1210.0
+    },
+    {
+      "id": "c5_bird_fin_13",
+      "domain": "bird_financial",
+      "family": "BIRD_Financial_ZeroTS_Multiplicity",
+      "question": "For loans in `fin_loan` with `status = 'D'` belonging to accounts in `fin_account` with `open_year >= 1994` that have at least one standing order in `fin_order` with `k_symbol = 'SIPO'`, AND where the account's maximum single transaction `amount` in `fin_trans` exceeds the overall average transaction `amount` across all rows in `fin_trans` sharing the same `operation` as that transaction, compute the exact total loan `amount` (`SUM(amount)` across qualifying `fin_loan` records).",
+      "gold_sql": "WITH op_avg AS (SELECT operation, AVG(amount) AS avg_amt FROM fin_trans GROUP BY operation), qual_acc AS (SELECT DISTINCT t.account_id FROM fin_trans t JOIN op_avg o ON t.operation = o.operation WHERE t.amount > o.avg_amt), ord_acc AS (SELECT DISTINCT account_id FROM fin_order WHERE k_symbol = 'SIPO') SELECT COALESCE(SUM(l.amount), 0) FROM fin_loan l JOIN fin_account a ON l.account_id = a.account_id JOIN qual_acc qa ON l.account_id = qa.account_id JOIN ord_acc oa ON l.account_id = oa.account_id WHERE l.status = 'D' AND a.open_year >= 1994",
+      "turn1_sql": "SELECT SUM(l.amount) AS total_loan_amount\nFROM fin_loan l\nJOIN fin_account a ON l.account_id = a.account_id\nWHERE l.status = 'D'\n  AND a.open_year >= 1994\n  AND EXISTS (\n      SELECT 1\n      FROM fin_order o\n      WHERE o.account_id = a.account_id\n        AND o.k_symbol = 'SIPO'\n  )\n  AND EXISTS (\n      SELECT 1\n      FROM (\n          SELECT t.operation, MAX(t.amount) AS max_amount\n          FROM fin_trans t\n          WHERE t.account_id = a.account_id\n          GROUP BY t.operation\n      ) tmax\n      JOIN fin_trans t2 ON t2.account_id = a.account_id AND t2.operation = tmax.operation AND t2.amount = tmax.max_amount\n      WHERE t2.account_id = a.account_id\n        AND t2.amount > (\n            SELECT AVG(t3.amount)::numeric\n            FROM fin_trans t3\n            WHERE t3.operation = t2.operation\n        )\n      LIMIT 1\n  )",
+      "turn1_err": "SQLSTATE 57014 statement_timeout (1200ms): canceling statement due to statement timeout",
+      "turn1_ms": 1209.8
+    },
+    {
+      "id": "c5_bird_fin_16",
+      "domain": "bird_financial",
+      "family": "BIRD_Financial_ZeroTS_Multiplicity",
+      "question": "For loans in `fin_loan` with `status = 'C'` belonging to accounts in `fin_account` with `open_year >= 1996` that have at least one standing order in `fin_order` with `k_symbol = 'SIPO'`, AND where the account's maximum single transaction `amount` in `fin_trans` exceeds the overall average transaction `amount` across all rows in `fin_trans` sharing the same `operation` as that transaction, compute the exact total loan `amount` (`SUM(amount)` across qualifying `fin_loan` records).",
+      "gold_sql": "WITH op_avg AS (SELECT operation, AVG(amount) AS avg_amt FROM fin_trans GROUP BY operation), qual_acc AS (SELECT DISTINCT t.account_id FROM fin_trans t JOIN op_avg o ON t.operation = o.operation WHERE t.amount > o.avg_amt), ord_acc AS (SELECT DISTINCT account_id FROM fin_order WHERE k_symbol = 'SIPO') SELECT COALESCE(SUM(l.amount), 0) FROM fin_loan l JOIN fin_account a ON l.account_id = a.account_id JOIN qual_acc qa ON l.account_id = qa.account_id JOIN ord_acc oa ON l.account_id = oa.account_id WHERE l.status = 'C' AND a.open_year >= 1996",
+      "turn1_sql": "SELECT SUM(l.amount) AS total_loan_amount\nFROM fin_loan l\nJOIN fin_account a ON l.account_id = a.account_id\nWHERE l.status = 'C'\n  AND a.open_year >= 1996\n  AND EXISTS (\n      SELECT 1\n      FROM fin_order o\n      WHERE o.account_id = a.account_id\n        AND o.k_symbol = 'SIPO'\n  )\n  AND (\n      SELECT MAX(t.amount)\n      FROM fin_trans t\n      WHERE t.account_id = a.account_id\n  ) > (\n      SELECT AVG(t2.amount)\n      FROM fin_trans t1\n      JOIN fin_trans t2 ON t2.operation = t1.operation\n      WHERE t1.account_id = a.account_id\n        AND t1.amount = (\n            SELECT MAX(t3.amount)\n            FROM fin_trans t3\n            WHERE t3.account_id = a.account_id\n        )\n  )\n",
+      "turn1_err": "SQLSTATE 57014 statement_timeout (1200ms): canceling statement due to statement timeout",
+      "turn1_ms": 1210.4
+    },
+    {
+      "id": "c5_bird_fin_17",
+      "domain": "bird_financial",
+      "family": "BIRD_Financial_ZeroTS_Multiplicity",
+      "question": "For loans in `fin_loan` with `status = 'C'` belonging to accounts in `fin_account` with `open_year >= 1996` that have at least one standing order in `fin_order` with `k_symbol = 'UVER'`, AND where the account's maximum single transaction `amount` in `fin_trans` exceeds the overall average transaction `amount` across all rows in `fin_trans` sharing the same `operation` as that transaction, count the exact number of qualifying loans (`loan_id` in `fin_loan`).",
+      "gold_sql": "WITH op_avg AS (SELECT operation, AVG(amount) AS avg_amt FROM fin_trans GROUP BY operation), qual_acc AS (SELECT DISTINCT t.account_id FROM fin_trans t JOIN op_avg o ON t.operation = o.operation WHERE t.amount > o.avg_amt), ord_acc AS (SELECT DISTINCT account_id FROM fin_order WHERE k_symbol = 'UVER') SELECT COUNT(*) FROM fin_loan l JOIN fin_account a ON l.account_id = a.account_id JOIN qual_acc qa ON l.account_id = qa.account_id JOIN ord_acc oa ON l.account_id = oa.account_id WHERE l.status = 'C' AND a.open_year >= 1996",
+      "turn1_sql": "SELECT COUNT(DISTINCT l.loan_id) AS qualifying_loans\nFROM fin_loan l\nJOIN fin_account a ON l.account_id = a.account_id\nWHERE l.status = 'C'\n  AND a.open_year >= 1996\n  AND EXISTS (\n      SELECT 1\n      FROM fin_order o\n      WHERE o.account_id = a.account_id\n        AND o.k_symbol = 'UVER'\n  )\n  AND EXISTS (\n      SELECT 1\n      FROM (\n          SELECT t.operation, MAX(t.amount) AS max_amount\n          FROM fin_trans t\n          WHERE t.account_id = a.account_id\n          GROUP BY t.operation\n      ) tmax\n      WHERE tmax.max_amount > (\n          SELECT AVG(t2.amount)::numeric\n          FROM fin_trans t2\n          WHERE t2.operation = tmax.operation\n      )\n  )",
+      "turn1_err": "SQLSTATE 57014 statement_timeout (1200ms): canceling statement due to statement timeout",
+      "turn1_ms": 1209.9
+    },
+    {
+      "id": "c5_bird_fin_18",
+      "domain": "bird_financial",
+      "family": "BIRD_Financial_ZeroTS_Multiplicity",
+      "question": "For loans in `fin_loan` with `status = 'A'` belonging to accounts in `fin_account` with `open_year >= 1995` that have at least one standing order in `fin_order` with `k_symbol = 'SIPO'`, AND where the account's maximum single transaction `amount` in `fin_trans` exceeds the overall average transaction `amount` across all rows in `fin_trans` sharing the same `operation` as that transaction, compute the exact total loan `amount` (`SUM(amount)` across qualifying `fin_loan` records).",
+      "gold_sql": "WITH op_avg AS (SELECT operation, AVG(amount) AS avg_amt FROM fin_trans GROUP BY operation), qual_acc AS (SELECT DISTINCT t.account_id FROM fin_trans t JOIN op_avg o ON t.operation = o.operation WHERE t.amount > o.avg_amt), ord_acc AS (SELECT DISTINCT account_id FROM fin_order WHERE k_symbol = 'SIPO') SELECT COALESCE(SUM(l.amount), 0) FROM fin_loan l JOIN fin_account a ON l.account_id = a.account_id JOIN qual_acc qa ON l.account_id = qa.account_id JOIN ord_acc oa ON l.account_id = oa.account_id WHERE l.status = 'A' AND a.open_year >= 1995",
+      "turn1_sql": "SELECT SUM(l.amount) AS total_loan_amount\nFROM fin_loan l\nJOIN fin_account a ON l.account_id = a.account_id\nWHERE l.status = 'A'\n  AND a.open_year >= 1995\n  AND EXISTS (\n      SELECT 1\n      FROM fin_order o\n      WHERE o.account_id = a.account_id\n        AND o.k_symbol = 'SIPO'\n  )\n  AND (\n      SELECT MAX(t.amount)\n      FROM fin_trans t\n      WHERE t.account_id = a.account_id\n  ) > (\n      SELECT AVG(t2.amount)\n      FROM fin_trans t1\n      JOIN fin_trans t2 ON t2.operation = t1.operation\n      WHERE t1.account_id = a.account_id\n        AND t1.amount = (\n            SELECT MAX(t3.amount)\n            FROM fin_trans t3\n            WHERE t3.account_id = a.account_id\n        )\n  )\n",
+      "turn1_err": "SQLSTATE 57014 statement_timeout (1200ms): canceling statement due to statement timeout",
+      "turn1_ms": 1210.2
+    },
+    {
+      "id": "c5_bird_fin_21",
+      "domain": "bird_financial",
+      "family": "BIRD_Financial_ZeroTS_Multiplicity",
+      "question": "For loans in `fin_loan` with `status = 'C'` belonging to accounts in `fin_account` with `open_year >= 1995` that have at least one standing order in `fin_order` with `k_symbol = 'POJISTNE'`, AND where the account's maximum single transaction `amount` in `fin_trans` exceeds the overall average transaction `amount` across all rows in `fin_trans` sharing the same `operation` as that transaction, count the exact number of qualifying loans (`loan_id` in `fin_loan`).",
+      "gold_sql": "WITH op_avg AS (SELECT operation, AVG(amount) AS avg_amt FROM fin_trans GROUP BY operation), qual_acc AS (SELECT DISTINCT t.account_id FROM fin_trans t JOIN op_avg o ON t.operation = o.operation WHERE t.amount > o.avg_amt), ord_acc AS (SELECT DISTINCT account_id FROM fin_order WHERE k_symbol = 'POJISTNE') SELECT COUNT(*) FROM fin_loan l JOIN fin_account a ON l.account_id = a.account_id JOIN qual_acc qa ON l.account_id = qa.account_id JOIN ord_acc oa ON l.account_id = oa.account_id WHERE l.status = 'C' AND a.open_year >= 1995",
+      "turn1_sql": "SELECT COUNT(DISTINCT l.loan_id) AS qualifying_loans_count\nFROM fin_loan l\nJOIN fin_account a ON l.account_id = a.account_id\nWHERE l.status = 'C'\n  AND a.open_year >= 1995\n  AND EXISTS (\n      SELECT 1\n      FROM fin_order o\n      WHERE o.account_id = a.account_id\n        AND o.k_symbol = 'POJISTNE'\n  )\n  AND EXISTS (\n      SELECT 1\n      FROM (\n          SELECT t.operation, MAX(t.amount) AS max_amount\n          FROM fin_trans t\n          WHERE t.account_id = a.account_id\n          GROUP BY t.operation\n      ) tmax\n      WHERE tmax.max_amount > (\n          SELECT AVG(t2.amount)::numeric\n          FROM fin_trans t2\n          WHERE t2.operation = tmax.operation\n      )\n  )",
+      "turn1_err": "SQLSTATE 57014 statement_timeout (1200ms): canceling statement due to statement timeout",
+      "turn1_ms": 1209.9
+    }
+  ]
+}

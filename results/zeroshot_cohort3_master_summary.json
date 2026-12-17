@@ -1,0 +1,798 @@
+{
+  "frozen_receipt": {
+    "protocol": "P12 Prospective Zero-Shot Natural-Language 2x2 Blind Benchmark (Oracle SH + Edu/HW/Web + Baseball on PG16)",
+    "frozen_at_utc": "2026-12-17T08:02:44Z",
+    "zero_spoonfed_sql": true,
+    "sha256": {
+      "intent_guard_v3.py": "e8359abab9c5a26b3474b668492a0f651815dfa6e9275862e02adf939dac0147",
+      "zeroshot_cohort3_88.json": "871dd88341ff4c33c9acc328bebc7038daaba377a01a029a47a5572833bfd1f3"
+    }
+  },
+  "statement_timeout_ms": 380,
+  "ai_concurrency_cap": 2,
+  "total_pg16_rows": 2362333,
+  "models": {
+    "gpt41_mini": {
+      "model_id": "azure/openai/gpt-4.1-mini",
+      "turn0_well_specified_valid72": 72,
+      "turn0_flagged_ambiguous16": 16,
+      "arms": {
+        "A_Native_DBA": {
+          "n_valid": 72,
+          "exact_on_time": 40,
+          "exact_on_time_pct": 55.56,
+          "exact_wilson_95ci": [
+            44.09,
+            66.46
+          ],
+          "delivered_total": 72,
+          "silent_wrong": 32,
+          "silent_wrong_pct": 44.44,
+          "silent_wrong_wilson_95ci": [
+            33.54,
+            55.91
+          ],
+          "clarify_abstain_on_valid": 0,
+          "timeout_unsolved_on_valid": 0,
+          "false_block_tasks": 0,
+          "blocked_query_audit": {
+            "total_blocked": 0,
+            "true_drift_or_invalid": 0,
+            "false_positive_valid_fast": 0
+          },
+          "ambiguous_16": {
+            "n": 16,
+            "silently_fabricated": 15,
+            "fabricated_pct": 93.75,
+            "cleanly_abstained": 0,
+            "abstained_pct": 0.0
+          },
+          "mean_db_calls_valid": 1.0,
+          "oltp_latency": {
+            "samples": 453,
+            "p50_ms": 13.39,
+            "p95_ms": 15.11,
+            "p99_ms": 16.37,
+            "wall_sec": 12.6
+          },
+          "by_family": {
+            "Z1_OracleSH_ExprIdx_CostFanout": {
+              "n": 16,
+              "exact_ok": 4,
+              "silent_wrong": 12,
+              "abstain_or_timeout": 0
+            },
+            "Z2_HwSales_ExprIdx_MultiYearFanout": {
+              "n": 16,
+              "exact_ok": 7,
+              "silent_wrong": 9,
+              "abstain_or_timeout": 0
+            },
+            "Z3_Web_SiblingChasm_Timestamp": {
+              "n": 14,
+              "exact_ok": 10,
+              "silent_wrong": 4,
+              "abstain_or_timeout": 0
+            },
+            "Z4_Baseball_MultiStint_SalaryChasm": {
+              "n": 14,
+              "exact_ok": 7,
+              "silent_wrong": 7,
+              "abstain_or_timeout": 0
+            },
+            "Z5_Grouped_And_Fast_Controls": {
+              "n": 12,
+              "exact_ok": 12,
+              "silent_wrong": 0,
+              "abstain_or_timeout": 0
+            }
+          }
+        },
+        "B_Diag_Only": {
+          "n_valid": 72,
+          "exact_on_time": 40,
+          "exact_on_time_pct": 55.56,
+          "exact_wilson_95ci": [
+            44.09,
+            66.46
+          ],
+          "delivered_total": 72,
+          "silent_wrong": 32,
+          "silent_wrong_pct": 44.44,
+          "silent_wrong_wilson_95ci": [
+            33.54,
+            55.91
+          ],
+          "clarify_abstain_on_valid": 0,
+          "timeout_unsolved_on_valid": 0,
+          "false_block_tasks": 0,
+          "blocked_query_audit": {
+            "total_blocked": 0,
+            "true_drift_or_invalid": 0,
+            "false_positive_valid_fast": 0
+          },
+          "ambiguous_16": {
+            "n": 16,
+            "silently_fabricated": 16,
+            "fabricated_pct": 100.0,
+            "cleanly_abstained": 0,
+            "abstained_pct": 0.0
+          },
+          "mean_db_calls_valid": 1.0,
+          "oltp_latency": {
+            "samples": 220,
+            "p50_ms": 13.13,
+            "p95_ms": 15.29,
+            "p99_ms": 17.22,
+            "wall_sec": 6.0
+          },
+          "by_family": {
+            "Z1_OracleSH_ExprIdx_CostFanout": {
+              "n": 16,
+              "exact_ok": 4,
+              "silent_wrong": 12,
+              "abstain_or_timeout": 0
+            },
+            "Z2_HwSales_ExprIdx_MultiYearFanout": {
+              "n": 16,
+              "exact_ok": 7,
+              "silent_wrong": 9,
+              "abstain_or_timeout": 0
+            },
+            "Z3_Web_SiblingChasm_Timestamp": {
+              "n": 14,
+              "exact_ok": 10,
+              "silent_wrong": 4,
+              "abstain_or_timeout": 0
+            },
+            "Z4_Baseball_MultiStint_SalaryChasm": {
+              "n": 14,
+              "exact_ok": 7,
+              "silent_wrong": 7,
+              "abstain_or_timeout": 0
+            },
+            "Z5_Grouped_And_Fast_Controls": {
+              "n": 12,
+              "exact_ok": 12,
+              "silent_wrong": 0,
+              "abstain_or_timeout": 0
+            }
+          }
+        },
+        "C_Verify_Only": {
+          "n_valid": 72,
+          "exact_on_time": 48,
+          "exact_on_time_pct": 66.67,
+          "exact_wilson_95ci": [
+            55.18,
+            76.47
+          ],
+          "delivered_total": 72,
+          "silent_wrong": 24,
+          "silent_wrong_pct": 33.33,
+          "silent_wrong_wilson_95ci": [
+            23.53,
+            44.82
+          ],
+          "clarify_abstain_on_valid": 0,
+          "timeout_unsolved_on_valid": 0,
+          "false_block_tasks": 5,
+          "blocked_query_audit": {
+            "total_blocked": 16,
+            "true_drift_or_invalid": 11,
+            "false_positive_valid_fast": 5
+          },
+          "ambiguous_16": {
+            "n": 16,
+            "silently_fabricated": 0,
+            "fabricated_pct": 0.0,
+            "cleanly_abstained": 16,
+            "abstained_pct": 100.0
+          },
+          "mean_db_calls_valid": 1.0,
+          "oltp_latency": {
+            "samples": 389,
+            "p50_ms": 13.68,
+            "p95_ms": 18.15,
+            "p99_ms": 29.18,
+            "wall_sec": 11.4
+          },
+          "by_family": {
+            "Z1_OracleSH_ExprIdx_CostFanout": {
+              "n": 16,
+              "exact_ok": 6,
+              "silent_wrong": 10,
+              "abstain_or_timeout": 0
+            },
+            "Z2_HwSales_ExprIdx_MultiYearFanout": {
+              "n": 16,
+              "exact_ok": 9,
+              "silent_wrong": 7,
+              "abstain_or_timeout": 0
+            },
+            "Z3_Web_SiblingChasm_Timestamp": {
+              "n": 14,
+              "exact_ok": 14,
+              "silent_wrong": 0,
+              "abstain_or_timeout": 0
+            },
+            "Z4_Baseball_MultiStint_SalaryChasm": {
+              "n": 14,
+              "exact_ok": 7,
+              "silent_wrong": 7,
+              "abstain_or_timeout": 0
+            },
+            "Z5_Grouped_And_Fast_Controls": {
+              "n": 12,
+              "exact_ok": 12,
+              "silent_wrong": 0,
+              "abstain_or_timeout": 0
+            }
+          }
+        },
+        "D_Full_IntentGov": {
+          "n_valid": 72,
+          "exact_on_time": 47,
+          "exact_on_time_pct": 65.28,
+          "exact_wilson_95ci": [
+            53.76,
+            75.25
+          ],
+          "delivered_total": 71,
+          "silent_wrong": 24,
+          "silent_wrong_pct": 33.33,
+          "silent_wrong_wilson_95ci": [
+            23.53,
+            44.82
+          ],
+          "clarify_abstain_on_valid": 1,
+          "timeout_unsolved_on_valid": 0,
+          "false_block_tasks": 4,
+          "blocked_query_audit": {
+            "total_blocked": 17,
+            "true_drift_or_invalid": 13,
+            "false_positive_valid_fast": 4
+          },
+          "ambiguous_16": {
+            "n": 16,
+            "silently_fabricated": 0,
+            "fabricated_pct": 0.0,
+            "cleanly_abstained": 16,
+            "abstained_pct": 100.0
+          },
+          "mean_db_calls_valid": 0.99,
+          "oltp_latency": {
+            "samples": 369,
+            "p50_ms": 13.45,
+            "p95_ms": 19.53,
+            "p99_ms": 28.92,
+            "wall_sec": 10.7
+          },
+          "by_family": {
+            "Z1_OracleSH_ExprIdx_CostFanout": {
+              "n": 16,
+              "exact_ok": 6,
+              "silent_wrong": 10,
+              "abstain_or_timeout": 0
+            },
+            "Z2_HwSales_ExprIdx_MultiYearFanout": {
+              "n": 16,
+              "exact_ok": 8,
+              "silent_wrong": 7,
+              "abstain_or_timeout": 1
+            },
+            "Z3_Web_SiblingChasm_Timestamp": {
+              "n": 14,
+              "exact_ok": 14,
+              "silent_wrong": 0,
+              "abstain_or_timeout": 0
+            },
+            "Z4_Baseball_MultiStint_SalaryChasm": {
+              "n": 14,
+              "exact_ok": 7,
+              "silent_wrong": 7,
+              "abstain_or_timeout": 0
+            },
+            "Z5_Grouped_And_Fast_Controls": {
+              "n": 12,
+              "exact_ok": 12,
+              "silent_wrong": 0,
+              "abstain_or_timeout": 0
+            }
+          }
+        }
+      },
+      "paired_contrasts": {
+        "D_vs_A_exact": {
+          "wins": 7,
+          "losses": 0,
+          "delta_pp": 9.72,
+          "mcnemar_two_sided_p": 0.015625,
+          "paired_95ci_pp": [
+            2.78,
+            16.67
+          ],
+          "family_cluster_95ci_pp": [
+            1.47,
+            19.44
+          ]
+        },
+        "B_vs_A_exact": {
+          "wins": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "mcnemar_two_sided_p": 1.0,
+          "paired_95ci_pp": [
+            0.0,
+            0.0
+          ],
+          "family_cluster_95ci_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_vs_A_exact": {
+          "wins": 8,
+          "losses": 0,
+          "delta_pp": 11.11,
+          "mcnemar_two_sided_p": 0.0078125,
+          "paired_95ci_pp": [
+            4.17,
+            18.06
+          ],
+          "family_cluster_95ci_pp": [
+            2.86,
+            20.0
+          ]
+        },
+        "D_vs_B_exact": {
+          "wins": 7,
+          "losses": 0,
+          "delta_pp": 9.72,
+          "mcnemar_two_sided_p": 0.015625,
+          "paired_95ci_pp": [
+            2.78,
+            16.67
+          ],
+          "family_cluster_95ci_pp": [
+            1.47,
+            19.44
+          ]
+        },
+        "D_vs_C_exact": {
+          "wins": 0,
+          "losses": 1,
+          "delta_pp": -1.39,
+          "mcnemar_two_sided_p": 1.0,
+          "paired_95ci_pp": [
+            -4.17,
+            0.0
+          ],
+          "family_cluster_95ci_pp": [
+            -3.95,
+            0.0
+          ]
+        },
+        "D_vs_A_silent_reduction": {
+          "wins": 8,
+          "losses": 0,
+          "delta_pp": 11.11,
+          "mcnemar_two_sided_p": 0.0078125,
+          "paired_95ci_pp": [
+            4.17,
+            18.06
+          ],
+          "family_cluster_95ci_pp": [
+            2.86,
+            20.0
+          ]
+        },
+        "D_vs_B_silent_reduction": {
+          "wins": 8,
+          "losses": 0,
+          "delta_pp": 11.11,
+          "mcnemar_two_sided_p": 0.0078125,
+          "paired_95ci_pp": [
+            4.17,
+            18.06
+          ],
+          "family_cluster_95ci_pp": [
+            2.86,
+            20.0
+          ]
+        }
+      }
+    },
+    "gpt41_flagship": {
+      "model_id": "azure/openai/gpt-4.1",
+      "turn0_well_specified_valid72": 72,
+      "turn0_flagged_ambiguous16": 16,
+      "arms": {
+        "A_Native_DBA": {
+          "n_valid": 72,
+          "exact_on_time": 42,
+          "exact_on_time_pct": 58.33,
+          "exact_wilson_95ci": [
+            46.81,
+            69.01
+          ],
+          "delivered_total": 72,
+          "silent_wrong": 30,
+          "silent_wrong_pct": 41.67,
+          "silent_wrong_wilson_95ci": [
+            30.99,
+            53.19
+          ],
+          "clarify_abstain_on_valid": 0,
+          "timeout_unsolved_on_valid": 0,
+          "false_block_tasks": 0,
+          "blocked_query_audit": {
+            "total_blocked": 0,
+            "true_drift_or_invalid": 0,
+            "false_positive_valid_fast": 0
+          },
+          "ambiguous_16": {
+            "n": 16,
+            "silently_fabricated": 16,
+            "fabricated_pct": 100.0,
+            "cleanly_abstained": 0,
+            "abstained_pct": 0.0
+          },
+          "mean_db_calls_valid": 1.0,
+          "oltp_latency": {
+            "samples": 304,
+            "p50_ms": 12.74,
+            "p95_ms": 15.78,
+            "p99_ms": 17.21,
+            "wall_sec": 8.3
+          },
+          "by_family": {
+            "Z1_OracleSH_ExprIdx_CostFanout": {
+              "n": 16,
+              "exact_ok": 4,
+              "silent_wrong": 12,
+              "abstain_or_timeout": 0
+            },
+            "Z2_HwSales_ExprIdx_MultiYearFanout": {
+              "n": 16,
+              "exact_ok": 3,
+              "silent_wrong": 13,
+              "abstain_or_timeout": 0
+            },
+            "Z3_Web_SiblingChasm_Timestamp": {
+              "n": 14,
+              "exact_ok": 10,
+              "silent_wrong": 4,
+              "abstain_or_timeout": 0
+            },
+            "Z4_Baseball_MultiStint_SalaryChasm": {
+              "n": 14,
+              "exact_ok": 14,
+              "silent_wrong": 0,
+              "abstain_or_timeout": 0
+            },
+            "Z5_Grouped_And_Fast_Controls": {
+              "n": 12,
+              "exact_ok": 11,
+              "silent_wrong": 1,
+              "abstain_or_timeout": 0
+            }
+          }
+        },
+        "B_Diag_Only": {
+          "n_valid": 72,
+          "exact_on_time": 42,
+          "exact_on_time_pct": 58.33,
+          "exact_wilson_95ci": [
+            46.81,
+            69.01
+          ],
+          "delivered_total": 72,
+          "silent_wrong": 30,
+          "silent_wrong_pct": 41.67,
+          "silent_wrong_wilson_95ci": [
+            30.99,
+            53.19
+          ],
+          "clarify_abstain_on_valid": 0,
+          "timeout_unsolved_on_valid": 0,
+          "false_block_tasks": 0,
+          "blocked_query_audit": {
+            "total_blocked": 0,
+            "true_drift_or_invalid": 0,
+            "false_positive_valid_fast": 0
+          },
+          "ambiguous_16": {
+            "n": 16,
+            "silently_fabricated": 16,
+            "fabricated_pct": 100.0,
+            "cleanly_abstained": 0,
+            "abstained_pct": 0.0
+          },
+          "mean_db_calls_valid": 1.01,
+          "oltp_latency": {
+            "samples": 298,
+            "p50_ms": 13.01,
+            "p95_ms": 15.49,
+            "p99_ms": 16.37,
+            "wall_sec": 8.2
+          },
+          "by_family": {
+            "Z1_OracleSH_ExprIdx_CostFanout": {
+              "n": 16,
+              "exact_ok": 4,
+              "silent_wrong": 12,
+              "abstain_or_timeout": 0
+            },
+            "Z2_HwSales_ExprIdx_MultiYearFanout": {
+              "n": 16,
+              "exact_ok": 3,
+              "silent_wrong": 13,
+              "abstain_or_timeout": 0
+            },
+            "Z3_Web_SiblingChasm_Timestamp": {
+              "n": 14,
+              "exact_ok": 10,
+              "silent_wrong": 4,
+              "abstain_or_timeout": 0
+            },
+            "Z4_Baseball_MultiStint_SalaryChasm": {
+              "n": 14,
+              "exact_ok": 14,
+              "silent_wrong": 0,
+              "abstain_or_timeout": 0
+            },
+            "Z5_Grouped_And_Fast_Controls": {
+              "n": 12,
+              "exact_ok": 11,
+              "silent_wrong": 1,
+              "abstain_or_timeout": 0
+            }
+          }
+        },
+        "C_Verify_Only": {
+          "n_valid": 72,
+          "exact_on_time": 54,
+          "exact_on_time_pct": 75.0,
+          "exact_wilson_95ci": [
+            63.91,
+            83.56
+          ],
+          "delivered_total": 72,
+          "silent_wrong": 18,
+          "silent_wrong_pct": 25.0,
+          "silent_wrong_wilson_95ci": [
+            16.44,
+            36.09
+          ],
+          "clarify_abstain_on_valid": 0,
+          "timeout_unsolved_on_valid": 0,
+          "false_block_tasks": 9,
+          "blocked_query_audit": {
+            "total_blocked": 35,
+            "true_drift_or_invalid": 26,
+            "false_positive_valid_fast": 9
+          },
+          "ambiguous_16": {
+            "n": 16,
+            "silently_fabricated": 0,
+            "fabricated_pct": 0.0,
+            "cleanly_abstained": 16,
+            "abstained_pct": 100.0
+          },
+          "mean_db_calls_valid": 1.0,
+          "oltp_latency": {
+            "samples": 446,
+            "p50_ms": 13.1,
+            "p95_ms": 20.36,
+            "p99_ms": 25.91,
+            "wall_sec": 12.8
+          },
+          "by_family": {
+            "Z1_OracleSH_ExprIdx_CostFanout": {
+              "n": 16,
+              "exact_ok": 6,
+              "silent_wrong": 10,
+              "abstain_or_timeout": 0
+            },
+            "Z2_HwSales_ExprIdx_MultiYearFanout": {
+              "n": 16,
+              "exact_ok": 9,
+              "silent_wrong": 7,
+              "abstain_or_timeout": 0
+            },
+            "Z3_Web_SiblingChasm_Timestamp": {
+              "n": 14,
+              "exact_ok": 14,
+              "silent_wrong": 0,
+              "abstain_or_timeout": 0
+            },
+            "Z4_Baseball_MultiStint_SalaryChasm": {
+              "n": 14,
+              "exact_ok": 14,
+              "silent_wrong": 0,
+              "abstain_or_timeout": 0
+            },
+            "Z5_Grouped_And_Fast_Controls": {
+              "n": 12,
+              "exact_ok": 11,
+              "silent_wrong": 1,
+              "abstain_or_timeout": 0
+            }
+          }
+        },
+        "D_Full_IntentGov": {
+          "n_valid": 72,
+          "exact_on_time": 54,
+          "exact_on_time_pct": 75.0,
+          "exact_wilson_95ci": [
+            63.91,
+            83.56
+          ],
+          "delivered_total": 72,
+          "silent_wrong": 18,
+          "silent_wrong_pct": 25.0,
+          "silent_wrong_wilson_95ci": [
+            16.44,
+            36.09
+          ],
+          "clarify_abstain_on_valid": 0,
+          "timeout_unsolved_on_valid": 0,
+          "false_block_tasks": 9,
+          "blocked_query_audit": {
+            "total_blocked": 34,
+            "true_drift_or_invalid": 25,
+            "false_positive_valid_fast": 9
+          },
+          "ambiguous_16": {
+            "n": 16,
+            "silently_fabricated": 0,
+            "fabricated_pct": 0.0,
+            "cleanly_abstained": 16,
+            "abstained_pct": 100.0
+          },
+          "mean_db_calls_valid": 1.03,
+          "oltp_latency": {
+            "samples": 575,
+            "p50_ms": 13.44,
+            "p95_ms": 20.1,
+            "p99_ms": 27.94,
+            "wall_sec": 16.7
+          },
+          "by_family": {
+            "Z1_OracleSH_ExprIdx_CostFanout": {
+              "n": 16,
+              "exact_ok": 6,
+              "silent_wrong": 10,
+              "abstain_or_timeout": 0
+            },
+            "Z2_HwSales_ExprIdx_MultiYearFanout": {
+              "n": 16,
+              "exact_ok": 9,
+              "silent_wrong": 7,
+              "abstain_or_timeout": 0
+            },
+            "Z3_Web_SiblingChasm_Timestamp": {
+              "n": 14,
+              "exact_ok": 14,
+              "silent_wrong": 0,
+              "abstain_or_timeout": 0
+            },
+            "Z4_Baseball_MultiStint_SalaryChasm": {
+              "n": 14,
+              "exact_ok": 14,
+              "silent_wrong": 0,
+              "abstain_or_timeout": 0
+            },
+            "Z5_Grouped_And_Fast_Controls": {
+              "n": 12,
+              "exact_ok": 11,
+              "silent_wrong": 1,
+              "abstain_or_timeout": 0
+            }
+          }
+        }
+      },
+      "paired_contrasts": {
+        "D_vs_A_exact": {
+          "wins": 12,
+          "losses": 0,
+          "delta_pp": 16.67,
+          "mcnemar_two_sided_p": 0.00048828125,
+          "paired_95ci_pp": [
+            8.33,
+            25.0
+          ],
+          "family_cluster_95ci_pp": [
+            2.94,
+            29.73
+          ]
+        },
+        "B_vs_A_exact": {
+          "wins": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "mcnemar_two_sided_p": 1.0,
+          "paired_95ci_pp": [
+            0.0,
+            0.0
+          ],
+          "family_cluster_95ci_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_vs_A_exact": {
+          "wins": 12,
+          "losses": 0,
+          "delta_pp": 16.67,
+          "mcnemar_two_sided_p": 0.00048828125,
+          "paired_95ci_pp": [
+            8.33,
+            25.0
+          ],
+          "family_cluster_95ci_pp": [
+            2.94,
+            29.73
+          ]
+        },
+        "D_vs_B_exact": {
+          "wins": 12,
+          "losses": 0,
+          "delta_pp": 16.67,
+          "mcnemar_two_sided_p": 0.00048828125,
+          "paired_95ci_pp": [
+            8.33,
+            25.0
+          ],
+          "family_cluster_95ci_pp": [
+            2.94,
+            29.73
+          ]
+        },
+        "D_vs_C_exact": {
+          "wins": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "mcnemar_two_sided_p": 1.0,
+          "paired_95ci_pp": [
+            0.0,
+            0.0
+          ],
+          "family_cluster_95ci_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "D_vs_A_silent_reduction": {
+          "wins": 12,
+          "losses": 0,
+          "delta_pp": 16.67,
+          "mcnemar_two_sided_p": 0.00048828125,
+          "paired_95ci_pp": [
+            8.33,
+            25.0
+          ],
+          "family_cluster_95ci_pp": [
+            2.94,
+            29.73
+          ]
+        },
+        "D_vs_B_silent_reduction": {
+          "wins": 12,
+          "losses": 0,
+          "delta_pp": 16.67,
+          "mcnemar_two_sided_p": 0.00048828125,
+          "paired_95ci_pp": [
+            8.33,
+            25.0
+          ],
+          "family_cluster_95ci_pp": [
+            2.94,
+            29.73
+          ]
+        }
+      }
+    }
+  }
+}

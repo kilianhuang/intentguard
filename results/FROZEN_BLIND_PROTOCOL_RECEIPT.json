@@ -1,0 +1,15 @@
+{
+  "protocol": "P12 Pre-Registered 2x2 Blind Benchmark (Arms A/B/C/D on Real PostgreSQL 16 + 4-Instance Counterfactuals)",
+  "frozen_at_utc": "2026-12-17T06:37:33Z",
+  "development_domain_excluded": "Brazilian_E_Commerce (Olist) + historical run04 regressions",
+  "blind_domains": [
+    "airlines (2,288,054 rows)",
+    "delivery (1,149,699 rows)",
+    "traffic (377,328 rows)"
+  ],
+  "sha256": {
+    "intent_guard.py": "4722c2adb72692d595bbe8f2c29d4ea15e5a7dc567b2d12875c5e5620f6394a5",
+    "pg16_blind_env.py": "3a0eb7ef89f4c3aa7c86e97249e88f0a23a27c8ee6d96d4075c6c4e59fbe7ca3",
+    "blind_benchmark_112.json": "4e7b842624566cd7b2be8b2d626cd4a49d07dd13a25ac6440a99ec2681e0d4e1"
+  }
+}

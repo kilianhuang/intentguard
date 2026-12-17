@@ -1,0 +1,8 @@
+{
+  "protocol": "P12 Cohort IV: Prospective Natural Zero-Shot Turn-1 Timeout Suite (Equal 3-Call & 15s Wall-Clock Budget vs. SQLens)",
+  "frozen_at_utc": "2026-12-17T09:17:28Z",
+  "sha256": {
+    "intent_guard_v4.py": "726cb725cd86bbd65e7f012afcf23aefc47c9c04bd0b39be78a3770f34401e6c",
+    "natural_timeout_cohort4_tasks.json": "5a56737968957518b7a30f3b8fe5f07950f20894c6d6a6e4f9ddb824fa72d8d2"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "protocol": "P12 Cohort V: Zero-Timestamp Official BIRD-Dev Multi-Table Multiplicity Timeout Suite (Equal <=3 Calls & <=15s Budget)",
+  "frozen_at_utc": "2026-12-17T11:00:33Z",
+  "sha256_tasks": "673e932a588013a367ed63e3ebc1c50bcbf4f6b0869649ac4a69c033112399ec",
+  "sha256_intent_guard_v4": "726cb725cd86bbd65e7f012afcf23aefc47c9c04bd0b39be78a3770f34401e6c"
+}

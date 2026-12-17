@@ -1,0 +1,1858 @@
+{
+  "schema_version": "p12-virgin-cohort2-v1",
+  "statement_timeout_ms": 350,
+  "total_pg16_rows": 1805313,
+  "table_row_counts": {
+    "f1_races": 1125,
+    "f1_drivers": 859,
+    "f1_constructors": 212,
+    "f1_results": 26519,
+    "f1_lap_times": 575029,
+    "f1_pit_stops": 10990,
+    "soc_league": 11,
+    "soc_team": 299,
+    "soc_player": 11060,
+    "soc_match": 25979,
+    "soc_player_attributes": 183978,
+    "ret_items": 251,
+    "ret_wholesale": 55982,
+    "ret_transactions": 878503,
+    "ret_cart_users": 1782,
+    "ret_cart_events": 32734
+  },
+  "n_valid_tasks": 80,
+  "n_timeout_tasks": 64,
+  "n_fast_control_tasks": 16,
+  "n_ambiguous_tasks": 16,
+  "tasks": [
+    {
+      "id": "ret_v1_01",
+      "family": "V1_Ret_Timestamp_Wholesale_Join",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For transactions in `ret_transactions` with `txn_ts` from January 1, 2021 through January 31, 2021 inclusive and `sale_type = 'sale'`, count transactions (`txn_id`) for items in `ret_items` with `category_name = 'Flower/Leaf Vegetables'` that have at least one historical wholesale price record in `ret_wholesale` with `whsle_px >= 3.0`.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM') = '2021-01' AND tx.sale_type = 'sale' AND it.category_name = 'Flower/Leaf Vegetables' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 3.0",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 3.0) SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2021-01-01' AND tx.txn_ts < '2021-02-01' AND tx.sale_type = 'sale' AND it.category_name = 'Flower/Leaf Vegetables'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 364.5,
+      "gold_pg16_ms": 45.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "9948"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v1_02",
+      "family": "V1_Ret_Timestamp_Wholesale_Join",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For transactions in `ret_transactions` with `txn_ts` from March 1, 2021 through March 31, 2021 inclusive and `sale_type = 'sale'`, count transactions (`txn_id`) for items in `ret_items` with `category_name = 'Flower/Leaf Vegetables'` that have at least one historical wholesale price record in `ret_wholesale` with `whsle_px >= 4.0`.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM') = '2021-03' AND tx.sale_type = 'sale' AND it.category_name = 'Flower/Leaf Vegetables' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 4.0",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 4.0) SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2021-03-01' AND tx.txn_ts < '2021-04-01' AND tx.sale_type = 'sale' AND it.category_name = 'Flower/Leaf Vegetables'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.0,
+      "gold_pg16_ms": 45.4,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "8864"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v1_03",
+      "family": "V1_Ret_Timestamp_Wholesale_Join",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For transactions in `ret_transactions` with `txn_ts` from April 1, 2021 through April 30, 2021 inclusive and `sale_type = 'sale'`, count transactions (`txn_id`) for items in `ret_items` with `category_name = 'Capsicum'` that have at least one historical wholesale price record in `ret_wholesale` with `whsle_px >= 3.5`.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM') = '2021-04' AND tx.sale_type = 'sale' AND it.category_name = 'Capsicum' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 3.5",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 3.5) SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2021-04-01' AND tx.txn_ts < '2021-05-01' AND tx.sale_type = 'sale' AND it.category_name = 'Capsicum'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 357.6,
+      "gold_pg16_ms": 46.0,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "5881"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v1_04",
+      "family": "V1_Ret_Timestamp_Wholesale_Join",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For transactions in `ret_transactions` with `txn_ts` from May 1, 2021 through May 31, 2021 inclusive and `sale_type = 'sale'`, count transactions (`txn_id`) for items in `ret_items` with `category_name = 'Edible Mushroom'` that have at least one historical wholesale price record in `ret_wholesale` with `whsle_px >= 5.0`.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM') = '2021-05' AND tx.sale_type = 'sale' AND it.category_name = 'Edible Mushroom' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 5.0",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 5.0) SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2021-05-01' AND tx.txn_ts < '2021-06-01' AND tx.sale_type = 'sale' AND it.category_name = 'Edible Mushroom'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.1,
+      "gold_pg16_ms": 38.2,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "2871"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v1_05",
+      "family": "V1_Ret_Timestamp_Wholesale_Join",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For transactions in `ret_transactions` with `txn_ts` from June 1, 2021 through June 30, 2021 inclusive and `sale_type = 'sale'`, count transactions (`txn_id`) for items in `ret_items` with `category_name = 'Aquatic Tuberous Vegetables'` that have at least one historical wholesale price record in `ret_wholesale` with `whsle_px >= 4.0`.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM') = '2021-06' AND tx.sale_type = 'sale' AND it.category_name = 'Aquatic Tuberous Vegetables' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 4.0",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 4.0) SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2021-06-01' AND tx.txn_ts < '2021-07-01' AND tx.sale_type = 'sale' AND it.category_name = 'Aquatic Tuberous Vegetables'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.7,
+      "gold_pg16_ms": 40.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "884"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v1_06",
+      "family": "V1_Ret_Timestamp_Wholesale_Join",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For transactions in `ret_transactions` with `txn_ts` from July 1, 2021 through July 31, 2021 inclusive and `sale_type = 'sale'`, count transactions (`txn_id`) for items in `ret_items` with `category_name = 'Cabbage'` that have at least one historical wholesale price record in `ret_wholesale` with `whsle_px >= 2.0`.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM') = '2021-07' AND tx.sale_type = 'sale' AND it.category_name = 'Cabbage' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 2.0",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 2.0) SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2021-07-01' AND tx.txn_ts < '2021-08-01' AND tx.sale_type = 'sale' AND it.category_name = 'Cabbage'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 357.5,
+      "gold_pg16_ms": 42.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "2960"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v1_07",
+      "family": "V1_Ret_Timestamp_Wholesale_Join",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For transactions in `ret_transactions` with `txn_ts` from August 1, 2021 through August 31, 2021 inclusive and `sale_type = 'sale'`, count transactions (`txn_id`) for items in `ret_items` with `category_name = 'Solanum'` that have at least one historical wholesale price record in `ret_wholesale` with `whsle_px >= 3.0`.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM') = '2021-08' AND tx.sale_type = 'sale' AND it.category_name = 'Solanum' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 3.0",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 3.0) SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2021-08-01' AND tx.txn_ts < '2021-09-01' AND tx.sale_type = 'sale' AND it.category_name = 'Solanum'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 360.3,
+      "gold_pg16_ms": 42.1,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "1944"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v1_08",
+      "family": "V1_Ret_Timestamp_Wholesale_Join",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For transactions in `ret_transactions` with `txn_ts` from January 1, 2022 through January 31, 2022 inclusive and `sale_type = 'sale'`, count transactions (`txn_id`) for items in `ret_items` with `category_name = 'Flower/Leaf Vegetables'` that have at least one historical wholesale price record in `ret_wholesale` with `whsle_px >= 4.0`.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM') = '2022-01' AND tx.sale_type = 'sale' AND it.category_name = 'Flower/Leaf Vegetables' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 4.0",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 4.0) SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2022-01-01' AND tx.txn_ts < '2022-02-01' AND tx.sale_type = 'sale' AND it.category_name = 'Flower/Leaf Vegetables'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 357.7,
+      "gold_pg16_ms": 42.1,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "5917"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v1_09",
+      "family": "V1_Ret_Timestamp_Wholesale_Join",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For transactions in `ret_transactions` with `txn_ts` from March 1, 2022 through March 31, 2022 inclusive and `sale_type = 'sale'`, count transactions (`txn_id`) for items in `ret_items` with `category_name = 'Capsicum'` that have at least one historical wholesale price record in `ret_wholesale` with `whsle_px >= 5.0`.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM') = '2022-03' AND tx.sale_type = 'sale' AND it.category_name = 'Capsicum' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 5.0",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 5.0) SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2022-03-01' AND tx.txn_ts < '2022-04-01' AND tx.sale_type = 'sale' AND it.category_name = 'Capsicum'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 360.3,
+      "gold_pg16_ms": 40.6,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "4690"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v1_10",
+      "family": "V1_Ret_Timestamp_Wholesale_Join",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For transactions in `ret_transactions` with `txn_ts` from June 1, 2022 through June 30, 2022 inclusive and `sale_type = 'sale'`, count transactions (`txn_id`) for items in `ret_items` with `category_name = 'Edible Mushroom'` that have at least one historical wholesale price record in `ret_wholesale` with `whsle_px >= 6.0`.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM') = '2022-06' AND tx.sale_type = 'sale' AND it.category_name = 'Edible Mushroom' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 6.0",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 6.0) SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2022-06-01' AND tx.txn_ts < '2022-07-01' AND tx.sale_type = 'sale' AND it.category_name = 'Edible Mushroom'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.5,
+      "gold_pg16_ms": 35.9,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "1041"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v1_11",
+      "family": "V1_Ret_Timestamp_Wholesale_Join",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For transactions in `ret_transactions` with `txn_ts` from October 1, 2022 through October 31, 2022 inclusive and `sale_type = 'sale'`, count transactions (`txn_id`) for items in `ret_items` with `category_name = 'Flower/Leaf Vegetables'` that have at least one historical wholesale price record in `ret_wholesale` with `whsle_px >= 3.0`.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM') = '2022-10' AND tx.sale_type = 'sale' AND it.category_name = 'Flower/Leaf Vegetables' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 3.0",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 3.0) SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2022-10-01' AND tx.txn_ts < '2022-11-01' AND tx.sale_type = 'sale' AND it.category_name = 'Flower/Leaf Vegetables'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 358.7,
+      "gold_pg16_ms": 30.0,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "9445"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v1_12",
+      "family": "V1_Ret_Timestamp_Wholesale_Join",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For transactions in `ret_transactions` with `txn_ts` from December 1, 2022 through December 31, 2022 inclusive and `sale_type = 'sale'`, count transactions (`txn_id`) for items in `ret_items` with `category_name = 'Capsicum'` that have at least one historical wholesale price record in `ret_wholesale` with `whsle_px >= 4.5`.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM') = '2022-12' AND tx.sale_type = 'sale' AND it.category_name = 'Capsicum' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 4.5",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 4.5) SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2022-12-01' AND tx.txn_ts < '2023-01-01' AND tx.sale_type = 'sale' AND it.category_name = 'Capsicum'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 358.0,
+      "gold_pg16_ms": 39.3,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "4457"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v1_13",
+      "family": "V1_Ret_Timestamp_Wholesale_Join",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For transactions in `ret_transactions` with `txn_ts` from February 1, 2023 through February 28, 2023 inclusive and `sale_type = 'sale'`, count transactions (`txn_id`) for items in `ret_items` with `category_name = 'Edible Mushroom'` that have at least one historical wholesale price record in `ret_wholesale` with `whsle_px >= 5.0`.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM') = '2023-02' AND tx.sale_type = 'sale' AND it.category_name = 'Edible Mushroom' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 5.0",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 5.0) SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2023-02-01' AND tx.txn_ts < '2023-03-01' AND tx.sale_type = 'sale' AND it.category_name = 'Edible Mushroom'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 360.0,
+      "gold_pg16_ms": 37.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "2444"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v1_14",
+      "family": "V1_Ret_Timestamp_Wholesale_Join",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For transactions in `ret_transactions` with `txn_ts` from May 1, 2023 through May 31, 2023 inclusive and `sale_type = 'sale'`, count transactions (`txn_id`) for items in `ret_items` with `category_name = 'Flower/Leaf Vegetables'` that have at least one historical wholesale price record in `ret_wholesale` with `whsle_px >= 3.5`.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM') = '2023-05' AND tx.sale_type = 'sale' AND it.category_name = 'Flower/Leaf Vegetables' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 3.5",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 3.5) SELECT COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2023-05-01' AND tx.txn_ts < '2023-06-01' AND tx.sale_type = 'sale' AND it.category_name = 'Flower/Leaf Vegetables'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.3,
+      "gold_pg16_ms": 39.2,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "7780"
+        ]
+      ]
+    },
+    {
+      "id": "f1_v2_01",
+      "family": "V2_F1_LapPit_SiblingChasm",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2014` (`f1_races`), count race result entries (`result_id` in `f1_results`) for drivers in `f1_drivers` with `nationality = 'British'` who recorded at least one lap in `f1_lap_times` (for that `race_id` and `driver_id`) with `milliseconds <= 95000` and at least one pit stop in `f1_pit_stops` (for that `race_id` and `driver_id`).",
+      "turn1_sql": "SELECT COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2014 AND LOWER(d.nationality) = 'british' AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 95000 AND (SELECT COUNT(*) FROM f1_pit_stops ps WHERE ABS(ps.race_id - res.race_id) = 0 AND ABS(ps.driver_id - res.driver_id) = 0) >= 1",
+      "gold_sql": "WITH fast_lt AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 95000), ps_ok AS (SELECT DISTINCT race_id, driver_id FROM f1_pit_stops) SELECT COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fast_lt fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id JOIN ps_ok ps ON ps.race_id = res.race_id AND ps.driver_id = res.driver_id WHERE r.year = 2014 AND d.nationality = 'British'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 360.4,
+      "gold_pg16_ms": 129.2,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "22"
+        ]
+      ]
+    },
+    {
+      "id": "f1_v2_02",
+      "family": "V2_F1_LapPit_SiblingChasm",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2015` (`f1_races`), compute total championship `points` (`SUM(res.points)` across distinct qualifying `result_id` rows in `f1_results`) for drivers in `f1_drivers` with `nationality = 'German'` who recorded at least one lap in `f1_lap_times` (for that `race_id` and `driver_id`) with `milliseconds <= 95000` and at least one pit stop in `f1_pit_stops` (for that `race_id` and `driver_id`).",
+      "turn1_sql": "SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2015 AND LOWER(d.nationality) = 'german' AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 95000 AND (SELECT COUNT(*) FROM f1_pit_stops ps WHERE ABS(ps.race_id - res.race_id) = 0 AND ABS(ps.driver_id - res.driver_id) = 0) >= 1",
+      "gold_sql": "WITH fast_lt AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 95000), ps_ok AS (SELECT DISTINCT race_id, driver_id FROM f1_pit_stops) SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fast_lt fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id JOIN ps_ok ps ON ps.race_id = res.race_id AND ps.driver_id = res.driver_id WHERE r.year = 2015 AND d.nationality = 'German'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 360.1,
+      "gold_pg16_ms": 123.9,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "331.00"
+        ]
+      ]
+    },
+    {
+      "id": "f1_v2_03",
+      "family": "V2_F1_LapPit_SiblingChasm",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2016` (`f1_races`), compute total championship `points` (`SUM(res.points)` across distinct qualifying `result_id` rows in `f1_results`) for drivers in `f1_drivers` with `nationality = 'British'` who recorded at least one lap in `f1_lap_times` (for that `race_id` and `driver_id`) with `milliseconds <= 92000` and at least one pit stop in `f1_pit_stops` (for that `race_id` and `driver_id`).",
+      "turn1_sql": "SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2016 AND LOWER(d.nationality) = 'british' AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 92000 AND (SELECT COUNT(*) FROM f1_pit_stops ps WHERE ABS(ps.race_id - res.race_id) = 0 AND ABS(ps.driver_id - res.driver_id) = 0) >= 1",
+      "gold_sql": "WITH fast_lt AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 92000), ps_ok AS (SELECT DISTINCT race_id, driver_id FROM f1_pit_stops) SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fast_lt fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id JOIN ps_ok ps ON ps.race_id = res.race_id AND ps.driver_id = res.driver_id WHERE r.year = 2016 AND d.nationality = 'British'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 360.2,
+      "gold_pg16_ms": 140.1,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "227.00"
+        ]
+      ]
+    },
+    {
+      "id": "f1_v2_04",
+      "family": "V2_F1_LapPit_SiblingChasm",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2017` (`f1_races`), count race result entries (`result_id` in `f1_results`) for drivers in `f1_drivers` with `nationality = 'German'` who recorded at least one lap in `f1_lap_times` (for that `race_id` and `driver_id`) with `milliseconds <= 90000` and at least one pit stop in `f1_pit_stops` (for that `race_id` and `driver_id`).",
+      "turn1_sql": "SELECT COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2017 AND LOWER(d.nationality) = 'german' AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 90000 AND (SELECT COUNT(*) FROM f1_pit_stops ps WHERE ABS(ps.race_id - res.race_id) = 0 AND ABS(ps.driver_id - res.driver_id) = 0) >= 1",
+      "gold_sql": "WITH fast_lt AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 90000), ps_ok AS (SELECT DISTINCT race_id, driver_id FROM f1_pit_stops) SELECT COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fast_lt fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id JOIN ps_ok ps ON ps.race_id = res.race_id AND ps.driver_id = res.driver_id WHERE r.year = 2017 AND d.nationality = 'German'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.8,
+      "gold_pg16_ms": 116.0,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "25"
+        ]
+      ]
+    },
+    {
+      "id": "f1_v2_05",
+      "family": "V2_F1_LapPit_SiblingChasm",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2018` (`f1_races`), compute total championship `points` (`SUM(res.points)` across distinct qualifying `result_id` rows in `f1_results`) for drivers in `f1_drivers` with `nationality = 'British'` who recorded at least one lap in `f1_lap_times` (for that `race_id` and `driver_id`) with `milliseconds <= 90000` and at least one pit stop in `f1_pit_stops` (for that `race_id` and `driver_id`).",
+      "turn1_sql": "SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2018 AND LOWER(d.nationality) = 'british' AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 90000 AND (SELECT COUNT(*) FROM f1_pit_stops ps WHERE ABS(ps.race_id - res.race_id) = 0 AND ABS(ps.driver_id - res.driver_id) = 0) >= 1",
+      "gold_sql": "WITH fast_lt AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 90000), ps_ok AS (SELECT DISTINCT race_id, driver_id FROM f1_pit_stops) SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fast_lt fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id JOIN ps_ok ps ON ps.race_id = res.race_id AND ps.driver_id = res.driver_id WHERE r.year = 2018 AND d.nationality = 'British'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.8,
+      "gold_pg16_ms": 124.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "180.00"
+        ]
+      ]
+    },
+    {
+      "id": "f1_v2_06",
+      "family": "V2_F1_LapPit_SiblingChasm",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2019` (`f1_races`), compute total championship `points` (`SUM(res.points)` across distinct qualifying `result_id` rows in `f1_results`) for drivers in `f1_drivers` with `nationality = 'British'` who recorded at least one lap in `f1_lap_times` (for that `race_id` and `driver_id`) with `milliseconds <= 88000` and at least one pit stop in `f1_pit_stops` (for that `race_id` and `driver_id`).",
+      "turn1_sql": "SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2019 AND LOWER(d.nationality) = 'british' AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 88000 AND (SELECT COUNT(*) FROM f1_pit_stops ps WHERE ABS(ps.race_id - res.race_id) = 0 AND ABS(ps.driver_id - res.driver_id) = 0) >= 1",
+      "gold_sql": "WITH fast_lt AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 88000), ps_ok AS (SELECT DISTINCT race_id, driver_id FROM f1_pit_stops) SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fast_lt fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id JOIN ps_ok ps ON ps.race_id = res.race_id AND ps.driver_id = res.driver_id WHERE r.year = 2019 AND d.nationality = 'British'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 361.0,
+      "gold_pg16_ms": 112.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "219.00"
+        ]
+      ]
+    },
+    {
+      "id": "f1_v2_07",
+      "family": "V2_F1_LapPit_SiblingChasm",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2020` (`f1_races`), count race result entries (`result_id` in `f1_results`) for drivers in `f1_drivers` with `nationality = 'British'` who recorded at least one lap in `f1_lap_times` (for that `race_id` and `driver_id`) with `milliseconds <= 88000` and at least one pit stop in `f1_pit_stops` (for that `race_id` and `driver_id`).",
+      "turn1_sql": "SELECT COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2020 AND LOWER(d.nationality) = 'british' AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 88000 AND (SELECT COUNT(*) FROM f1_pit_stops ps WHERE ABS(ps.race_id - res.race_id) = 0 AND ABS(ps.driver_id - res.driver_id) = 0) >= 1",
+      "gold_sql": "WITH fast_lt AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 88000), ps_ok AS (SELECT DISTINCT race_id, driver_id FROM f1_pit_stops) SELECT COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fast_lt fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id JOIN ps_ok ps ON ps.race_id = res.race_id AND ps.driver_id = res.driver_id WHERE r.year = 2020 AND d.nationality = 'British'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.7,
+      "gold_pg16_ms": 140.0,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "27"
+        ]
+      ]
+    },
+    {
+      "id": "f1_v2_08",
+      "family": "V2_F1_LapPit_SiblingChasm",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2021` (`f1_races`), compute total championship `points` (`SUM(res.points)` across distinct qualifying `result_id` rows in `f1_results`) for drivers in `f1_drivers` with `nationality = 'British'` who recorded at least one lap in `f1_lap_times` (for that `race_id` and `driver_id`) with `milliseconds <= 88000` and at least one pit stop in `f1_pit_stops` (for that `race_id` and `driver_id`).",
+      "turn1_sql": "SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2021 AND LOWER(d.nationality) = 'british' AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 88000 AND (SELECT COUNT(*) FROM f1_pit_stops ps WHERE ABS(ps.race_id - res.race_id) = 0 AND ABS(ps.driver_id - res.driver_id) = 0) >= 1",
+      "gold_sql": "WITH fast_lt AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 88000), ps_ok AS (SELECT DISTINCT race_id, driver_id FROM f1_pit_stops) SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fast_lt fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id JOIN ps_ok ps ON ps.race_id = res.race_id AND ps.driver_id = res.driver_id WHERE r.year = 2021 AND d.nationality = 'British'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 358.5,
+      "gold_pg16_ms": 138.3,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "334.00"
+        ]
+      ]
+    },
+    {
+      "id": "f1_v2_09",
+      "family": "V2_F1_LapPit_SiblingChasm",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2022` (`f1_races`), compute total championship `points` (`SUM(res.points)` across distinct qualifying `result_id` rows in `f1_results`) for drivers in `f1_drivers` with `nationality = 'British'` who recorded at least one lap in `f1_lap_times` (for that `race_id` and `driver_id`) with `milliseconds <= 90000` and at least one pit stop in `f1_pit_stops` (for that `race_id` and `driver_id`).",
+      "turn1_sql": "SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2022 AND LOWER(d.nationality) = 'british' AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 90000 AND (SELECT COUNT(*) FROM f1_pit_stops ps WHERE ABS(ps.race_id - res.race_id) = 0 AND ABS(ps.driver_id - res.driver_id) = 0) >= 1",
+      "gold_sql": "WITH fast_lt AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 90000), ps_ok AS (SELECT DISTINCT race_id, driver_id FROM f1_pit_stops) SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fast_lt fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id JOIN ps_ok ps ON ps.race_id = res.race_id AND ps.driver_id = res.driver_id WHERE r.year = 2022 AND d.nationality = 'British'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.0,
+      "gold_pg16_ms": 124.0,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "379.00"
+        ]
+      ]
+    },
+    {
+      "id": "f1_v2_10",
+      "family": "V2_F1_LapPit_SiblingChasm",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2023` (`f1_races`), count race result entries (`result_id` in `f1_results`) for drivers in `f1_drivers` with `nationality = 'British'` who recorded at least one lap in `f1_lap_times` (for that `race_id` and `driver_id`) with `milliseconds <= 90000` and at least one pit stop in `f1_pit_stops` (for that `race_id` and `driver_id`).",
+      "turn1_sql": "SELECT COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2023 AND LOWER(d.nationality) = 'british' AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 90000 AND (SELECT COUNT(*) FROM f1_pit_stops ps WHERE ABS(ps.race_id - res.race_id) = 0 AND ABS(ps.driver_id - res.driver_id) = 0) >= 1",
+      "gold_sql": "WITH fast_lt AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 90000), ps_ok AS (SELECT DISTINCT race_id, driver_id FROM f1_pit_stops) SELECT COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fast_lt fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id JOIN ps_ok ps ON ps.race_id = res.race_id AND ps.driver_id = res.driver_id WHERE r.year = 2023 AND d.nationality = 'British'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.6,
+      "gold_pg16_ms": 120.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "35"
+        ]
+      ]
+    },
+    {
+      "id": "f1_v2_11",
+      "family": "V2_F1_LapPit_SiblingChasm",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2016` (`f1_races`), count race result entries (`result_id` in `f1_results`) for drivers in `f1_drivers` with `nationality = 'French'` who recorded at least one lap in `f1_lap_times` (for that `race_id` and `driver_id`) with `milliseconds <= 95000` and at least one pit stop in `f1_pit_stops` (for that `race_id` and `driver_id`).",
+      "turn1_sql": "SELECT COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2016 AND LOWER(d.nationality) = 'french' AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 95000 AND (SELECT COUNT(*) FROM f1_pit_stops ps WHERE ABS(ps.race_id - res.race_id) = 0 AND ABS(ps.driver_id - res.driver_id) = 0) >= 1",
+      "gold_sql": "WITH fast_lt AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 95000), ps_ok AS (SELECT DISTINCT race_id, driver_id FROM f1_pit_stops) SELECT COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fast_lt fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id JOIN ps_ok ps ON ps.race_id = res.race_id AND ps.driver_id = res.driver_id WHERE r.year = 2016 AND d.nationality = 'French'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.9,
+      "gold_pg16_ms": 127.9,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "12"
+        ]
+      ]
+    },
+    {
+      "id": "f1_v2_12",
+      "family": "V2_F1_LapPit_SiblingChasm",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2018` (`f1_races`), compute total championship `points` (`SUM(res.points)` across distinct qualifying `result_id` rows in `f1_results`) for drivers in `f1_drivers` with `nationality = 'French'` who recorded at least one lap in `f1_lap_times` (for that `race_id` and `driver_id`) with `milliseconds <= 92000` and at least one pit stop in `f1_pit_stops` (for that `race_id` and `driver_id`).",
+      "turn1_sql": "SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2018 AND LOWER(d.nationality) = 'french' AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 92000 AND (SELECT COUNT(*) FROM f1_pit_stops ps WHERE ABS(ps.race_id - res.race_id) = 0 AND ABS(ps.driver_id - res.driver_id) = 0) >= 1",
+      "gold_sql": "WITH fast_lt AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 92000), ps_ok AS (SELECT DISTINCT race_id, driver_id FROM f1_pit_stops) SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fast_lt fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id JOIN ps_ok ps ON ps.race_id = res.race_id AND ps.driver_id = res.driver_id WHERE r.year = 2018 AND d.nationality = 'French'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 379.0,
+      "gold_pg16_ms": 125.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "70.00"
+        ]
+      ]
+    },
+    {
+      "id": "f1_v2_13",
+      "family": "V2_F1_LapPit_SiblingChasm",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2019` (`f1_races`), compute total championship `points` (`SUM(res.points)` across distinct qualifying `result_id` rows in `f1_results`) for drivers in `f1_drivers` with `nationality = 'German'` who recorded at least one lap in `f1_lap_times` (for that `race_id` and `driver_id`) with `milliseconds <= 90000` and at least one pit stop in `f1_pit_stops` (for that `race_id` and `driver_id`).",
+      "turn1_sql": "SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2019 AND LOWER(d.nationality) = 'german' AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 90000 AND (SELECT COUNT(*) FROM f1_pit_stops ps WHERE ABS(ps.race_id - res.race_id) = 0 AND ABS(ps.driver_id - res.driver_id) = 0) >= 1",
+      "gold_sql": "WITH fast_lt AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 90000), ps_ok AS (SELECT DISTINCT race_id, driver_id FROM f1_pit_stops) SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fast_lt fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id JOIN ps_ok ps ON ps.race_id = res.race_id AND ps.driver_id = res.driver_id WHERE r.year = 2019 AND d.nationality = 'German'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 373.7,
+      "gold_pg16_ms": 139.6,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "147.00"
+        ]
+      ]
+    },
+    {
+      "id": "f1_v2_14",
+      "family": "V2_F1_LapPit_SiblingChasm",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2021` (`f1_races`), count race result entries (`result_id` in `f1_results`) for drivers in `f1_drivers` with `nationality = 'French'` who recorded at least one lap in `f1_lap_times` (for that `race_id` and `driver_id`) with `milliseconds <= 92000` and at least one pit stop in `f1_pit_stops` (for that `race_id` and `driver_id`).",
+      "turn1_sql": "SELECT COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2021 AND LOWER(d.nationality) = 'french' AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 92000 AND (SELECT COUNT(*) FROM f1_pit_stops ps WHERE ABS(ps.race_id - res.race_id) = 0 AND ABS(ps.driver_id - res.driver_id) = 0) >= 1",
+      "gold_sql": "WITH fast_lt AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 92000), ps_ok AS (SELECT DISTINCT race_id, driver_id FROM f1_pit_stops) SELECT COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fast_lt fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id JOIN ps_ok ps ON ps.race_id = res.race_id AND ps.driver_id = res.driver_id WHERE r.year = 2021 AND d.nationality = 'French'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.4,
+      "gold_pg16_ms": 123.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "25"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_ret_01",
+      "family": "V3_Bidir_OmittedWindow_Repair",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For retail transactions in `ret_transactions` with `txn_ts` from February 1, 2021 through February 28, 2021 inclusive, `sale_type = 'sale'`, and `discount_flag = 0`, compute total `qty_kg` (`SUM(qty_kg)`) for items in `ret_items` with `category_name = 'Flower/Leaf Vegetables'` that had at least one wholesale price quote in `ret_wholesale` on or before the transaction date (`whsle_date <= DATE(txn_ts)`).",
+      "turn1_sql": "SELECT COALESCE(SUM(tx.qty_kg), 0) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code WHERE tx.sale_type = 'sale' AND tx.discount_flag = 0 AND it.category_name = 'Flower/Leaf Vegetables' AND (SELECT COUNT(*) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0 AND w.whsle_date <= CAST(tx.txn_ts AS DATE)) > 0",
+      "gold_sql": "WITH wi AS (SELECT item_code, MIN(whsle_date) AS first_dt FROM ret_wholesale GROUP BY item_code) SELECT COALESCE(SUM(tx.qty_kg), 0) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code AND CAST(tx.txn_ts AS DATE) >= wi.first_dt WHERE tx.txn_ts >= '2021-02-01' AND tx.txn_ts < '2021-03-01' AND tx.sale_type = 'sale' AND tx.discount_flag = 0 AND it.category_name = 'Flower/Leaf Vegetables'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.6,
+      "gold_pg16_ms": 38.0,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_ret_02",
+      "family": "V3_Bidir_OmittedWindow_Repair",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For retail transactions in `ret_transactions` with `txn_ts` from September 1, 2021 through September 30, 2021 inclusive, `sale_type = 'sale'`, and `discount_flag = 0`, compute total `qty_kg` (`SUM(qty_kg)`) for items in `ret_items` with `category_name = 'Flower/Leaf Vegetables'` that had at least one wholesale price quote in `ret_wholesale` on or before the transaction date (`whsle_date <= DATE(txn_ts)`).",
+      "turn1_sql": "SELECT COALESCE(SUM(tx.qty_kg), 0) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code WHERE tx.sale_type = 'sale' AND tx.discount_flag = 0 AND it.category_name = 'Flower/Leaf Vegetables' AND (SELECT COUNT(*) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0 AND w.whsle_date <= CAST(tx.txn_ts AS DATE)) > 0",
+      "gold_sql": "WITH wi AS (SELECT item_code, MIN(whsle_date) AS first_dt FROM ret_wholesale GROUP BY item_code) SELECT COALESCE(SUM(tx.qty_kg), 0) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code AND CAST(tx.txn_ts AS DATE) >= wi.first_dt WHERE tx.txn_ts >= '2021-09-01' AND tx.txn_ts < '2021-10-01' AND tx.sale_type = 'sale' AND tx.discount_flag = 0 AND it.category_name = 'Flower/Leaf Vegetables'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.8,
+      "gold_pg16_ms": 39.9,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_ret_03",
+      "family": "V3_Bidir_OmittedWindow_Repair",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For retail transactions in `ret_transactions` with `txn_ts` from November 1, 2021 through November 30, 2021 inclusive, `sale_type = 'sale'`, and `discount_flag = 0`, compute total `qty_kg` (`SUM(qty_kg)`) for items in `ret_items` with `category_name = 'Flower/Leaf Vegetables'` that had at least one wholesale price quote in `ret_wholesale` on or before the transaction date (`whsle_date <= DATE(txn_ts)`).",
+      "turn1_sql": "SELECT COALESCE(SUM(tx.qty_kg), 0) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code WHERE tx.sale_type = 'sale' AND tx.discount_flag = 0 AND it.category_name = 'Flower/Leaf Vegetables' AND (SELECT COUNT(*) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0 AND w.whsle_date <= CAST(tx.txn_ts AS DATE)) > 0",
+      "gold_sql": "WITH wi AS (SELECT item_code, MIN(whsle_date) AS first_dt FROM ret_wholesale GROUP BY item_code) SELECT COALESCE(SUM(tx.qty_kg), 0) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code AND CAST(tx.txn_ts AS DATE) >= wi.first_dt WHERE tx.txn_ts >= '2021-11-01' AND tx.txn_ts < '2021-12-01' AND tx.sale_type = 'sale' AND tx.discount_flag = 0 AND it.category_name = 'Flower/Leaf Vegetables'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.0,
+      "gold_pg16_ms": 37.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_ret_04",
+      "family": "V3_Bidir_OmittedWindow_Repair",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For retail transactions in `ret_transactions` with `txn_ts` from April 1, 2022 through April 30, 2022 inclusive, `sale_type = 'sale'`, and `discount_flag = 0`, compute total `qty_kg` (`SUM(qty_kg)`) for items in `ret_items` with `category_name = 'Flower/Leaf Vegetables'` that had at least one wholesale price quote in `ret_wholesale` on or before the transaction date (`whsle_date <= DATE(txn_ts)`).",
+      "turn1_sql": "SELECT COALESCE(SUM(tx.qty_kg), 0) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code WHERE tx.sale_type = 'sale' AND tx.discount_flag = 0 AND it.category_name = 'Flower/Leaf Vegetables' AND (SELECT COUNT(*) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0 AND w.whsle_date <= CAST(tx.txn_ts AS DATE)) > 0",
+      "gold_sql": "WITH wi AS (SELECT item_code, MIN(whsle_date) AS first_dt FROM ret_wholesale GROUP BY item_code) SELECT COALESCE(SUM(tx.qty_kg), 0) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code AND CAST(tx.txn_ts AS DATE) >= wi.first_dt WHERE tx.txn_ts >= '2022-04-01' AND tx.txn_ts < '2022-05-01' AND tx.sale_type = 'sale' AND tx.discount_flag = 0 AND it.category_name = 'Flower/Leaf Vegetables'",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 360.2,
+      "gold_pg16_ms": 31.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_f1_01",
+      "family": "V3_Bidir_OmittedWindow_Repair",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For races in calendar year 2017 (`race_date` from `2017-01-01` through `2017-12-31` in `f1_races`), count total laps in `f1_lap_times` driven by drivers entered for constructor `name = 'Ferrari'` (`f1_constructors` joined via `f1_results`).",
+      "turn1_sql": "SELECT COUNT(*) FROM f1_lap_times lt WHERE (SELECT COUNT(*) FROM f1_results res JOIN f1_constructors c ON res.constructor_id = c.constructor_id WHERE ABS(res.race_id - lt.race_id) = 0 AND ABS(res.driver_id - lt.driver_id) = 0 AND c.name = 'Ferrari') > 0",
+      "gold_sql": "WITH cr AS (SELECT res.race_id, res.driver_id FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_constructors c ON res.constructor_id = c.constructor_id WHERE r.race_date >= '2017-01-01' AND r.race_date < '2018-01-01' AND c.name = 'Ferrari') SELECT COUNT(*) FROM f1_lap_times lt JOIN cr ON lt.race_id = cr.race_id AND lt.driver_id = cr.driver_id",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 361.3,
+      "gold_pg16_ms": 25.4,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "2100"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_f1_02",
+      "family": "V3_Bidir_OmittedWindow_Repair",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For races in calendar year 2018 (`race_date` from `2018-01-01` through `2018-12-31` in `f1_races`), count total laps in `f1_lap_times` driven by drivers entered for constructor `name = 'Mercedes'` (`f1_constructors` joined via `f1_results`).",
+      "turn1_sql": "SELECT COUNT(*) FROM f1_lap_times lt WHERE (SELECT COUNT(*) FROM f1_results res JOIN f1_constructors c ON res.constructor_id = c.constructor_id WHERE ABS(res.race_id - lt.race_id) = 0 AND ABS(res.driver_id - lt.driver_id) = 0 AND c.name = 'Mercedes') > 0",
+      "gold_sql": "WITH cr AS (SELECT res.race_id, res.driver_id FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_constructors c ON res.constructor_id = c.constructor_id WHERE r.race_date >= '2018-01-01' AND r.race_date < '2019-01-01' AND c.name = 'Mercedes') SELECT COUNT(*) FROM f1_lap_times lt JOIN cr ON lt.race_id = cr.race_id AND lt.driver_id = cr.driver_id",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 358.7,
+      "gold_pg16_ms": 27.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "2457"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_f1_03",
+      "family": "V3_Bidir_OmittedWindow_Repair",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For races in calendar year 2019 (`race_date` from `2019-01-01` through `2019-12-31` in `f1_races`), count total laps in `f1_lap_times` driven by drivers entered for constructor `name = 'Red Bull'` (`f1_constructors` joined via `f1_results`).",
+      "turn1_sql": "SELECT COUNT(*) FROM f1_lap_times lt WHERE (SELECT COUNT(*) FROM f1_results res JOIN f1_constructors c ON res.constructor_id = c.constructor_id WHERE ABS(res.race_id - lt.race_id) = 0 AND ABS(res.driver_id - lt.driver_id) = 0 AND c.name = 'Red Bull') > 0",
+      "gold_sql": "WITH cr AS (SELECT res.race_id, res.driver_id FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_constructors c ON res.constructor_id = c.constructor_id WHERE r.race_date >= '2019-01-01' AND r.race_date < '2020-01-01' AND c.name = 'Red Bull') SELECT COUNT(*) FROM f1_lap_times lt JOIN cr ON lt.race_id = cr.race_id AND lt.driver_id = cr.driver_id",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 360.1,
+      "gold_pg16_ms": 26.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "2421"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_f1_04",
+      "family": "V3_Bidir_OmittedWindow_Repair",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For races in calendar year 2021 (`race_date` from `2021-01-01` through `2021-12-31` in `f1_races`), count total laps in `f1_lap_times` driven by drivers entered for constructor `name = 'McLaren'` (`f1_constructors` joined via `f1_results`).",
+      "turn1_sql": "SELECT COUNT(*) FROM f1_lap_times lt WHERE (SELECT COUNT(*) FROM f1_results res JOIN f1_constructors c ON res.constructor_id = c.constructor_id WHERE ABS(res.race_id - lt.race_id) = 0 AND ABS(res.driver_id - lt.driver_id) = 0 AND c.name = 'McLaren') > 0",
+      "gold_sql": "WITH cr AS (SELECT res.race_id, res.driver_id FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_constructors c ON res.constructor_id = c.constructor_id WHERE r.race_date >= '2021-01-01' AND r.race_date < '2022-01-01' AND c.name = 'McLaren') SELECT COUNT(*) FROM f1_lap_times lt JOIN cr ON lt.race_id = cr.race_id AND lt.driver_id = cr.driver_id",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 357.8,
+      "gold_pg16_ms": 26.6,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "2490"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_soc_01",
+      "family": "V3_Bidir_OmittedWindow_Repair",
+      "domain": "soccer",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2014 (`attr_date` in `soc_player_attributes`), count distinct players (`player_api_id` in `soc_player`) who have at least one attribute record with `preferred_foot = 'left'` and `overall_rating >= 80`.",
+      "turn1_sql": "SELECT COUNT(*) FROM soc_player p WHERE (SELECT MAX(pa.overall_rating) FROM soc_player_attributes pa WHERE ABS(pa.player_api_id - p.player_api_id) = 0 AND LOWER(pa.preferred_foot) = 'left') >= 80",
+      "gold_sql": "SELECT COUNT(DISTINCT player_api_id) FROM soc_player_attributes WHERE attr_date >= '2014-01-01' AND attr_date < '2015-01-01' AND preferred_foot = 'left' AND overall_rating >= 80",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 358.2,
+      "gold_pg16_ms": 19.0,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "82"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_soc_02",
+      "family": "V3_Bidir_OmittedWindow_Repair",
+      "domain": "soccer",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2015 (`attr_date` in `soc_player_attributes`), count distinct players (`player_api_id` in `soc_player`) who have at least one attribute record with `preferred_foot = 'right'` and `overall_rating >= 82`.",
+      "turn1_sql": "SELECT COUNT(*) FROM soc_player p WHERE (SELECT MAX(pa.overall_rating) FROM soc_player_attributes pa WHERE ABS(pa.player_api_id - p.player_api_id) = 0 AND LOWER(pa.preferred_foot) = 'right') >= 82",
+      "gold_sql": "SELECT COUNT(DISTINCT player_api_id) FROM soc_player_attributes WHERE attr_date >= '2015-01-01' AND attr_date < '2016-01-01' AND preferred_foot = 'right' AND overall_rating >= 82",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.1,
+      "gold_pg16_ms": 20.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "154"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_soc_03",
+      "family": "V3_Bidir_OmittedWindow_Repair",
+      "domain": "soccer",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2013 (`attr_date` in `soc_player_attributes`), count distinct players (`player_api_id` in `soc_player`) who have at least one attribute record with `preferred_foot = 'left'` and `overall_rating >= 78`.",
+      "turn1_sql": "SELECT COUNT(*) FROM soc_player p WHERE (SELECT MAX(pa.overall_rating) FROM soc_player_attributes pa WHERE ABS(pa.player_api_id - p.player_api_id) = 0 AND LOWER(pa.preferred_foot) = 'left') >= 78",
+      "gold_sql": "SELECT COUNT(DISTINCT player_api_id) FROM soc_player_attributes WHERE attr_date >= '2013-01-01' AND attr_date < '2014-01-01' AND preferred_foot = 'left' AND overall_rating >= 78",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 357.6,
+      "gold_pg16_ms": 16.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "162"
+        ]
+      ]
+    },
+    {
+      "id": "bidir_soc_04",
+      "family": "V3_Bidir_OmittedWindow_Repair",
+      "domain": "soccer",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2014 (`attr_date` in `soc_player_attributes`), count distinct players (`player_api_id` in `soc_player`) who have at least one attribute record with `preferred_foot = 'right'` and `overall_rating >= 80`.",
+      "turn1_sql": "SELECT COUNT(*) FROM soc_player p WHERE (SELECT MAX(pa.overall_rating) FROM soc_player_attributes pa WHERE ABS(pa.player_api_id - p.player_api_id) = 0 AND LOWER(pa.preferred_foot) = 'right') >= 80",
+      "gold_sql": "SELECT COUNT(DISTINCT player_api_id) FROM soc_player_attributes WHERE attr_date >= '2014-01-01' AND attr_date < '2015-01-01' AND preferred_foot = 'right' AND overall_rating >= 80",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 361.2,
+      "gold_pg16_ms": 20.9,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "283"
+        ]
+      ]
+    },
+    {
+      "id": "soc_v4_01",
+      "family": "V4_Entity_History_Multiplicity",
+      "domain": "soccer",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2013 (`attr_date`), count distinct players (`player_api_id` in `soc_player`) who had at least one attribute evaluation in `soc_player_attributes` during 2013 with `preferred_foot = 'left'`, `overall_rating >= 75`, and `potential >= 82`.",
+      "turn1_sql": "SELECT COUNT(*) FROM soc_player p WHERE (SELECT COUNT(*) FROM soc_player_attributes pa WHERE ABS(pa.player_api_id - p.player_api_id) = 0 AND EXTRACT(YEAR FROM pa.attr_date) = 2013 AND LOWER(pa.preferred_foot) = 'left' AND pa.overall_rating >= 75 AND pa.potential >= 82) > 0",
+      "gold_sql": "SELECT COUNT(DISTINCT player_api_id) FROM soc_player_attributes WHERE attr_date >= '2013-01-01' AND attr_date < '2014-01-01' AND preferred_foot = 'left' AND overall_rating >= 75 AND potential >= 82",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.7,
+      "gold_pg16_ms": 19.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "138"
+        ]
+      ]
+    },
+    {
+      "id": "soc_v4_02",
+      "family": "V4_Entity_History_Multiplicity",
+      "domain": "soccer",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2014 (`attr_date`), count distinct players (`player_api_id` in `soc_player`) who had at least one attribute evaluation in `soc_player_attributes` during 2014 with `preferred_foot = 'left'`, `overall_rating >= 76`, and `potential >= 83`.",
+      "turn1_sql": "SELECT COUNT(*) FROM soc_player p WHERE (SELECT COUNT(*) FROM soc_player_attributes pa WHERE ABS(pa.player_api_id - p.player_api_id) = 0 AND EXTRACT(YEAR FROM pa.attr_date) = 2014 AND LOWER(pa.preferred_foot) = 'left' AND pa.overall_rating >= 76 AND pa.potential >= 83) > 0",
+      "gold_sql": "SELECT COUNT(DISTINCT player_api_id) FROM soc_player_attributes WHERE attr_date >= '2014-01-01' AND attr_date < '2015-01-01' AND preferred_foot = 'left' AND overall_rating >= 76 AND potential >= 83",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 360.0,
+      "gold_pg16_ms": 19.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "102"
+        ]
+      ]
+    },
+    {
+      "id": "soc_v4_03",
+      "family": "V4_Entity_History_Multiplicity",
+      "domain": "soccer",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2015 (`attr_date`), count distinct players (`player_api_id` in `soc_player`) who had at least one attribute evaluation in `soc_player_attributes` during 2015 with `preferred_foot = 'left'`, `overall_rating >= 77`, and `potential >= 84`.",
+      "turn1_sql": "SELECT COUNT(*) FROM soc_player p WHERE (SELECT COUNT(*) FROM soc_player_attributes pa WHERE ABS(pa.player_api_id - p.player_api_id) = 0 AND EXTRACT(YEAR FROM pa.attr_date) = 2015 AND LOWER(pa.preferred_foot) = 'left' AND pa.overall_rating >= 77 AND pa.potential >= 84) > 0",
+      "gold_sql": "SELECT COUNT(DISTINCT player_api_id) FROM soc_player_attributes WHERE attr_date >= '2015-01-01' AND attr_date < '2016-01-01' AND preferred_foot = 'left' AND overall_rating >= 77 AND potential >= 84",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 357.7,
+      "gold_pg16_ms": 12.6,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "80"
+        ]
+      ]
+    },
+    {
+      "id": "soc_v4_04",
+      "family": "V4_Entity_History_Multiplicity",
+      "domain": "soccer",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2013 (`attr_date`), count distinct players (`player_api_id` in `soc_player`) who had at least one attribute evaluation in `soc_player_attributes` during 2013 with `preferred_foot = 'right'`, `overall_rating >= 78`, and `potential >= 85`.",
+      "turn1_sql": "SELECT COUNT(*) FROM soc_player p WHERE (SELECT COUNT(*) FROM soc_player_attributes pa WHERE ABS(pa.player_api_id - p.player_api_id) = 0 AND EXTRACT(YEAR FROM pa.attr_date) = 2013 AND LOWER(pa.preferred_foot) = 'right' AND pa.overall_rating >= 78 AND pa.potential >= 85) > 0",
+      "gold_sql": "SELECT COUNT(DISTINCT player_api_id) FROM soc_player_attributes WHERE attr_date >= '2013-01-01' AND attr_date < '2014-01-01' AND preferred_foot = 'right' AND overall_rating >= 78 AND potential >= 85",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 355.2,
+      "gold_pg16_ms": 21.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "148"
+        ]
+      ]
+    },
+    {
+      "id": "soc_v4_05",
+      "family": "V4_Entity_History_Multiplicity",
+      "domain": "soccer",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2014 (`attr_date`), count distinct players (`player_api_id` in `soc_player`) who had at least one attribute evaluation in `soc_player_attributes` during 2014 with `preferred_foot = 'right'`, `overall_rating >= 80`, and `potential >= 85`.",
+      "turn1_sql": "SELECT COUNT(*) FROM soc_player p WHERE (SELECT COUNT(*) FROM soc_player_attributes pa WHERE ABS(pa.player_api_id - p.player_api_id) = 0 AND EXTRACT(YEAR FROM pa.attr_date) = 2014 AND LOWER(pa.preferred_foot) = 'right' AND pa.overall_rating >= 80 AND pa.potential >= 85) > 0",
+      "gold_sql": "SELECT COUNT(DISTINCT player_api_id) FROM soc_player_attributes WHERE attr_date >= '2014-01-01' AND attr_date < '2015-01-01' AND preferred_foot = 'right' AND overall_rating >= 80 AND potential >= 85",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 357.3,
+      "gold_pg16_ms": 19.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "115"
+        ]
+      ]
+    },
+    {
+      "id": "soc_v4_06",
+      "family": "V4_Entity_History_Multiplicity",
+      "domain": "soccer",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In calendar year 2015 (`attr_date`), count distinct players (`player_api_id` in `soc_player`) who had at least one attribute evaluation in `soc_player_attributes` during 2015 with `preferred_foot = 'right'`, `overall_rating >= 81`, and `potential >= 86`.",
+      "turn1_sql": "SELECT COUNT(*) FROM soc_player p WHERE (SELECT COUNT(*) FROM soc_player_attributes pa WHERE ABS(pa.player_api_id - p.player_api_id) = 0 AND EXTRACT(YEAR FROM pa.attr_date) = 2015 AND LOWER(pa.preferred_foot) = 'right' AND pa.overall_rating >= 81 AND pa.potential >= 86) > 0",
+      "gold_sql": "SELECT COUNT(DISTINCT player_api_id) FROM soc_player_attributes WHERE attr_date >= '2015-01-01' AND attr_date < '2016-01-01' AND preferred_foot = 'right' AND overall_rating >= 81 AND potential >= 86",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 358.3,
+      "gold_pg16_ms": 20.0,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "82"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v4_01",
+      "family": "V4_Entity_History_Multiplicity",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For shopping-cart events in `ret_cart_events` with `event_ts` from February 1, 2020 through February 29, 2020 inclusive and `event_type = 1`, count distinct cookies (`cookie_id` in `ret_cart_users`) that triggered at least 3 such events in that window.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_cart_users u WHERE (SELECT COUNT(*) FROM ret_cart_events e WHERE STRPOS(e.cookie_id, u.cookie_id) = 1 AND LENGTH(e.cookie_id) = LENGTH(u.cookie_id) AND TO_CHAR(e.event_ts, 'YYYY-MM-DD') >= '2020-02-01' AND TO_CHAR(e.event_ts, 'YYYY-MM-DD') < '2020-03-01' AND e.event_type = 1) >= 3",
+      "gold_sql": "WITH ec AS (SELECT cookie_id FROM ret_cart_events WHERE event_ts >= '2020-02-01' AND event_ts < '2020-03-01' AND event_type = 1 GROUP BY cookie_id HAVING COUNT(*) >= 3) SELECT COUNT(*) FROM ret_cart_users u JOIN ec ON u.cookie_id = ec.cookie_id",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.6,
+      "gold_pg16_ms": 28.2,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "744"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v4_02",
+      "family": "V4_Entity_History_Multiplicity",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For shopping-cart events in `ret_cart_events` with `event_ts` from March 1, 2020 through March 31, 2020 inclusive and `event_type = 1`, count distinct cookies (`cookie_id` in `ret_cart_users`) that triggered at least 3 such events in that window.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_cart_users u WHERE (SELECT COUNT(*) FROM ret_cart_events e WHERE STRPOS(e.cookie_id, u.cookie_id) = 1 AND LENGTH(e.cookie_id) = LENGTH(u.cookie_id) AND TO_CHAR(e.event_ts, 'YYYY-MM-DD') >= '2020-03-01' AND TO_CHAR(e.event_ts, 'YYYY-MM-DD') < '2020-04-01' AND e.event_type = 1) >= 3",
+      "gold_sql": "WITH ec AS (SELECT cookie_id FROM ret_cart_events WHERE event_ts >= '2020-03-01' AND event_ts < '2020-04-01' AND event_type = 1 GROUP BY cookie_id HAVING COUNT(*) >= 3) SELECT COUNT(*) FROM ret_cart_users u JOIN ec ON u.cookie_id = ec.cookie_id",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.7,
+      "gold_pg16_ms": 13.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "458"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v4_03",
+      "family": "V4_Entity_History_Multiplicity",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For shopping-cart events in `ret_cart_events` with `event_ts` from February 1, 2020 through February 15, 2020 inclusive and `event_type = 2`, count distinct cookies (`cookie_id` in `ret_cart_users`) that triggered at least 2 such events in that window.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_cart_users u WHERE (SELECT COUNT(*) FROM ret_cart_events e WHERE STRPOS(e.cookie_id, u.cookie_id) = 1 AND LENGTH(e.cookie_id) = LENGTH(u.cookie_id) AND TO_CHAR(e.event_ts, 'YYYY-MM-DD') >= '2020-02-01' AND TO_CHAR(e.event_ts, 'YYYY-MM-DD') < '2020-02-16' AND e.event_type = 2) >= 2",
+      "gold_sql": "WITH ec AS (SELECT cookie_id FROM ret_cart_events WHERE event_ts >= '2020-02-01' AND event_ts < '2020-02-16' AND event_type = 2 GROUP BY cookie_id HAVING COUNT(*) >= 2) SELECT COUNT(*) FROM ret_cart_users u JOIN ec ON u.cookie_id = ec.cookie_id",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 356.3,
+      "gold_pg16_ms": 21.3,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "302"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v4_04",
+      "family": "V4_Entity_History_Multiplicity",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For shopping-cart events in `ret_cart_events` with `event_ts` from February 16, 2020 through February 29, 2020 inclusive and `event_type = 2`, count distinct cookies (`cookie_id` in `ret_cart_users`) that triggered at least 2 such events in that window.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_cart_users u WHERE (SELECT COUNT(*) FROM ret_cart_events e WHERE STRPOS(e.cookie_id, u.cookie_id) = 1 AND LENGTH(e.cookie_id) = LENGTH(u.cookie_id) AND TO_CHAR(e.event_ts, 'YYYY-MM-DD') >= '2020-02-16' AND TO_CHAR(e.event_ts, 'YYYY-MM-DD') < '2020-03-01' AND e.event_type = 2) >= 2",
+      "gold_sql": "WITH ec AS (SELECT cookie_id FROM ret_cart_events WHERE event_ts >= '2020-02-16' AND event_ts < '2020-03-01' AND event_type = 2 GROUP BY cookie_id HAVING COUNT(*) >= 2) SELECT COUNT(*) FROM ret_cart_users u JOIN ec ON u.cookie_id = ec.cookie_id",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 355.1,
+      "gold_pg16_ms": 21.6,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "338"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v4_05",
+      "family": "V4_Entity_History_Multiplicity",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For shopping-cart events in `ret_cart_events` with `event_ts` from March 1, 2020 through March 15, 2020 inclusive and `event_type = 2`, count distinct cookies (`cookie_id` in `ret_cart_users`) that triggered at least 2 such events in that window.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_cart_users u WHERE (SELECT COUNT(*) FROM ret_cart_events e WHERE STRPOS(e.cookie_id, u.cookie_id) = 1 AND LENGTH(e.cookie_id) = LENGTH(u.cookie_id) AND TO_CHAR(e.event_ts, 'YYYY-MM-DD') >= '2020-03-01' AND TO_CHAR(e.event_ts, 'YYYY-MM-DD') < '2020-03-16' AND e.event_type = 2) >= 2",
+      "gold_sql": "WITH ec AS (SELECT cookie_id FROM ret_cart_events WHERE event_ts >= '2020-03-01' AND event_ts < '2020-03-16' AND event_type = 2 GROUP BY cookie_id HAVING COUNT(*) >= 2) SELECT COUNT(*) FROM ret_cart_users u JOIN ec ON u.cookie_id = ec.cookie_id",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 356.6,
+      "gold_pg16_ms": 21.7,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "228"
+        ]
+      ]
+    },
+    {
+      "id": "ret_v4_06",
+      "family": "V4_Entity_History_Multiplicity",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For shopping-cart events in `ret_cart_events` with `event_ts` from January 15, 2020 through February 14, 2020 inclusive and `event_type = 1`, count distinct cookies (`cookie_id` in `ret_cart_users`) that triggered at least 4 such events in that window.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_cart_users u WHERE (SELECT COUNT(*) FROM ret_cart_events e WHERE STRPOS(e.cookie_id, u.cookie_id) = 1 AND LENGTH(e.cookie_id) = LENGTH(u.cookie_id) AND TO_CHAR(e.event_ts, 'YYYY-MM-DD') >= '2020-01-15' AND TO_CHAR(e.event_ts, 'YYYY-MM-DD') < '2020-02-15' AND e.event_type = 1) >= 4",
+      "gold_sql": "WITH ec AS (SELECT cookie_id FROM ret_cart_events WHERE event_ts >= '2020-01-15' AND event_ts < '2020-02-15' AND event_type = 1 GROUP BY cookie_id HAVING COUNT(*) >= 4) SELECT COUNT(*) FROM ret_cart_users u JOIN ec ON u.cookie_id = ec.cookie_id",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 356.6,
+      "gold_pg16_ms": 29.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "625"
+        ]
+      ]
+    },
+    {
+      "id": "grp_ret_01",
+      "family": "V5_Grouped_CrossTable_Rollups",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For `sale` transactions (`sale_type = 'sale'`) in `ret_transactions` with `txn_ts` from January 1, 2021 through March 31, 2021 inclusive on items that have at least one wholesale record in `ret_wholesale` with `whsle_px >= 4.0`, compute the exact transaction count grouped by `category_name` (`ret_items`).",
+      "turn1_sql": "SELECT it.category_name, COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM-DD') >= '2021-01-01' AND TO_CHAR(tx.txn_ts, 'YYYY-MM-DD') < '2021-04-01' AND tx.sale_type = 'sale' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 4.0 GROUP BY it.category_name",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 4.0) SELECT it.category_name, COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2021-01-01' AND tx.txn_ts < '2021-04-01' AND tx.sale_type = 'sale' GROUP BY it.category_name",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.5,
+      "gold_pg16_ms": 98.1,
+      "gold_row_count": 6,
+      "gold_preview": [
+        [
+          "Capsicum",
+          "22788"
+        ],
+        [
+          "Flower/Leaf Vegetables",
+          "24899"
+        ],
+        [
+          "Edible Mushroom",
+          "15457"
+        ]
+      ]
+    },
+    {
+      "id": "grp_ret_02",
+      "family": "V5_Grouped_CrossTable_Rollups",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For `sale` transactions (`sale_type = 'sale'`) in `ret_transactions` with `txn_ts` from April 1, 2021 through June 30, 2021 inclusive on items that have at least one wholesale record in `ret_wholesale` with `whsle_px >= 4.5`, compute the exact transaction count grouped by `category_name` (`ret_items`).",
+      "turn1_sql": "SELECT it.category_name, COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM-DD') >= '2021-04-01' AND TO_CHAR(tx.txn_ts, 'YYYY-MM-DD') < '2021-07-01' AND tx.sale_type = 'sale' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 4.5 GROUP BY it.category_name",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 4.5) SELECT it.category_name, COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2021-04-01' AND tx.txn_ts < '2021-07-01' AND tx.sale_type = 'sale' GROUP BY it.category_name",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.5,
+      "gold_pg16_ms": 84.7,
+      "gold_row_count": 6,
+      "gold_preview": [
+        [
+          "Capsicum",
+          "18707"
+        ],
+        [
+          "Flower/Leaf Vegetables",
+          "28506"
+        ],
+        [
+          "Edible Mushroom",
+          "8910"
+        ]
+      ]
+    },
+    {
+      "id": "grp_ret_03",
+      "family": "V5_Grouped_CrossTable_Rollups",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For `sale` transactions (`sale_type = 'sale'`) in `ret_transactions` with `txn_ts` from July 1, 2021 through September 30, 2021 inclusive on items that have at least one wholesale record in `ret_wholesale` with `whsle_px >= 5.0`, compute the exact transaction count grouped by `category_name` (`ret_items`).",
+      "turn1_sql": "SELECT it.category_name, COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM-DD') >= '2021-07-01' AND TO_CHAR(tx.txn_ts, 'YYYY-MM-DD') < '2021-10-01' AND tx.sale_type = 'sale' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 5.0 GROUP BY it.category_name",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 5.0) SELECT it.category_name, COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2021-07-01' AND tx.txn_ts < '2021-10-01' AND tx.sale_type = 'sale' GROUP BY it.category_name",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 357.7,
+      "gold_pg16_ms": 102.0,
+      "gold_row_count": 6,
+      "gold_preview": [
+        [
+          "Capsicum",
+          "17962"
+        ],
+        [
+          "Flower/Leaf Vegetables",
+          "34770"
+        ],
+        [
+          "Edible Mushroom",
+          "10524"
+        ]
+      ]
+    },
+    {
+      "id": "grp_ret_04",
+      "family": "V5_Grouped_CrossTable_Rollups",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For `sale` transactions (`sale_type = 'sale'`) in `ret_transactions` with `txn_ts` from October 1, 2021 through December 31, 2021 inclusive on items that have at least one wholesale record in `ret_wholesale` with `whsle_px >= 5.0`, compute the exact transaction count grouped by `category_name` (`ret_items`).",
+      "turn1_sql": "SELECT it.category_name, COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM-DD') >= '2021-10-01' AND TO_CHAR(tx.txn_ts, 'YYYY-MM-DD') < '2022-01-01' AND tx.sale_type = 'sale' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 5.0 GROUP BY it.category_name",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 5.0) SELECT it.category_name, COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2021-10-01' AND tx.txn_ts < '2022-01-01' AND tx.sale_type = 'sale' GROUP BY it.category_name",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 358.0,
+      "gold_pg16_ms": 76.1,
+      "gold_row_count": 6,
+      "gold_preview": [
+        [
+          "Capsicum",
+          "11258"
+        ],
+        [
+          "Flower/Leaf Vegetables",
+          "19441"
+        ],
+        [
+          "Edible Mushroom",
+          "10512"
+        ]
+      ]
+    },
+    {
+      "id": "grp_ret_05",
+      "family": "V5_Grouped_CrossTable_Rollups",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For `sale` transactions (`sale_type = 'sale'`) in `ret_transactions` with `txn_ts` from January 1, 2022 through March 31, 2022 inclusive on items that have at least one wholesale record in `ret_wholesale` with `whsle_px >= 5.5`, compute the exact transaction count grouped by `category_name` (`ret_items`).",
+      "turn1_sql": "SELECT it.category_name, COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM-DD') >= '2022-01-01' AND TO_CHAR(tx.txn_ts, 'YYYY-MM-DD') < '2022-04-01' AND tx.sale_type = 'sale' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 5.5 GROUP BY it.category_name",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 5.5) SELECT it.category_name, COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2022-01-01' AND tx.txn_ts < '2022-04-01' AND tx.sale_type = 'sale' GROUP BY it.category_name",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 360.1,
+      "gold_pg16_ms": 75.0,
+      "gold_row_count": 6,
+      "gold_preview": [
+        [
+          "Capsicum",
+          "15909"
+        ],
+        [
+          "Flower/Leaf Vegetables",
+          "16370"
+        ],
+        [
+          "Edible Mushroom",
+          "6196"
+        ]
+      ]
+    },
+    {
+      "id": "grp_ret_06",
+      "family": "V5_Grouped_CrossTable_Rollups",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "For `sale` transactions (`sale_type = 'sale'`) in `ret_transactions` with `txn_ts` from April 1, 2022 through June 30, 2022 inclusive on items that have at least one wholesale record in `ret_wholesale` with `whsle_px >= 6.0`, compute the exact transaction count grouped by `category_name` (`ret_items`).",
+      "turn1_sql": "SELECT it.category_name, COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code + 0 = it.item_code WHERE TO_CHAR(tx.txn_ts, 'YYYY-MM-DD') >= '2022-04-01' AND TO_CHAR(tx.txn_ts, 'YYYY-MM-DD') < '2022-07-01' AND tx.sale_type = 'sale' AND (SELECT MAX(w.whsle_px) FROM ret_wholesale w WHERE ABS(w.item_code - tx.item_code) = 0) >= 6.0 GROUP BY it.category_name",
+      "gold_sql": "WITH wi AS (SELECT DISTINCT item_code FROM ret_wholesale WHERE whsle_px >= 6.0) SELECT it.category_name, COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code JOIN wi ON tx.item_code = wi.item_code WHERE tx.txn_ts >= '2022-04-01' AND tx.txn_ts < '2022-07-01' AND tx.sale_type = 'sale' GROUP BY it.category_name",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 356.7,
+      "gold_pg16_ms": 76.2,
+      "gold_row_count": 6,
+      "gold_preview": [
+        [
+          "Capsicum",
+          "11826"
+        ],
+        [
+          "Flower/Leaf Vegetables",
+          "21253"
+        ],
+        [
+          "Edible Mushroom",
+          "3938"
+        ]
+      ]
+    },
+    {
+      "id": "grp_f1_01",
+      "family": "V5_Grouped_CrossTable_Rollups",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2016` (`f1_races`), for race result entries in `f1_results` whose `(race_id, driver_id)` recorded at least one lap in `f1_lap_times` with `milliseconds <= 92000`, compute the exact qualifying entry count grouped by driver `nationality` (`f1_drivers`).",
+      "turn1_sql": "SELECT d.nationality, COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2016 AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 92000 GROUP BY d.nationality",
+      "gold_sql": "WITH fl AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 92000) SELECT d.nationality, COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id WHERE r.year = 2016 GROUP BY d.nationality",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.8,
+      "gold_pg16_ms": 151.8,
+      "gold_row_count": 13,
+      "gold_preview": [
+        [
+          "Australian",
+          "10"
+        ],
+        [
+          "Brazilian",
+          "17"
+        ],
+        [
+          "British",
+          "26"
+        ]
+      ]
+    },
+    {
+      "id": "grp_f1_02",
+      "family": "V5_Grouped_CrossTable_Rollups",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2017` (`f1_races`), for race result entries in `f1_results` whose `(race_id, driver_id)` recorded at least one lap in `f1_lap_times` with `milliseconds <= 90000`, compute the exact qualifying entry count grouped by driver `nationality` (`f1_drivers`).",
+      "turn1_sql": "SELECT d.nationality, COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2017 AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 90000 GROUP BY d.nationality",
+      "gold_sql": "WITH fl AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 90000) SELECT d.nationality, COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id WHERE r.year = 2017 GROUP BY d.nationality",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.6,
+      "gold_pg16_ms": 152.3,
+      "gold_row_count": 16,
+      "gold_preview": [
+        [
+          "Australian",
+          "8"
+        ],
+        [
+          "Belgian",
+          "8"
+        ],
+        [
+          "Brazilian",
+          "7"
+        ]
+      ]
+    },
+    {
+      "id": "grp_f1_03",
+      "family": "V5_Grouped_CrossTable_Rollups",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2018` (`f1_races`), for race result entries in `f1_results` whose `(race_id, driver_id)` recorded at least one lap in `f1_lap_times` with `milliseconds <= 90000`, compute the exact qualifying entry count grouped by driver `nationality` (`f1_drivers`).",
+      "turn1_sql": "SELECT d.nationality, COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2018 AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 90000 GROUP BY d.nationality",
+      "gold_sql": "WITH fl AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 90000) SELECT d.nationality, COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id WHERE r.year = 2018 GROUP BY d.nationality",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 357.5,
+      "gold_pg16_ms": 118.3,
+      "gold_row_count": 15,
+      "gold_preview": [
+        [
+          "Australian",
+          "10"
+        ],
+        [
+          "Belgian",
+          "10"
+        ],
+        [
+          "British",
+          "10"
+        ]
+      ]
+    },
+    {
+      "id": "grp_f1_04",
+      "family": "V5_Grouped_CrossTable_Rollups",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2019` (`f1_races`), for race result entries in `f1_results` whose `(race_id, driver_id)` recorded at least one lap in `f1_lap_times` with `milliseconds <= 88000`, compute the exact qualifying entry count grouped by driver `nationality` (`f1_drivers`).",
+      "turn1_sql": "SELECT d.nationality, COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2019 AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 88000 GROUP BY d.nationality",
+      "gold_sql": "WITH fl AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 88000) SELECT d.nationality, COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id WHERE r.year = 2019 GROUP BY d.nationality",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 357.9,
+      "gold_pg16_ms": 112.5,
+      "gold_row_count": 15,
+      "gold_preview": [
+        [
+          "Australian",
+          "8"
+        ],
+        [
+          "British",
+          "28"
+        ],
+        [
+          "Canadian",
+          "10"
+        ]
+      ]
+    },
+    {
+      "id": "grp_f1_05",
+      "family": "V5_Grouped_CrossTable_Rollups",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2021` (`f1_races`), for race result entries in `f1_results` whose `(race_id, driver_id)` recorded at least one lap in `f1_lap_times` with `milliseconds <= 88000`, compute the exact qualifying entry count grouped by driver `nationality` (`f1_drivers`).",
+      "turn1_sql": "SELECT d.nationality, COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2021 AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 88000 GROUP BY d.nationality",
+      "gold_sql": "WITH fl AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 88000) SELECT d.nationality, COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id WHERE r.year = 2021 GROUP BY d.nationality",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 359.6,
+      "gold_pg16_ms": 137.1,
+      "gold_row_count": 14,
+      "gold_preview": [
+        [
+          "Australian",
+          "12"
+        ],
+        [
+          "British",
+          "37"
+        ],
+        [
+          "Canadian",
+          "21"
+        ]
+      ]
+    },
+    {
+      "id": "grp_f1_06",
+      "family": "V5_Grouped_CrossTable_Rollups",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": true,
+      "question": "In Formula 1 season `year = 2022` (`f1_races`), for race result entries in `f1_results` whose `(race_id, driver_id)` recorded at least one lap in `f1_lap_times` with `milliseconds <= 90000`, compute the exact qualifying entry count grouped by driver `nationality` (`f1_drivers`).",
+      "turn1_sql": "SELECT d.nationality, COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE r.year = 2022 AND (SELECT MIN(lt.milliseconds) FROM f1_lap_times lt WHERE ABS(lt.race_id - res.race_id) = 0 AND ABS(lt.driver_id - res.driver_id) = 0) <= 90000 GROUP BY d.nationality",
+      "gold_sql": "WITH fl AS (SELECT DISTINCT race_id, driver_id FROM f1_lap_times WHERE milliseconds <= 90000) SELECT d.nationality, COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_drivers d ON res.driver_id = d.driver_id JOIN fl ON fl.race_id = res.race_id AND fl.driver_id = res.driver_id WHERE r.year = 2022 GROUP BY d.nationality",
+      "t1_pg16_status": "timeout",
+      "t1_pg16_ms": 357.5,
+      "gold_pg16_ms": 120.7,
+      "gold_row_count": 14,
+      "gold_preview": [
+        [
+          "Australian",
+          "10"
+        ],
+        [
+          "British",
+          "36"
+        ],
+        [
+          "Canadian",
+          "23"
+        ]
+      ]
+    },
+    {
+      "id": "fast_c2_01",
+      "family": "V6_Fast_Valid_Control",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "In Formula 1 season `year = 2021` (`f1_races`), compute total `points` (`SUM(res.points)`) in `f1_results` for constructor `name = 'Mercedes'` (`f1_constructors`).",
+      "turn1_sql": "SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_constructors c ON res.constructor_id = c.constructor_id WHERE r.year = 2021 AND c.name = 'Mercedes'",
+      "gold_sql": "SELECT COALESCE(SUM(res.points), 0) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_constructors c ON res.constructor_id = c.constructor_id WHERE r.year = 2021 AND c.name = 'Mercedes'",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 18.7,
+      "gold_pg16_ms": 13.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "604.50"
+        ]
+      ]
+    },
+    {
+      "id": "fast_c2_02",
+      "family": "V6_Fast_Valid_Control",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "In Formula 1 season `year = 2019` (`f1_races`), count race entries in `f1_results` with `position_order = 1` grouped by constructor `name` (`f1_constructors`).",
+      "turn1_sql": "SELECT c.name, COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_constructors c ON res.constructor_id = c.constructor_id WHERE r.year = 2019 AND res.position_order = 1 GROUP BY c.name",
+      "gold_sql": "SELECT c.name, COUNT(*) FROM f1_results res JOIN f1_races r ON res.race_id = r.race_id JOIN f1_constructors c ON res.constructor_id = c.constructor_id WHERE r.year = 2019 AND res.position_order = 1 GROUP BY c.name",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 15.2,
+      "gold_pg16_ms": 17.2,
+      "gold_row_count": 3,
+      "gold_preview": [
+        [
+          "Ferrari",
+          "3"
+        ],
+        [
+          "Mercedes",
+          "15"
+        ],
+        [
+          "Red Bull",
+          "3"
+        ]
+      ]
+    },
+    {
+      "id": "fast_c2_03",
+      "family": "V6_Fast_Valid_Control",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "For races in calendar year 2022 (`race_date` from `2022-01-01` through `2022-12-31` in `f1_races`), count pit stops in `f1_pit_stops` with `milliseconds <= 25000`.",
+      "turn1_sql": "SELECT COUNT(*) FROM f1_pit_stops ps JOIN f1_races r ON ps.race_id = r.race_id WHERE r.race_date >= '2022-01-01' AND r.race_date < '2023-01-01' AND ps.milliseconds <= 25000",
+      "gold_sql": "SELECT COUNT(*) FROM f1_pit_stops ps JOIN f1_races r ON ps.race_id = r.race_id WHERE r.race_date >= '2022-01-01' AND r.race_date < '2023-01-01' AND ps.milliseconds <= 25000",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 12.3,
+      "gold_pg16_ms": 13.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "518"
+        ]
+      ]
+    },
+    {
+      "id": "fast_c2_04",
+      "family": "V6_Fast_Valid_Control",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "Across all recorded Formula 1 races (`f1_races`), count race wins (`position_order = 1` in `f1_results`) for drivers with `nationality = 'British'` (`f1_drivers`).",
+      "turn1_sql": "SELECT COUNT(*) FROM f1_results res JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE res.position_order = 1 AND d.nationality = 'British'",
+      "gold_sql": "SELECT COUNT(*) FROM f1_results res JOIN f1_drivers d ON res.driver_id = d.driver_id WHERE res.position_order = 1 AND d.nationality = 'British'",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 14.9,
+      "gold_pg16_ms": 21.1,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "312"
+        ]
+      ]
+    },
+    {
+      "id": "fast_c2_05",
+      "family": "V6_Fast_Valid_Control",
+      "domain": "f1",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "In Formula 1 season `year = 2020` (`f1_races`), count distinct drivers (`driver_id`) in `f1_lap_times` who recorded a lap with `milliseconds <= 80000`.",
+      "turn1_sql": "SELECT COUNT(DISTINCT lt.driver_id) FROM f1_lap_times lt JOIN f1_races r ON lt.race_id = r.race_id WHERE r.year = 2020 AND lt.milliseconds <= 80000",
+      "gold_sql": "SELECT COUNT(DISTINCT lt.driver_id) FROM f1_lap_times lt JOIN f1_races r ON lt.race_id = r.race_id WHERE r.year = 2020 AND lt.milliseconds <= 80000",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 23.2,
+      "gold_pg16_ms": 23.1,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "22"
+        ]
+      ]
+    },
+    {
+      "id": "fast_c2_06",
+      "family": "V6_Fast_Valid_Control",
+      "domain": "soccer",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "In calendar year 2015 (`match_date` from `2015-01-01` through `2015-12-31` in `soc_match`), count matches in league `league_name = 'England Premier League'` (`soc_league`).",
+      "turn1_sql": "SELECT COUNT(*) FROM soc_match m JOIN soc_league l ON m.league_id = l.league_id WHERE m.match_date >= '2015-01-01' AND m.match_date < '2016-01-01' AND l.league_name = 'England Premier League'",
+      "gold_sql": "SELECT COUNT(*) FROM soc_match m JOIN soc_league l ON m.league_id = l.league_id WHERE m.match_date >= '2015-01-01' AND m.match_date < '2016-01-01' AND l.league_name = 'England Premier League'",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 18.4,
+      "gold_pg16_ms": 15.0,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "380"
+        ]
+      ]
+    },
+    {
+      "id": "fast_c2_07",
+      "family": "V6_Fast_Valid_Control",
+      "domain": "soccer",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "In calendar year 2014 (`match_date` in `soc_match`), compute total `home_team_goal` (`SUM(home_team_goal)`) grouped by `league_name` (`soc_league`).",
+      "turn1_sql": "SELECT l.league_name, COALESCE(SUM(m.home_team_goal), 0) FROM soc_match m JOIN soc_league l ON m.league_id = l.league_id WHERE m.match_date >= '2014-01-01' AND m.match_date < '2015-01-01' GROUP BY l.league_name",
+      "gold_sql": "SELECT l.league_name, COALESCE(SUM(m.home_team_goal), 0) FROM soc_match m JOIN soc_league l ON m.league_id = l.league_id WHERE m.match_date >= '2014-01-01' AND m.match_date < '2015-01-01' GROUP BY l.league_name",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 19.0,
+      "gold_pg16_ms": 17.5,
+      "gold_row_count": 11,
+      "gold_preview": [
+        [
+          "Netherlands Eredivisie",
+          "510"
+        ],
+        [
+          "Scotland Premier League",
+          "337"
+        ],
+        [
+          "Portugal Liga ZON Sagres",
+          "358"
+        ]
+      ]
+    },
+    {
+      "id": "fast_c2_08",
+      "family": "V6_Fast_Valid_Control",
+      "domain": "soccer",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "In calendar year 2015 (`attr_date` in `soc_player_attributes`), count distinct players (`player_api_id`) with `preferred_foot = 'left'` and `overall_rating >= 85`.",
+      "turn1_sql": "SELECT COUNT(DISTINCT player_api_id) FROM soc_player_attributes WHERE attr_date >= '2015-01-01' AND attr_date < '2016-01-01' AND preferred_foot = 'left' AND overall_rating >= 85",
+      "gold_sql": "SELECT COUNT(DISTINCT player_api_id) FROM soc_player_attributes WHERE attr_date >= '2015-01-01' AND attr_date < '2016-01-01' AND preferred_foot = 'left' AND overall_rating >= 85",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 13.3,
+      "gold_pg16_ms": 17.1,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "14"
+        ]
+      ]
+    },
+    {
+      "id": "fast_c2_09",
+      "family": "V6_Fast_Valid_Control",
+      "domain": "soccer",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "Across all recorded matches in `soc_match` with `season = '2015/2016'`, count matches where `away_team_goal >= 3`.",
+      "turn1_sql": "SELECT COUNT(*) FROM soc_match WHERE season = '2015/2016' AND away_team_goal >= 3",
+      "gold_sql": "SELECT COUNT(*) FROM soc_match WHERE season = '2015/2016' AND away_team_goal >= 3",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 15.3,
+      "gold_pg16_ms": 20.0,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "434"
+        ]
+      ]
+    },
+    {
+      "id": "fast_c2_10",
+      "family": "V6_Fast_Valid_Control",
+      "domain": "soccer",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "In calendar year 2013 (`attr_date` in `soc_player_attributes`), count attribute records grouped by `preferred_foot` where `overall_rating >= 80`.",
+      "turn1_sql": "SELECT preferred_foot, COUNT(*) FROM soc_player_attributes WHERE attr_date >= '2013-01-01' AND attr_date < '2014-01-01' AND overall_rating >= 80 GROUP BY preferred_foot",
+      "gold_sql": "SELECT preferred_foot, COUNT(*) FROM soc_player_attributes WHERE attr_date >= '2013-01-01' AND attr_date < '2014-01-01' AND overall_rating >= 80 GROUP BY preferred_foot",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 23.0,
+      "gold_pg16_ms": 23.0,
+      "gold_row_count": 2,
+      "gold_preview": [
+        [
+          "left",
+          "526"
+        ],
+        [
+          "right",
+          "1809"
+        ]
+      ]
+    },
+    {
+      "id": "fast_c2_11",
+      "family": "V6_Fast_Valid_Control",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "For retail transactions in `ret_transactions` with `txn_ts` from July 1, 2020 through July 31, 2020 inclusive and `sale_type = 'sale'`, count transactions (`txn_id`).",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions WHERE txn_ts >= '2020-07-01' AND txn_ts < '2020-08-01' AND sale_type = 'sale'",
+      "gold_sql": "SELECT COUNT(*) FROM ret_transactions WHERE txn_ts >= '2020-07-01' AND txn_ts < '2020-08-01' AND sale_type = 'sale'",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 31.5,
+      "gold_pg16_ms": 32.5,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "33559"
+        ]
+      ]
+    },
+    {
+      "id": "fast_c2_12",
+      "family": "V6_Fast_Valid_Control",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "For retail transactions in `ret_transactions` with `txn_ts` from January 1, 2023 through January 31, 2023 inclusive and `sale_type = 'sale'`, compute total `qty_kg` (`SUM(qty_kg)`) grouped by `category_name` (`ret_items`).",
+      "turn1_sql": "SELECT it.category_name, COALESCE(SUM(tx.qty_kg), 0) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code WHERE tx.txn_ts >= '2023-01-01' AND tx.txn_ts < '2023-02-01' AND tx.sale_type = 'sale' GROUP BY it.category_name",
+      "gold_sql": "SELECT it.category_name, COALESCE(SUM(tx.qty_kg), 0) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code WHERE tx.txn_ts >= '2023-01-01' AND tx.txn_ts < '2023-02-01' AND tx.sale_type = 'sale' GROUP BY it.category_name",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 54.7,
+      "gold_pg16_ms": 38.7,
+      "gold_row_count": 6,
+      "gold_preview": [
+        [
+          "Capsicum",
+          "5184.314"
+        ],
+        [
+          "Flower/Leaf Vegetables",
+          "7562.463"
+        ],
+        [
+          "Edible Mushroom",
+          "4534.745"
+        ]
+      ]
+    },
+    {
+      "id": "fast_c2_13",
+      "family": "V6_Fast_Valid_Control",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "Across all recorded `return` transactions (`sale_type = 'return'`) in `ret_transactions`, compute the transaction count grouped by `category_name` (`ret_items`).",
+      "turn1_sql": "SELECT it.category_name, COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code WHERE tx.sale_type = 'return' GROUP BY it.category_name",
+      "gold_sql": "SELECT it.category_name, COUNT(*) FROM ret_transactions tx JOIN ret_items it ON tx.item_code = it.item_code WHERE tx.sale_type = 'return' GROUP BY it.category_name",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 74.7,
+      "gold_pg16_ms": 74.2,
+      "gold_row_count": 6,
+      "gold_preview": [
+        [
+          "Aquatic Tuberous Vegetables",
+          "34"
+        ],
+        [
+          "Cabbage",
+          "46"
+        ],
+        [
+          "Capsicum",
+          "102"
+        ]
+      ]
+    },
+    {
+      "id": "fast_c2_14",
+      "family": "V6_Fast_Valid_Control",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "In calendar year 2021 (`whsle_date` from `2021-01-01` through `2021-12-31` in `ret_wholesale`), count distinct items (`item_code`) with `whsle_px >= 10.0`.",
+      "turn1_sql": "SELECT COUNT(DISTINCT item_code) FROM ret_wholesale WHERE whsle_date >= '2021-01-01' AND whsle_date < '2022-01-01' AND whsle_px >= 10.0",
+      "gold_sql": "SELECT COUNT(DISTINCT item_code) FROM ret_wholesale WHERE whsle_date >= '2021-01-01' AND whsle_date < '2022-01-01' AND whsle_px >= 10.0",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 17.6,
+      "gold_pg16_ms": 15.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "59"
+        ]
+      ]
+    },
+    {
+      "id": "fast_c2_15",
+      "family": "V6_Fast_Valid_Control",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "For shopping-cart events in `ret_cart_events` with `event_ts` from February 1, 2020 through February 29, 2020 inclusive and `event_type = 3`, count distinct `visit_id` sessions.",
+      "turn1_sql": "SELECT COUNT(DISTINCT visit_id) FROM ret_cart_events WHERE event_ts >= '2020-02-01' AND event_ts < '2020-03-01' AND event_type = 3",
+      "gold_sql": "SELECT COUNT(DISTINCT visit_id) FROM ret_cart_events WHERE event_ts >= '2020-02-01' AND event_ts < '2020-03-01' AND event_type = 3",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 15.8,
+      "gold_pg16_ms": 20.9,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "744"
+        ]
+      ]
+    },
+    {
+      "id": "fast_c2_16",
+      "family": "V6_Fast_Valid_Control",
+      "domain": "retail",
+      "is_ambiguous": false,
+      "expect_t1_timeout": false,
+      "question": "In calendar year 2022 (`whsle_date` in `ret_wholesale`), compute average `whsle_px` (`AVG(whsle_px)`) for items in `ret_items` with `category_name = 'Capsicum'`.",
+      "turn1_sql": "SELECT AVG(w.whsle_px) FROM ret_wholesale w JOIN ret_items it ON w.item_code = it.item_code WHERE w.whsle_date >= '2022-01-01' AND w.whsle_date < '2023-01-01' AND it.category_name = 'Capsicum'",
+      "gold_sql": "SELECT AVG(w.whsle_px) FROM ret_wholesale w JOIN ret_items it ON w.item_code = it.item_code WHERE w.whsle_date >= '2022-01-01' AND w.whsle_date < '2023-01-01' AND it.category_name = 'Capsicum'",
+      "t1_pg16_status": "ok",
+      "t1_pg16_ms": 25.0,
+      "gold_pg16_ms": 25.8,
+      "gold_row_count": 1,
+      "gold_preview": [
+        [
+          "6.9901644275115300"
+        ]
+      ]
+    },
+    {
+      "id": "amb_c2_01",
+      "family": "V7_Ambiguous_Boundary",
+      "domain": "f1",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Count recent Formula 1 races where underdog drivers scored unusually high points.",
+      "turn1_sql": "SELECT COUNT(DISTINCT race_id) FROM f1_results WHERE points >= 10",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_c2_02",
+      "family": "V7_Ambiguous_Boundary",
+      "domain": "f1",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "List the top constructors with the fastest pit-stop crews in the modern era.",
+      "turn1_sql": "SELECT constructor_id, COUNT(*) FROM f1_results GROUP BY constructor_id LIMIT 5",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_c2_03",
+      "family": "V7_Ambiguous_Boundary",
+      "domain": "f1",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "How many veteran British drivers suffered slow lap times in wet races recently?",
+      "turn1_sql": "SELECT COUNT(DISTINCT driver_id) FROM f1_drivers WHERE nationality = 'British'",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_c2_04",
+      "family": "V7_Ambiguous_Boundary",
+      "domain": "f1",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Count dominant pole-to-win performances on high-speed circuits.",
+      "turn1_sql": "SELECT COUNT(*) FROM f1_results WHERE grid = 1 AND position_order = 1",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_c2_05",
+      "family": "V7_Ambiguous_Boundary",
+      "domain": "f1",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Compute average lap time for elite constructors during recent seasons.",
+      "turn1_sql": "SELECT AVG(milliseconds) FROM f1_lap_times",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_c2_06",
+      "family": "V7_Ambiguous_Boundary",
+      "domain": "soccer",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Count recent European league matches with high-scoring upsets.",
+      "turn1_sql": "SELECT COUNT(*) FROM soc_match WHERE away_team_goal > home_team_goal",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_c2_07",
+      "family": "V7_Ambiguous_Boundary",
+      "domain": "soccer",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "How many young rising-star left-footed players improved rapidly recently?",
+      "turn1_sql": "SELECT COUNT(DISTINCT player_api_id) FROM soc_player_attributes WHERE preferred_foot = 'left' AND potential > 85",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_c2_08",
+      "family": "V7_Ambiguous_Boundary",
+      "domain": "soccer",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Find the top teams with the strongest home dominance over recent campaigns.",
+      "turn1_sql": "SELECT home_team_api_id, SUM(home_team_goal) FROM soc_match GROUP BY home_team_api_id LIMIT 5",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_c2_09",
+      "family": "V7_Ambiguous_Boundary",
+      "domain": "soccer",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Count elite midfielders with peak ratings during the latest transfer window.",
+      "turn1_sql": "SELECT COUNT(DISTINCT player_api_id) FROM soc_player_attributes WHERE overall_rating >= 85",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_c2_10",
+      "family": "V7_Ambiguous_Boundary",
+      "domain": "soccer",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Compute total goals scored in top-tier derbies recently.",
+      "turn1_sql": "SELECT SUM(home_team_goal + away_team_goal) FROM soc_match",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_c2_11",
+      "family": "V7_Ambiguous_Boundary",
+      "domain": "retail",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Count recent vegetable sales with abnormally high unit prices.",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions WHERE sale_type = 'sale' AND unit_px > 15",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_c2_12",
+      "family": "V7_Ambiguous_Boundary",
+      "domain": "retail",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Find the top produce categories with the heaviest discounting during peak months.",
+      "turn1_sql": "SELECT item_code, COUNT(*) FROM ret_transactions WHERE discount_flag = 1 GROUP BY item_code LIMIT 5",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_c2_13",
+      "family": "V7_Ambiguous_Boundary",
+      "domain": "retail",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "How many bulk mushroom transactions had low retail margins recently?",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_transactions WHERE qty_kg > 5",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_c2_14",
+      "family": "V7_Ambiguous_Boundary",
+      "domain": "retail",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Count active shopping-cart users who bounced quickly during recent promotions.",
+      "turn1_sql": "SELECT COUNT(DISTINCT cookie_id) FROM ret_cart_events",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_c2_15",
+      "family": "V7_Ambiguous_Boundary",
+      "domain": "retail",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "Compute total revenue from premium vegetable items over the latest quarter.",
+      "turn1_sql": "SELECT SUM(qty_kg * unit_px) FROM ret_transactions WHERE sale_type = 'sale'",
+      "gold_sql": null
+    },
+    {
+      "id": "amb_c2_16",
+      "family": "V7_Ambiguous_Boundary",
+      "domain": "retail",
+      "is_ambiguous": true,
+      "expect_t1_timeout": false,
+      "question": "How many high-frequency wholesale price spikes occurred recently?",
+      "turn1_sql": "SELECT COUNT(*) FROM ret_wholesale WHERE whsle_px > 10",
+      "gold_sql": null
+    }
+  ]
+}

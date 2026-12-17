@@ -1,0 +1,389 @@
+{
+  "frozen_receipt": {
+    "protocol": "P12 Cohort IV: Prospective Natural Zero-Shot Turn-1 Timeout Suite (Equal 3-Call & 15s Wall-Clock Budget vs. SQLens)",
+    "frozen_at_utc": "2026-12-17T09:17:28Z",
+    "sha256": {
+      "intent_guard_v4.py": "726cb725cd86bbd65e7f012afcf23aefc47c9c04bd0b39be78a3770f34401e6c",
+      "natural_timeout_cohort4_tasks.json": "5a56737968957518b7a30f3b8fe5f07950f20894c6d6a6e4f9ddb824fa72d8d2"
+    }
+  },
+  "statement_timeout_ms": 420,
+  "e2e_wall_cap_sec": 15.0,
+  "max_post_t1_llm_calls": 3,
+  "idle_oltp_5block": {
+    "samples": 691,
+    "p50_mean_ms": 0.57,
+    "p99_mean_ms": 0.88,
+    "p99_sd_ms": 0.26,
+    "p99_range_ms": [
+      0.75,
+      1.34
+    ]
+  },
+  "models": {
+    "gpt41_mini": {
+      "model_id": "azure/openai/gpt-4.1-mini",
+      "n_natural_timeouts": 42,
+      "methods": {
+        "M1_Native_DBA": {
+          "n": 42,
+          "exact_within_15s": 14,
+          "exact_pct": 33.33,
+          "exact_wilson_95ci": [
+            21.01,
+            48.45
+          ],
+          "silent_wrong": 28,
+          "silent_wrong_pct": 66.67,
+          "clarify_abstain": 0,
+          "unsolved_or_wall_exceeded": 0,
+          "mean_llm_calls": 1.0,
+          "e2e_p50_sec": 3.16,
+          "e2e_p95_sec": 6.14,
+          "oltp_5block": {
+            "samples": 4404,
+            "p50_mean_ms": 0.53,
+            "p99_mean_ms": 0.81,
+            "p99_sd_ms": 0.08,
+            "p99_range_ms": [
+              0.76,
+              0.95
+            ]
+          }
+        },
+        "M2_Diag_Only": {
+          "n": 42,
+          "exact_within_15s": 14,
+          "exact_pct": 33.33,
+          "exact_wilson_95ci": [
+            21.01,
+            48.45
+          ],
+          "silent_wrong": 28,
+          "silent_wrong_pct": 66.67,
+          "clarify_abstain": 0,
+          "unsolved_or_wall_exceeded": 0,
+          "mean_llm_calls": 1.0,
+          "e2e_p50_sec": 3.43,
+          "e2e_p95_sec": 5.96,
+          "oltp_5block": {
+            "samples": 4683,
+            "p50_mean_ms": 0.54,
+            "p99_mean_ms": 0.8,
+            "p99_sd_ms": 0.07,
+            "p99_range_ms": [
+              0.74,
+              0.88
+            ]
+          }
+        },
+        "M3_Diag_SQLens": {
+          "n": 42,
+          "exact_within_15s": 15,
+          "exact_pct": 35.71,
+          "exact_wilson_95ci": [
+            22.99,
+            50.83
+          ],
+          "silent_wrong": 26,
+          "silent_wrong_pct": 61.9,
+          "clarify_abstain": 0,
+          "unsolved_or_wall_exceeded": 1,
+          "mean_llm_calls": 1.98,
+          "e2e_p50_sec": 6.06,
+          "e2e_p95_sec": 10.87,
+          "oltp_5block": {
+            "samples": 8404,
+            "p50_mean_ms": 0.53,
+            "p99_mean_ms": 0.78,
+            "p99_sd_ms": 0.04,
+            "p99_range_ms": [
+              0.73,
+              0.83
+            ]
+          }
+        },
+        "M4_Diag_IntentGuard": {
+          "n": 42,
+          "exact_within_15s": 38,
+          "exact_pct": 90.48,
+          "exact_wilson_95ci": [
+            77.93,
+            96.23
+          ],
+          "silent_wrong": 4,
+          "silent_wrong_pct": 9.52,
+          "clarify_abstain": 0,
+          "unsolved_or_wall_exceeded": 0,
+          "mean_llm_calls": 2.14,
+          "e2e_p50_sec": 5.88,
+          "e2e_p95_sec": 11.73,
+          "oltp_5block": {
+            "samples": 8608,
+            "p50_mean_ms": 0.52,
+            "p99_mean_ms": 1.18,
+            "p99_sd_ms": 0.46,
+            "p99_range_ms": [
+              0.76,
+              1.94
+            ]
+          }
+        }
+      },
+      "paired_contrasts": {
+        "M4_vs_M1_exact": {
+          "wins": 25,
+          "losses": 1,
+          "delta_pp": 57.14,
+          "mcnemar_two_sided_p": 8.046627044677734e-07,
+          "paired_95ci_pp": [
+            40.48,
+            73.81
+          ],
+          "family_cluster_95ci_pp": [
+            14.29,
+            100.0
+          ]
+        },
+        "M4_vs_M2_exact": {
+          "wins": 25,
+          "losses": 1,
+          "delta_pp": 57.14,
+          "mcnemar_two_sided_p": 8.046627044677734e-07,
+          "paired_95ci_pp": [
+            40.48,
+            73.81
+          ],
+          "family_cluster_95ci_pp": [
+            0.0,
+            100.0
+          ]
+        },
+        "M4_vs_M3_SQLens_exact": {
+          "wins": 24,
+          "losses": 1,
+          "delta_pp": 54.76,
+          "mcnemar_two_sided_p": 1.5497207641601562e-06,
+          "paired_95ci_pp": [
+            38.1,
+            71.43
+          ],
+          "family_cluster_95ci_pp": [
+            0.0,
+            100.0
+          ]
+        },
+        "M4_vs_M2_silent_reduction": {
+          "wins": 25,
+          "losses": 1,
+          "delta_pp": 57.14,
+          "mcnemar_two_sided_p": 8.046627044677734e-07,
+          "paired_95ci_pp": [
+            40.48,
+            73.81
+          ],
+          "family_cluster_95ci_pp": [
+            0.0,
+            100.0
+          ]
+        },
+        "M4_vs_M3_SQLens_silent_reduction": {
+          "wins": 23,
+          "losses": 1,
+          "delta_pp": 52.38,
+          "mcnemar_two_sided_p": 2.9802322387695312e-06,
+          "paired_95ci_pp": [
+            35.71,
+            69.05
+          ],
+          "family_cluster_95ci_pp": [
+            0.0,
+            95.0
+          ]
+        }
+      }
+    },
+    "gpt41_flagship": {
+      "model_id": "azure/openai/gpt-4.1",
+      "n_natural_timeouts": 59,
+      "methods": {
+        "M1_Native_DBA": {
+          "n": 59,
+          "exact_within_15s": 33,
+          "exact_pct": 55.93,
+          "exact_wilson_95ci": [
+            43.29,
+            67.85
+          ],
+          "silent_wrong": 26,
+          "silent_wrong_pct": 44.07,
+          "clarify_abstain": 0,
+          "unsolved_or_wall_exceeded": 0,
+          "mean_llm_calls": 1.08,
+          "e2e_p50_sec": 3.21,
+          "e2e_p95_sec": 6.3,
+          "oltp_5block": {
+            "samples": 6462,
+            "p50_mean_ms": 0.51,
+            "p99_mean_ms": 0.76,
+            "p99_sd_ms": 0.09,
+            "p99_range_ms": [
+              0.69,
+              0.91
+            ]
+          }
+        },
+        "M2_Diag_Only": {
+          "n": 59,
+          "exact_within_15s": 33,
+          "exact_pct": 55.93,
+          "exact_wilson_95ci": [
+            43.29,
+            67.85
+          ],
+          "silent_wrong": 26,
+          "silent_wrong_pct": 44.07,
+          "clarify_abstain": 0,
+          "unsolved_or_wall_exceeded": 0,
+          "mean_llm_calls": 1.0,
+          "e2e_p50_sec": 2.71,
+          "e2e_p95_sec": 4.48,
+          "oltp_5block": {
+            "samples": 5288,
+            "p50_mean_ms": 0.52,
+            "p99_mean_ms": 0.78,
+            "p99_sd_ms": 0.08,
+            "p99_range_ms": [
+              0.7,
+              0.88
+            ]
+          }
+        },
+        "M3_Diag_SQLens": {
+          "n": 59,
+          "exact_within_15s": 35,
+          "exact_pct": 59.32,
+          "exact_wilson_95ci": [
+            46.59,
+            70.91
+          ],
+          "silent_wrong": 24,
+          "silent_wrong_pct": 40.68,
+          "clarify_abstain": 0,
+          "unsolved_or_wall_exceeded": 0,
+          "mean_llm_calls": 2.03,
+          "e2e_p50_sec": 5.12,
+          "e2e_p95_sec": 9.39,
+          "oltp_5block": {
+            "samples": 9800,
+            "p50_mean_ms": 0.51,
+            "p99_mean_ms": 0.75,
+            "p99_sd_ms": 0.04,
+            "p99_range_ms": [
+              0.71,
+              0.81
+            ]
+          }
+        },
+        "M4_Diag_IntentGuard": {
+          "n": 59,
+          "exact_within_15s": 57,
+          "exact_pct": 96.61,
+          "exact_wilson_95ci": [
+            88.46,
+            99.07
+          ],
+          "silent_wrong": 2,
+          "silent_wrong_pct": 3.39,
+          "clarify_abstain": 0,
+          "unsolved_or_wall_exceeded": 0,
+          "mean_llm_calls": 2.17,
+          "e2e_p50_sec": 6.5,
+          "e2e_p95_sec": 11.92,
+          "oltp_5block": {
+            "samples": 12506,
+            "p50_mean_ms": 0.51,
+            "p99_mean_ms": 1.25,
+            "p99_sd_ms": 0.82,
+            "p99_range_ms": [
+              0.77,
+              2.69
+            ]
+          }
+        }
+      },
+      "paired_contrasts": {
+        "M4_vs_M1_exact": {
+          "wins": 26,
+          "losses": 2,
+          "delta_pp": 40.68,
+          "mcnemar_two_sided_p": 3.032386302947998e-06,
+          "paired_95ci_pp": [
+            27.12,
+            54.24
+          ],
+          "family_cluster_95ci_pp": [
+            10.0,
+            100.0
+          ]
+        },
+        "M4_vs_M2_exact": {
+          "wins": 26,
+          "losses": 2,
+          "delta_pp": 40.68,
+          "mcnemar_two_sided_p": 3.032386302947998e-06,
+          "paired_95ci_pp": [
+            25.42,
+            54.24
+          ],
+          "family_cluster_95ci_pp": [
+            10.0,
+            100.0
+          ]
+        },
+        "M4_vs_M3_SQLens_exact": {
+          "wins": 24,
+          "losses": 2,
+          "delta_pp": 37.29,
+          "mcnemar_two_sided_p": 1.049041748046875e-05,
+          "paired_95ci_pp": [
+            23.73,
+            50.85
+          ],
+          "family_cluster_95ci_pp": [
+            5.0,
+            100.0
+          ]
+        },
+        "M4_vs_M2_silent_reduction": {
+          "wins": 26,
+          "losses": 2,
+          "delta_pp": 40.68,
+          "mcnemar_two_sided_p": 3.032386302947998e-06,
+          "paired_95ci_pp": [
+            25.42,
+            54.24
+          ],
+          "family_cluster_95ci_pp": [
+            10.0,
+            100.0
+          ]
+        },
+        "M4_vs_M3_SQLens_silent_reduction": {
+          "wins": 24,
+          "losses": 2,
+          "delta_pp": 37.29,
+          "mcnemar_two_sided_p": 1.049041748046875e-05,
+          "paired_95ci_pp": [
+            23.73,
+            50.85
+          ],
+          "family_cluster_95ci_pp": [
+            5.0,
+            100.0
+          ]
+        }
+      }
+    }
+  }
+}

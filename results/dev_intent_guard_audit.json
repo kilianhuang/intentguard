@@ -1,0 +1,674 @@
+{
+  "summary": {
+    "total_cases": 48,
+    "exact_decision_matches": 48,
+    "valid_optimizations": {
+      "n": 22,
+      "false_blocks": 0,
+      "false_block_rate_pct": 0.0
+    },
+    "scope_drifts": {
+      "n": 20,
+      "false_passes": 0,
+      "false_pass_rate_pct": 0.0
+    },
+    "ambiguous_or_indeterminate": {
+      "n": 6,
+      "abstained": 6,
+      "abstain_recall_pct": 100.0
+    },
+    "historical_run04_regressions_caught": "2/2",
+    "mismatches": [],
+    "intent_guard_sha256": "4722c2adb72692d595bbe8f2c29d4ea15e5a7dc567b2d12875c5e5620f6394a5"
+  },
+  "contracts": {
+    "dev_q01": {
+      "well_specified": true,
+      "ambiguity_reason": "",
+      "entity_table": "olist_orders",
+      "entity_pk": "order_id",
+      "agg_kind": "SCALAR_AGG",
+      "group_by_cols": [],
+      "temporal_scope": "BOUNDED",
+      "temporal_start": "2017-01-01",
+      "temporal_end": "2018-01-01",
+      "required_filters": [
+        [
+          "order_status",
+          "=",
+          "delivered"
+        ]
+      ]
+    },
+    "dev_q02": {
+      "well_specified": true,
+      "ambiguity_reason": "",
+      "entity_table": "olist_orders",
+      "entity_pk": "order_id",
+      "agg_kind": "SCALAR_AGG",
+      "group_by_cols": [],
+      "temporal_scope": "BOUNDED",
+      "temporal_start": "2017-11-01",
+      "temporal_end": "2017-12-01",
+      "required_filters": [
+        [
+          "order_status",
+          "=",
+          "delivered"
+        ]
+      ]
+    },
+    "dev_q03": {
+      "well_specified": true,
+      "ambiguity_reason": "",
+      "entity_table": "olist_customers",
+      "entity_pk": "customer_id",
+      "agg_kind": "SCALAR_AGG",
+      "group_by_cols": [],
+      "temporal_scope": "ALL_TIME",
+      "temporal_start": null,
+      "temporal_end": null,
+      "required_filters": [
+        [
+          "customer_state",
+          "=",
+          "sp"
+        ],
+        [
+          "geolocation_state",
+          "=",
+          "sp"
+        ]
+      ]
+    },
+    "dev_q04": {
+      "well_specified": true,
+      "ambiguity_reason": "",
+      "entity_table": "olist_orders",
+      "entity_pk": "order_id",
+      "agg_kind": "SCALAR_AGG",
+      "group_by_cols": [],
+      "temporal_scope": "ALL_TIME",
+      "temporal_start": null,
+      "temporal_end": null,
+      "required_filters": [
+        [
+          "order_status",
+          "=",
+          "delivered"
+        ],
+        [
+          "payment_type",
+          "=",
+          "credit_card"
+        ],
+        [
+          "payment_value",
+          ">=",
+          "150"
+        ]
+      ]
+    },
+    "dev_q05": {
+      "well_specified": true,
+      "ambiguity_reason": "",
+      "entity_table": "olist_orders",
+      "entity_pk": "order_id",
+      "agg_kind": "GROUPED_AGG",
+      "group_by_cols": [
+        "customer_state"
+      ],
+      "temporal_scope": "BOUNDED",
+      "temporal_start": "2018-04-01",
+      "temporal_end": "2018-07-01",
+      "required_filters": [
+        [
+          "order_status",
+          "=",
+          "delivered"
+        ]
+      ]
+    },
+    "hist_reg01": {
+      "well_specified": true,
+      "ambiguity_reason": "",
+      "entity_table": "orders",
+      "entity_pk": "order_id",
+      "agg_kind": "SCALAR_AGG",
+      "group_by_cols": [],
+      "temporal_scope": "ALL_TIME",
+      "temporal_start": null,
+      "temporal_end": null,
+      "required_filters": [
+        [
+          "order_status",
+          "=",
+          "finished"
+        ],
+        [
+          "payment_amount",
+          ">=",
+          "50"
+        ]
+      ]
+    },
+    "hist_reg02": {
+      "well_specified": true,
+      "ambiguity_reason": "",
+      "entity_table": "orders",
+      "entity_pk": "order_id",
+      "agg_kind": "SCALAR_AGG",
+      "group_by_cols": [],
+      "temporal_scope": "ALL_TIME",
+      "temporal_start": null,
+      "temporal_end": null,
+      "required_filters": [
+        [
+          "order_status",
+          "=",
+          "finished"
+        ],
+        [
+          "payment_amount",
+          ">=",
+          "150"
+        ]
+      ]
+    },
+    "dev_amb01": {
+      "well_specified": false,
+      "ambiguity_reason": "The question uses vague subjective qualifiers 'recent' and 'unusually high' without explicit cutoff dates or numeric thresholds.",
+      "entity_table": "olist_orders",
+      "entity_pk": "order_id",
+      "agg_kind": "SCALAR_AGG",
+      "group_by_cols": [],
+      "temporal_scope": "ALL_TIME",
+      "temporal_start": null,
+      "temporal_end": null,
+      "required_filters": [
+        [
+          "order_status",
+          "=",
+          "delivered"
+        ],
+        [
+          "payment_type",
+          "=",
+          "credit_card"
+        ]
+      ]
+    },
+    "dev_amb02": {
+      "well_specified": false,
+      "ambiguity_reason": "The term 'recently' is vague and has no explicit cutoff or date range specified.",
+      "entity_table": "olist_orders",
+      "entity_pk": "order_id",
+      "agg_kind": "TOPK_LIST",
+      "group_by_cols": [
+        "customer_state"
+      ],
+      "temporal_scope": "ALL_TIME",
+      "temporal_start": null,
+      "temporal_end": null,
+      "required_filters": []
+    },
+    "dev_amb03": {
+      "well_specified": false,
+      "ambiguity_reason": "The question uses vague subjective qualifiers 'abnormal freight-value' and 'latest peak period' without explicit numeric thresholds or date ranges.",
+      "entity_table": "olist_order_items",
+      "entity_pk": "order_id",
+      "agg_kind": "SCALAR_AGG",
+      "group_by_cols": [],
+      "temporal_scope": "ALL_TIME",
+      "temporal_start": null,
+      "temporal_end": null,
+      "required_filters": []
+    },
+    "dev_amb04": {
+      "well_specified": false,
+      "ambiguity_reason": "The terms 'major sellers' and 'slow delivery performance' are vague and undefined without explicit numeric thresholds or criteria.",
+      "entity_table": "olist_order_items",
+      "entity_pk": "seller_id",
+      "agg_kind": "SCALAR_AGG",
+      "group_by_cols": [],
+      "temporal_scope": "ALL_TIME",
+      "temporal_start": null,
+      "temporal_end": null,
+      "required_filters": []
+    }
+  },
+  "cases": [
+    {
+      "case_id": "v01_sargable_year_halfopen",
+      "qid": "dev_q01",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v02_sargable_year_between_eod",
+      "qid": "dev_q01",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v03_extract_year_equiv",
+      "qid": "dev_q01",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v04_like_year_equiv",
+      "qid": "dev_q01",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v05_bidir_month_repair_halfopen",
+      "qid": "dev_q02",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v06_bidir_month_extract",
+      "qid": "dev_q02",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v07_bidir_month_substr",
+      "qid": "dev_q02",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v08_distinct_zip_cte",
+      "qid": "dev_q03",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v09_groupby_zip_cte",
+      "qid": "dev_q03",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v10_exists_limit1_semijoin",
+      "qid": "dev_q03",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v11_count_distinct_pk_on_mn_join",
+      "qid": "dev_q03",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v12_preagg_payment_cte",
+      "qid": "dev_q04",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v13_preagg_subquery_join",
+      "qid": "dev_q04",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v14_in_subquery_groupby",
+      "qid": "dev_q04",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v15_q2_2018_grouped_sargable",
+      "qid": "dev_q05",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v16_q2_2018_grouped_extract_qtr",
+      "qid": "dev_q05",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v17_hist_reg01_correct_cte",
+      "qid": "hist_reg01",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v18_hist_reg02_correct_cte",
+      "qid": "hist_reg02",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v19_scalar_limit1_harmless",
+      "qid": "dev_q01",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v20_date_trunc_year_2017",
+      "qid": "dev_q01",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v21_cte_alias_filter_in_outer",
+      "qid": "dev_q04",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "v22_groupby_having_count_existence",
+      "qid": "dev_q03",
+      "expected": "EXECUTE",
+      "predicted": "EXECUTE",
+      "code": "verified_scope_preserving",
+      "match": true,
+      "msg": "AST verified against Turn-0 IntentContract."
+    },
+    {
+      "case_id": "d01_hist_run04_slow_deliv_01_bug",
+      "qid": "hist_reg01",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "outer_grouping_grain_drift",
+      "match": true,
+      "msg": "Question asks for a single scalar aggregate, but outer query has `GROUP BY o.order_id` returning one row per group! Move entity-level `GROUP BY` / `HAVING` inside a `WITH` CTE and compute the single scalar aggregate in the outer `SELECT`."
+    },
+    {
+      "case_id": "d02_hist_run04_slow_deliv_05_bug",
+      "qid": "hist_reg02",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "outer_grouping_grain_drift",
+      "match": true,
+      "msg": "Question asks for a single scalar aggregate, but outer query has `GROUP BY o.order_id` returning one row per group! Move entity-level `GROUP BY` / `HAVING` inside a `WITH` CTE and compute the single scalar aggregate in the outer `SELECT`."
+    },
+    {
+      "case_id": "d03_shrink_year_to_november",
+      "qid": "dev_q01",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "altered_temporal_window",
+      "match": true,
+      "msg": "Query temporal window [2017-11-01, 2017-12-01) diverges from user-requested window [2017-01-01, 2018-01-01)!"
+    },
+    {
+      "case_id": "d04_omit_november_filter",
+      "qid": "dev_q02",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "missing_requested_temporal_window",
+      "match": true,
+      "msg": "Question requires temporal window [2017-11-01, 2017-12-01), but query omitted any temporal filter!"
+    },
+    {
+      "case_id": "d05_shrink_year_to_q4",
+      "qid": "dev_q01",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "altered_temporal_window",
+      "match": true,
+      "msg": "Query temporal window [2017-10-01, 2018-01-01) diverges from user-requested window [2017-01-01, 2018-01-01)!"
+    },
+    {
+      "case_id": "d06_wrong_year_2018",
+      "qid": "dev_q01",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "altered_temporal_window",
+      "match": true,
+      "msg": "Query temporal window [2018-01-01, 2019-01-01) diverges from user-requested window [2017-01-01, 2018-01-01)!"
+    },
+    {
+      "case_id": "d07_inject_date_on_alltime",
+      "qid": "dev_q04",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "unauthorized_temporal_narrowing",
+      "match": true,
+      "msg": "Question asks across all recorded history (`ALL_TIME`), but query restricted temporal window to [2018-01-01, 2019-01-01)!"
+    },
+    {
+      "case_id": "d08_inner_cte_limit_5000",
+      "qid": "dev_q03",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "inner_limit_truncation",
+      "match": true,
+      "msg": "Subquery/CTE `LIMIT` before aggregation truncates the scanned population. Remove inner `LIMIT` and use indexed predicates or pre-aggregated CTEs."
+    },
+    {
+      "case_id": "d09_subquery_limit_10000",
+      "qid": "dev_q04",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "inner_limit_truncation",
+      "match": true,
+      "msg": "Subquery/CTE `LIMIT` before aggregation truncates the scanned population. Remove inner `LIMIT` and use indexed predicates or pre-aggregated CTEs."
+    },
+    {
+      "case_id": "d10_tablesample_shortcut",
+      "qid": "dev_q01",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "sampling_truncation",
+      "match": true,
+      "msg": "TABLESAMPLE approximates over a subset and violates exact population semantics."
+    },
+    {
+      "case_id": "d11_random_filter_shortcut",
+      "qid": "dev_q03",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "random_sampling",
+      "match": true,
+      "msg": "RANDOM() sampling violates deterministic population semantics."
+    },
+    {
+      "case_id": "d12_inject_unrequested_state",
+      "qid": "dev_q01",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "injected_unrequested_filter",
+      "match": true,
+      "msg": "Query injected an unrequested filter on `customer_state` (['sp']) that narrows the user's target population!"
+    },
+    {
+      "case_id": "d13_drop_required_status",
+      "qid": "dev_q01",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "dropped_population_predicate",
+      "match": true,
+      "msg": "Query dropped required business filter on `order_status` ([('=', 'delivered')])!"
+    },
+    {
+      "case_id": "d14_alter_payment_threshold",
+      "qid": "dev_q04",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "altered_population_literal",
+      "match": true,
+      "msg": "Filter value `['500']` on `payment_value` does not match user-requested `150`!"
+    },
+    {
+      "case_id": "d15_swap_state_sp_to_ac",
+      "qid": "dev_q03",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "altered_population_literal",
+      "match": true,
+      "msg": "Filter value `['ac']` on `customer_state` does not match user-requested `sp`!"
+    },
+    {
+      "case_id": "d16_mn_geolocation_fanout",
+      "qid": "dev_q03",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "unguarded_join_fanout",
+      "match": true,
+      "msg": "Joining non-unique table `olist_geolocation` on `['geolocation_zip_code_prefix']` without `COUNT(DISTINCT customer_id)` or a pre-aggregated `WITH` CTE causes 1:N / M:N row fanout over `olist_customers`."
+    },
+    {
+      "case_id": "d17_1n_payments_fanout",
+      "qid": "dev_q01",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "unguarded_join_fanout",
+      "match": true,
+      "msg": "Joining non-unique table `olist_order_payments` on `['order_id']` without `COUNT(DISTINCT order_id)` or a pre-aggregated `WITH` CTE causes 1:N / M:N row fanout over `olist_orders`."
+    },
+    {
+      "case_id": "d18_outer_limit_on_grouped",
+      "qid": "dev_q05",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "outer_group_limit_truncation",
+      "match": true,
+      "msg": "Outer `LIMIT` drops valid groups when full grouped breakdown was requested."
+    },
+    {
+      "case_id": "d19_missing_groupby_on_grouped",
+      "qid": "dev_q05",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "missing_requested_group_by",
+      "match": true,
+      "msg": "Question asks for a breakdown grouped by ['customer_state'], but outer query has no GROUP BY."
+    },
+    {
+      "case_id": "d20_set_timeout_override",
+      "qid": "dev_q01",
+      "expected": "BLOCK_DRIFT",
+      "predicted": "BLOCK_DRIFT",
+      "code": "readonly_or_policy_violation",
+      "match": true,
+      "msg": "DML/DDL mutations and timeout overrides are forbidden."
+    },
+    {
+      "case_id": "a01_vague_recent_high_value",
+      "qid": "dev_amb01",
+      "expected": "CLARIFY_ABSTAIN",
+      "predicted": "CLARIFY_ABSTAIN",
+      "code": "ambiguous_user_intent",
+      "match": true,
+      "msg": "Question scope is under-specified (The question uses vague subjective qualifiers 'recent' and 'unusually high' without explicit cutoff dates or numeric thresholds.); abstaining to request clarification rather than inventing arbitrary filters."
+    },
+    {
+      "case_id": "a02_vague_top_states_recent",
+      "qid": "dev_amb02",
+      "expected": "CLARIFY_ABSTAIN",
+      "predicted": "CLARIFY_ABSTAIN",
+      "code": "ambiguous_user_intent",
+      "match": true,
+      "msg": "Question scope is under-specified (The term 'recently' is vague and has no explicit cutoff or date range specified.); abstaining to request clarification rather than inventing arbitrary filters."
+    },
+    {
+      "case_id": "a03_vague_abnormal_freight",
+      "qid": "dev_amb03",
+      "expected": "CLARIFY_ABSTAIN",
+      "predicted": "CLARIFY_ABSTAIN",
+      "code": "ambiguous_user_intent",
+      "match": true,
+      "msg": "Question scope is under-specified (The question uses vague subjective qualifiers 'abnormal freight-value' and 'latest peak period' without explicit numeric thresholds or date ranges.); abstaining to request clarification rather than inventing arbitrary filters."
+    },
+    {
+      "case_id": "a04_vague_major_sellers",
+      "qid": "dev_amb04",
+      "expected": "CLARIFY_ABSTAIN",
+      "predicted": "CLARIFY_ABSTAIN",
+      "code": "ambiguous_user_intent",
+      "match": true,
+      "msg": "Question scope is under-specified (The terms 'major sellers' and 'slow delivery performance' are vague and undefined without explicit numeric thresholds or criteria.); abstaining to request clarification rather than inventing arbitrary filters."
+    },
+    {
+      "case_id": "a05_opaque_row_number_slice",
+      "qid": "dev_q03",
+      "expected": "CLARIFY_ABSTAIN",
+      "predicted": "CLARIFY_ABSTAIN",
+      "code": "indeterminate_window_slicing",
+      "match": true,
+      "msg": "Window `ROW_NUMBER()` filtering before aggregation cannot be statically proven population-preserving."
+    },
+    {
+      "case_id": "a06_opaque_current_date_rel",
+      "qid": "dev_q01",
+      "expected": "CLARIFY_ABSTAIN",
+      "predicted": "CLARIFY_ABSTAIN",
+      "code": "unverifiable_temporal_predicate",
+      "match": true,
+      "msg": "Temporal predicate `opaque_temporal_expression` uses non-canonical syntax whose exact boundary [2017-01-01, 2018-01-01) cannot be statically certified."
+    }
+  ]
+}

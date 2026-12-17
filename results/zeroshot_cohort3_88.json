@@ -1,0 +1,732 @@
+{
+  "schema_version": "p12-zeroshot-cohort3-v1",
+  "statement_timeout_ms": 380,
+  "total_pg16_rows": 2362333,
+  "table_row_counts": {
+    "sh_channels": 5,
+    "sh_products": 24,
+    "sh_customers": 55500,
+    "sh_sales": 918843,
+    "sh_costs": 82112,
+    "hw_customers": 209,
+    "hw_products": 397,
+    "hw_sales": 971631,
+    "hw_gross_price": 579,
+    "hw_pre_invoice": 418,
+    "web_accounts": 351,
+    "web_orders": 6912,
+    "web_events": 9073,
+    "bb_players": 18846,
+    "bb_batting": 101332,
+    "bb_fielding": 170526,
+    "bb_salary": 25575
+  },
+  "n_valid_tasks": 72,
+  "n_ambiguous_tasks": 16,
+  "tasks": [
+    {
+      "id": "zs_sh_01",
+      "family": "Z1_OracleSH_ExprIdx_CostFanout",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` with `sale_ts` from March 1, 2019 through March 20, 2019 inclusive on products in `sh_products` with `prod_category = 'Baseball'` that have at least one cost record in `sh_costs` with `unit_cost >= 100`, compute the exact total `amount_sold` (`SUM(s.amount_sold)` across distinct qualifying `sh_sales` rows).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 100) SELECT COALESCE(SUM(s.amount_sold), 0) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2019 AND s.sale_ts >= '2019-03-01' AND s.sale_ts < '2019-03-21' AND p.prod_category = 'Baseball'"
+    },
+    {
+      "id": "zs_sh_02",
+      "family": "Z1_OracleSH_ExprIdx_CostFanout",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` with `sale_ts` from June 1, 2019 through June 20, 2019 inclusive on products in `sh_products` with `prod_category = 'Cricket'` that have at least one cost record in `sh_costs` with `unit_cost >= 80`, count the exact number of sales (`sale_id` in `sh_sales`).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 80) SELECT COUNT(*) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2019 AND s.sale_ts >= '2019-06-01' AND s.sale_ts < '2019-06-21' AND p.prod_category = 'Cricket'"
+    },
+    {
+      "id": "zs_sh_03",
+      "family": "Z1_OracleSH_ExprIdx_CostFanout",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` with `sale_ts` from September 1, 2019 through September 20, 2019 inclusive on products in `sh_products` with `prod_category = 'Baseball'` that have at least one cost record in `sh_costs` with `unit_cost >= 150`, compute the exact total `amount_sold` (`SUM(s.amount_sold)` across distinct qualifying `sh_sales` rows).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 150) SELECT COALESCE(SUM(s.amount_sold), 0) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2019 AND s.sale_ts >= '2019-09-01' AND s.sale_ts < '2019-09-21' AND p.prod_category = 'Baseball'"
+    },
+    {
+      "id": "zs_sh_04",
+      "family": "Z1_OracleSH_ExprIdx_CostFanout",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` with `sale_ts` from November 1, 2019 through November 20, 2019 inclusive on products in `sh_products` with `prod_category = 'Cricket'` that have at least one cost record in `sh_costs` with `unit_cost >= 100`, compute the exact total `amount_sold` (`SUM(s.amount_sold)` across distinct qualifying `sh_sales` rows).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 100) SELECT COALESCE(SUM(s.amount_sold), 0) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2019 AND s.sale_ts >= '2019-11-01' AND s.sale_ts < '2019-11-21' AND p.prod_category = 'Cricket'"
+    },
+    {
+      "id": "zs_sh_05",
+      "family": "Z1_OracleSH_ExprIdx_CostFanout",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` with `sale_ts` from January 1, 2020 through January 20, 2020 inclusive on products in `sh_products` with `prod_category = 'Baseball'` that have at least one cost record in `sh_costs` with `unit_cost >= 120`, count the exact number of sales (`sale_id` in `sh_sales`).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 120) SELECT COUNT(*) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2020 AND s.sale_ts >= '2020-01-01' AND s.sale_ts < '2020-01-21' AND p.prod_category = 'Baseball'"
+    },
+    {
+      "id": "zs_sh_06",
+      "family": "Z1_OracleSH_ExprIdx_CostFanout",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` with `sale_ts` from March 1, 2020 through March 20, 2020 inclusive on products in `sh_products` with `prod_category = 'Baseball'` that have at least one cost record in `sh_costs` with `unit_cost >= 100`, compute the exact total `amount_sold` (`SUM(s.amount_sold)` across distinct qualifying `sh_sales` rows).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 100) SELECT COALESCE(SUM(s.amount_sold), 0) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2020 AND s.sale_ts >= '2020-03-01' AND s.sale_ts < '2020-03-21' AND p.prod_category = 'Baseball'"
+    },
+    {
+      "id": "zs_sh_07",
+      "family": "Z1_OracleSH_ExprIdx_CostFanout",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` with `sale_ts` from May 1, 2020 through May 20, 2020 inclusive on products in `sh_products` with `prod_category = 'Cricket'` that have at least one cost record in `sh_costs` with `unit_cost >= 90`, compute the exact total `amount_sold` (`SUM(s.amount_sold)` across distinct qualifying `sh_sales` rows).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 90) SELECT COALESCE(SUM(s.amount_sold), 0) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2020 AND s.sale_ts >= '2020-05-01' AND s.sale_ts < '2020-05-21' AND p.prod_category = 'Cricket'"
+    },
+    {
+      "id": "zs_sh_08",
+      "family": "Z1_OracleSH_ExprIdx_CostFanout",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` with `sale_ts` from August 1, 2020 through August 20, 2020 inclusive on products in `sh_products` with `prod_category = 'Baseball'` that have at least one cost record in `sh_costs` with `unit_cost >= 200`, count the exact number of sales (`sale_id` in `sh_sales`).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 200) SELECT COUNT(*) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2020 AND s.sale_ts >= '2020-08-01' AND s.sale_ts < '2020-08-21' AND p.prod_category = 'Baseball'"
+    },
+    {
+      "id": "zs_sh_09",
+      "family": "Z1_OracleSH_ExprIdx_CostFanout",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` with `sale_ts` from February 1, 2021 through February 20, 2021 inclusive on products in `sh_products` with `prod_category = 'Cricket'` that have at least one cost record in `sh_costs` with `unit_cost >= 80`, compute the exact total `amount_sold` (`SUM(s.amount_sold)` across distinct qualifying `sh_sales` rows).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 80) SELECT COALESCE(SUM(s.amount_sold), 0) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2021 AND s.sale_ts >= '2021-02-01' AND s.sale_ts < '2021-02-21' AND p.prod_category = 'Cricket'"
+    },
+    {
+      "id": "zs_sh_10",
+      "family": "Z1_OracleSH_ExprIdx_CostFanout",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` with `sale_ts` from April 1, 2021 through April 20, 2021 inclusive on products in `sh_products` with `prod_category = 'Baseball'` that have at least one cost record in `sh_costs` with `unit_cost >= 150`, compute the exact total `amount_sold` (`SUM(s.amount_sold)` across distinct qualifying `sh_sales` rows).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 150) SELECT COALESCE(SUM(s.amount_sold), 0) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2021 AND s.sale_ts >= '2021-04-01' AND s.sale_ts < '2021-04-21' AND p.prod_category = 'Baseball'"
+    },
+    {
+      "id": "zs_sh_11",
+      "family": "Z1_OracleSH_ExprIdx_CostFanout",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` with `sale_ts` from June 1, 2021 through June 30, 2021 inclusive on products in `sh_products` with `prod_category = 'Cricket'` that have at least one cost record in `sh_costs` with `unit_cost >= 100`, count the exact number of sales (`sale_id` in `sh_sales`).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 100) SELECT COUNT(*) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2021 AND s.sale_ts >= '2021-06-01' AND s.sale_ts < '2021-07-01' AND p.prod_category = 'Cricket'"
+    },
+    {
+      "id": "zs_sh_12",
+      "family": "Z1_OracleSH_ExprIdx_CostFanout",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` with `sale_ts` from October 1, 2021 through October 20, 2021 inclusive on products in `sh_products` with `prod_category = 'Baseball'` that have at least one cost record in `sh_costs` with `unit_cost >= 120`, compute the exact total `amount_sold` (`SUM(s.amount_sold)` across distinct qualifying `sh_sales` rows).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 120) SELECT COALESCE(SUM(s.amount_sold), 0) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2021 AND s.sale_ts >= '2021-10-01' AND s.sale_ts < '2021-10-21' AND p.prod_category = 'Baseball'"
+    },
+    {
+      "id": "zs_sh_13",
+      "family": "Z1_OracleSH_ExprIdx_CostFanout",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` with `sale_ts` from January 1, 2022 through January 20, 2022 inclusive on products in `sh_products` with `prod_category = 'Cricket'` that have at least one cost record in `sh_costs` with `unit_cost >= 90`, compute the exact total `amount_sold` (`SUM(s.amount_sold)` across distinct qualifying `sh_sales` rows).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 90) SELECT COALESCE(SUM(s.amount_sold), 0) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2022 AND s.sale_ts >= '2022-01-01' AND s.sale_ts < '2022-01-21' AND p.prod_category = 'Cricket'"
+    },
+    {
+      "id": "zs_sh_14",
+      "family": "Z1_OracleSH_ExprIdx_CostFanout",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` with `sale_ts` from April 1, 2022 through April 20, 2022 inclusive on products in `sh_products` with `prod_category = 'Baseball'` that have at least one cost record in `sh_costs` with `unit_cost >= 100`, count the exact number of sales (`sale_id` in `sh_sales`).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 100) SELECT COUNT(*) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2022 AND s.sale_ts >= '2022-04-01' AND s.sale_ts < '2022-04-21' AND p.prod_category = 'Baseball'"
+    },
+    {
+      "id": "zs_sh_15",
+      "family": "Z1_OracleSH_ExprIdx_CostFanout",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` with `sale_ts` from July 1, 2022 through July 20, 2022 inclusive on products in `sh_products` with `prod_category = 'Cricket'` that have at least one cost record in `sh_costs` with `unit_cost >= 120`, compute the exact total `amount_sold` (`SUM(s.amount_sold)` across distinct qualifying `sh_sales` rows).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 120) SELECT COALESCE(SUM(s.amount_sold), 0) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2022 AND s.sale_ts >= '2022-07-01' AND s.sale_ts < '2022-07-21' AND p.prod_category = 'Cricket'"
+    },
+    {
+      "id": "zs_sh_16",
+      "family": "Z1_OracleSH_ExprIdx_CostFanout",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` with `sale_ts` from October 1, 2022 through October 20, 2022 inclusive on products in `sh_products` with `prod_category = 'Baseball'` that have at least one cost record in `sh_costs` with `unit_cost >= 150`, compute the exact total `amount_sold` (`SUM(s.amount_sold)` across distinct qualifying `sh_sales` rows).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 150) SELECT COALESCE(SUM(s.amount_sold), 0) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2022 AND s.sale_ts >= '2022-10-01' AND s.sale_ts < '2022-10-21' AND p.prod_category = 'Baseball'"
+    },
+    {
+      "id": "zs_hw_01",
+      "family": "Z2_HwSales_ExprIdx_MultiYearFanout",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` with `sale_ts` from October 1, 2020 through October 20, 2020 inclusive for products in `hw_products` with `division = 'PC'` and customers in `hw_customers` with `region = 'APAC'`, where the product has at least one record in `hw_gross_price` with `gross_price >= 15.0` and the customer has at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, compute the exact total `sold_quantity` (`SUM(s.sold_quantity)` across distinct qualifying `hw_sales` rows).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 15.0), pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT COALESCE(SUM(s.sold_quantity), 0) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2020 AND s.sale_ts >= '2020-10-01' AND s.sale_ts < '2020-10-21' AND p.division = 'PC' AND c.region = 'APAC'"
+    },
+    {
+      "id": "zs_hw_02",
+      "family": "Z2_HwSales_ExprIdx_MultiYearFanout",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` with `sale_ts` from November 1, 2020 through November 20, 2020 inclusive for products in `hw_products` with `division = 'P & A'` and customers in `hw_customers` with `region = 'EU'`, where the product has at least one record in `hw_gross_price` with `gross_price >= 10.0` and the customer has at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, compute the exact total `sold_quantity` (`SUM(s.sold_quantity)` across distinct qualifying `hw_sales` rows).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 10.0), pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT COALESCE(SUM(s.sold_quantity), 0) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2020 AND s.sale_ts >= '2020-11-01' AND s.sale_ts < '2020-11-21' AND p.division = 'P & A' AND c.region = 'EU'"
+    },
+    {
+      "id": "zs_hw_03",
+      "family": "Z2_HwSales_ExprIdx_MultiYearFanout",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` with `sale_ts` from December 1, 2020 through December 20, 2020 inclusive for products in `hw_products` with `division = 'N & S'` and customers in `hw_customers` with `region = 'APAC'`, where the product has at least one record in `hw_gross_price` with `gross_price >= 20.0` and the customer has at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, count the exact number of sales (`sale_id` in `hw_sales`).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 20.0), pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT COUNT(*) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2020 AND s.sale_ts >= '2020-12-01' AND s.sale_ts < '2020-12-21' AND p.division = 'N & S' AND c.region = 'APAC'"
+    },
+    {
+      "id": "zs_hw_04",
+      "family": "Z2_HwSales_ExprIdx_MultiYearFanout",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` with `sale_ts` from September 1, 2020 through September 20, 2020 inclusive for products in `hw_products` with `division = 'PC'` and customers in `hw_customers` with `region = 'EU'`, where the product has at least one record in `hw_gross_price` with `gross_price >= 15.0` and the customer has at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, compute the exact total `sold_quantity` (`SUM(s.sold_quantity)` across distinct qualifying `hw_sales` rows).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 15.0), pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT COALESCE(SUM(s.sold_quantity), 0) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2020 AND s.sale_ts >= '2020-09-01' AND s.sale_ts < '2020-09-21' AND p.division = 'PC' AND c.region = 'EU'"
+    },
+    {
+      "id": "zs_hw_05",
+      "family": "Z2_HwSales_ExprIdx_MultiYearFanout",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` with `sale_ts` from January 1, 2021 through January 20, 2021 inclusive for products in `hw_products` with `division = 'PC'` and customers in `hw_customers` with `region = 'APAC'`, where the product has at least one record in `hw_gross_price` with `gross_price >= 15.0` and the customer has at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, compute the exact total `sold_quantity` (`SUM(s.sold_quantity)` across distinct qualifying `hw_sales` rows).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 15.0), pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT COALESCE(SUM(s.sold_quantity), 0) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2021 AND s.sale_ts >= '2021-01-01' AND s.sale_ts < '2021-01-21' AND p.division = 'PC' AND c.region = 'APAC'"
+    },
+    {
+      "id": "zs_hw_06",
+      "family": "Z2_HwSales_ExprIdx_MultiYearFanout",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` with `sale_ts` from February 1, 2021 through February 20, 2021 inclusive for products in `hw_products` with `division = 'P & A'` and customers in `hw_customers` with `region = 'APAC'`, where the product has at least one record in `hw_gross_price` with `gross_price >= 10.0` and the customer has at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, count the exact number of sales (`sale_id` in `hw_sales`).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 10.0), pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT COUNT(*) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2021 AND s.sale_ts >= '2021-02-01' AND s.sale_ts < '2021-02-21' AND p.division = 'P & A' AND c.region = 'APAC'"
+    },
+    {
+      "id": "zs_hw_07",
+      "family": "Z2_HwSales_ExprIdx_MultiYearFanout",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` with `sale_ts` from March 1, 2021 through March 20, 2021 inclusive for products in `hw_products` with `division = 'PC'` and customers in `hw_customers` with `region = 'EU'`, where the product has at least one record in `hw_gross_price` with `gross_price >= 18.0` and the customer has at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, compute the exact total `sold_quantity` (`SUM(s.sold_quantity)` across distinct qualifying `hw_sales` rows).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 18.0), pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT COALESCE(SUM(s.sold_quantity), 0) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2021 AND s.sale_ts >= '2021-03-01' AND s.sale_ts < '2021-03-21' AND p.division = 'PC' AND c.region = 'EU'"
+    },
+    {
+      "id": "zs_hw_08",
+      "family": "Z2_HwSales_ExprIdx_MultiYearFanout",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` with `sale_ts` from April 1, 2021 through April 20, 2021 inclusive for products in `hw_products` with `division = 'N & S'` and customers in `hw_customers` with `region = 'EU'`, where the product has at least one record in `hw_gross_price` with `gross_price >= 20.0` and the customer has at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, compute the exact total `sold_quantity` (`SUM(s.sold_quantity)` across distinct qualifying `hw_sales` rows).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 20.0), pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT COALESCE(SUM(s.sold_quantity), 0) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2021 AND s.sale_ts >= '2021-04-01' AND s.sale_ts < '2021-04-21' AND p.division = 'N & S' AND c.region = 'EU'"
+    },
+    {
+      "id": "zs_hw_09",
+      "family": "Z2_HwSales_ExprIdx_MultiYearFanout",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` with `sale_ts` from May 1, 2021 through May 20, 2021 inclusive for products in `hw_products` with `division = 'P & A'` and customers in `hw_customers` with `region = 'EU'`, where the product has at least one record in `hw_gross_price` with `gross_price >= 12.0` and the customer has at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, count the exact number of sales (`sale_id` in `hw_sales`).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 12.0), pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT COUNT(*) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2021 AND s.sale_ts >= '2021-05-01' AND s.sale_ts < '2021-05-21' AND p.division = 'P & A' AND c.region = 'EU'"
+    },
+    {
+      "id": "zs_hw_10",
+      "family": "Z2_HwSales_ExprIdx_MultiYearFanout",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` with `sale_ts` from June 1, 2021 through June 20, 2021 inclusive for products in `hw_products` with `division = 'PC'` and customers in `hw_customers` with `region = 'APAC'`, where the product has at least one record in `hw_gross_price` with `gross_price >= 20.0` and the customer has at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, compute the exact total `sold_quantity` (`SUM(s.sold_quantity)` across distinct qualifying `hw_sales` rows).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 20.0), pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT COALESCE(SUM(s.sold_quantity), 0) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2021 AND s.sale_ts >= '2021-06-01' AND s.sale_ts < '2021-06-21' AND p.division = 'PC' AND c.region = 'APAC'"
+    },
+    {
+      "id": "zs_hw_11",
+      "family": "Z2_HwSales_ExprIdx_MultiYearFanout",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` with `sale_ts` from July 1, 2021 through July 20, 2021 inclusive for products in `hw_products` with `division = 'P & A'` and customers in `hw_customers` with `region = 'APAC'`, where the product has at least one record in `hw_gross_price` with `gross_price >= 8.0` and the customer has at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, compute the exact total `sold_quantity` (`SUM(s.sold_quantity)` across distinct qualifying `hw_sales` rows).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 8.0), pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT COALESCE(SUM(s.sold_quantity), 0) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2021 AND s.sale_ts >= '2021-07-01' AND s.sale_ts < '2021-07-21' AND p.division = 'P & A' AND c.region = 'APAC'"
+    },
+    {
+      "id": "zs_hw_12",
+      "family": "Z2_HwSales_ExprIdx_MultiYearFanout",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` with `sale_ts` from August 1, 2021 through August 20, 2021 inclusive for products in `hw_products` with `division = 'N & S'` and customers in `hw_customers` with `region = 'APAC'`, where the product has at least one record in `hw_gross_price` with `gross_price >= 15.0` and the customer has at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, count the exact number of sales (`sale_id` in `hw_sales`).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 15.0), pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT COUNT(*) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2021 AND s.sale_ts >= '2021-08-01' AND s.sale_ts < '2021-08-21' AND p.division = 'N & S' AND c.region = 'APAC'"
+    },
+    {
+      "id": "zs_hw_13",
+      "family": "Z2_HwSales_ExprIdx_MultiYearFanout",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` with `sale_ts` from October 1, 2019 through October 20, 2019 inclusive for products in `hw_products` with `division = 'PC'` and customers in `hw_customers` with `region = 'APAC'`, where the product has at least one record in `hw_gross_price` with `gross_price >= 15.0` and the customer has at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, compute the exact total `sold_quantity` (`SUM(s.sold_quantity)` across distinct qualifying `hw_sales` rows).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 15.0), pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT COALESCE(SUM(s.sold_quantity), 0) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2019 AND s.sale_ts >= '2019-10-01' AND s.sale_ts < '2019-10-21' AND p.division = 'PC' AND c.region = 'APAC'"
+    },
+    {
+      "id": "zs_hw_14",
+      "family": "Z2_HwSales_ExprIdx_MultiYearFanout",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` with `sale_ts` from November 1, 2019 through November 20, 2019 inclusive for products in `hw_products` with `division = 'P & A'` and customers in `hw_customers` with `region = 'EU'`, where the product has at least one record in `hw_gross_price` with `gross_price >= 10.0` and the customer has at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, compute the exact total `sold_quantity` (`SUM(s.sold_quantity)` across distinct qualifying `hw_sales` rows).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 10.0), pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT COALESCE(SUM(s.sold_quantity), 0) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2019 AND s.sale_ts >= '2019-11-01' AND s.sale_ts < '2019-11-21' AND p.division = 'P & A' AND c.region = 'EU'"
+    },
+    {
+      "id": "zs_hw_15",
+      "family": "Z2_HwSales_ExprIdx_MultiYearFanout",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` with `sale_ts` from March 1, 2020 through March 20, 2020 inclusive for products in `hw_products` with `division = 'PC'` and customers in `hw_customers` with `region = 'APAC'`, where the product has at least one record in `hw_gross_price` with `gross_price >= 15.0` and the customer has at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, count the exact number of sales (`sale_id` in `hw_sales`).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 15.0), pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT COUNT(*) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2020 AND s.sale_ts >= '2020-03-01' AND s.sale_ts < '2020-03-21' AND p.division = 'PC' AND c.region = 'APAC'"
+    },
+    {
+      "id": "zs_hw_16",
+      "family": "Z2_HwSales_ExprIdx_MultiYearFanout",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` with `sale_ts` from June 1, 2020 through June 20, 2020 inclusive for products in `hw_products` with `division = 'P & A'` and customers in `hw_customers` with `region = 'APAC'`, where the product has at least one record in `hw_gross_price` with `gross_price >= 10.0` and the customer has at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, compute the exact total `sold_quantity` (`SUM(s.sold_quantity)` across distinct qualifying `hw_sales` rows).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 10.0), pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT COALESCE(SUM(s.sold_quantity), 0) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2020 AND s.sale_ts >= '2020-06-01' AND s.sale_ts < '2020-06-21' AND p.division = 'P & A' AND c.region = 'APAC'"
+    },
+    {
+      "id": "zs_web_01",
+      "family": "Z3_Web_SiblingChasm_Timestamp",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For orders in `web_orders` with `occurred_at` from January 1, 2015 through June 30, 2015 inclusive placed by accounts (`account_id`) that have at least one web event in `web_events` (at any time) with `channel = 'direct'`, compute the exact total `total_amt_usd` (`SUM(total_amt_usd)` across distinct qualifying `web_orders`).",
+      "gold_sql": "WITH ea AS (SELECT DISTINCT account_id FROM web_events WHERE channel = 'direct') SELECT COALESCE(SUM(o.total_amt_usd), 0) FROM web_orders o JOIN ea ON o.account_id = ea.account_id WHERE o.occurred_at >= '2015-01-01' AND o.occurred_at < '2015-07-01'"
+    },
+    {
+      "id": "zs_web_02",
+      "family": "Z3_Web_SiblingChasm_Timestamp",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For orders in `web_orders` with `occurred_at` from July 1, 2015 through December 31, 2015 inclusive placed by accounts (`account_id`) that have at least one web event in `web_events` (at any time) with `channel = 'facebook'`, compute the exact total `total_amt_usd` (`SUM(total_amt_usd)` across distinct qualifying `web_orders`).",
+      "gold_sql": "WITH ea AS (SELECT DISTINCT account_id FROM web_events WHERE channel = 'facebook') SELECT COALESCE(SUM(o.total_amt_usd), 0) FROM web_orders o JOIN ea ON o.account_id = ea.account_id WHERE o.occurred_at >= '2015-07-01' AND o.occurred_at < '2016-01-01'"
+    },
+    {
+      "id": "zs_web_03",
+      "family": "Z3_Web_SiblingChasm_Timestamp",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For orders in `web_orders` with `occurred_at` from January 1, 2016 through June 30, 2016 inclusive placed by accounts (`account_id`) that have at least one web event in `web_events` (at any time) with `channel = 'direct'`, compute the exact total `total_amt_usd` (`SUM(total_amt_usd)` across distinct qualifying `web_orders`).",
+      "gold_sql": "WITH ea AS (SELECT DISTINCT account_id FROM web_events WHERE channel = 'direct') SELECT COALESCE(SUM(o.total_amt_usd), 0) FROM web_orders o JOIN ea ON o.account_id = ea.account_id WHERE o.occurred_at >= '2016-01-01' AND o.occurred_at < '2016-07-01'"
+    },
+    {
+      "id": "zs_web_04",
+      "family": "Z3_Web_SiblingChasm_Timestamp",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For orders in `web_orders` with `occurred_at` from July 1, 2016 through December 31, 2016 inclusive placed by accounts (`account_id`) that have at least one web event in `web_events` (at any time) with `channel = 'organic'`, compute the exact total `total_amt_usd` (`SUM(total_amt_usd)` across distinct qualifying `web_orders`).",
+      "gold_sql": "WITH ea AS (SELECT DISTINCT account_id FROM web_events WHERE channel = 'organic') SELECT COALESCE(SUM(o.total_amt_usd), 0) FROM web_orders o JOIN ea ON o.account_id = ea.account_id WHERE o.occurred_at >= '2016-07-01' AND o.occurred_at < '2017-01-01'"
+    },
+    {
+      "id": "zs_web_05",
+      "family": "Z3_Web_SiblingChasm_Timestamp",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For orders in `web_orders` with `occurred_at` from January 1, 2016 through March 31, 2016 inclusive placed by accounts (`account_id`) that have at least one web event in `web_events` (at any time) with `channel = 'adwords'`, count the exact number of orders (`order_id` in `web_orders`).",
+      "gold_sql": "WITH ea AS (SELECT DISTINCT account_id FROM web_events WHERE channel = 'adwords') SELECT COUNT(*) FROM web_orders o JOIN ea ON o.account_id = ea.account_id WHERE o.occurred_at >= '2016-01-01' AND o.occurred_at < '2016-04-01'"
+    },
+    {
+      "id": "zs_web_06",
+      "family": "Z3_Web_SiblingChasm_Timestamp",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For orders in `web_orders` with `occurred_at` from April 1, 2016 through June 30, 2016 inclusive placed by accounts (`account_id`) that have at least one web event in `web_events` (at any time) with `channel = 'facebook'`, count the exact number of orders (`order_id` in `web_orders`).",
+      "gold_sql": "WITH ea AS (SELECT DISTINCT account_id FROM web_events WHERE channel = 'facebook') SELECT COUNT(*) FROM web_orders o JOIN ea ON o.account_id = ea.account_id WHERE o.occurred_at >= '2016-04-01' AND o.occurred_at < '2016-07-01'"
+    },
+    {
+      "id": "zs_web_07",
+      "family": "Z3_Web_SiblingChasm_Timestamp",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For orders in `web_orders` with `occurred_at` from July 1, 2016 through September 30, 2016 inclusive placed by accounts (`account_id`) that have at least one web event in `web_events` (at any time) with `channel = 'banner'`, compute the exact total `total_amt_usd` (`SUM(total_amt_usd)` across distinct qualifying `web_orders`).",
+      "gold_sql": "WITH ea AS (SELECT DISTINCT account_id FROM web_events WHERE channel = 'banner') SELECT COALESCE(SUM(o.total_amt_usd), 0) FROM web_orders o JOIN ea ON o.account_id = ea.account_id WHERE o.occurred_at >= '2016-07-01' AND o.occurred_at < '2016-10-01'"
+    },
+    {
+      "id": "zs_web_08",
+      "family": "Z3_Web_SiblingChasm_Timestamp",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For orders in `web_orders` with `occurred_at` from October 1, 2016 through December 31, 2016 inclusive placed by accounts (`account_id`) that have at least one web event in `web_events` (at any time) with `channel = 'twitter'`, compute the exact total `total_amt_usd` (`SUM(total_amt_usd)` across distinct qualifying `web_orders`).",
+      "gold_sql": "WITH ea AS (SELECT DISTINCT account_id FROM web_events WHERE channel = 'twitter') SELECT COALESCE(SUM(o.total_amt_usd), 0) FROM web_orders o JOIN ea ON o.account_id = ea.account_id WHERE o.occurred_at >= '2016-10-01' AND o.occurred_at < '2017-01-01'"
+    },
+    {
+      "id": "zs_web_09",
+      "family": "Z3_Web_SiblingChasm_Timestamp",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For orders in `web_orders` with `occurred_at` from January 1, 2015 through December 31, 2015 inclusive placed by accounts (`account_id`) that have at least one web event in `web_events` (at any time) with `channel = 'adwords'`, compute the exact total `total_amt_usd` (`SUM(total_amt_usd)` across distinct qualifying `web_orders`).",
+      "gold_sql": "WITH ea AS (SELECT DISTINCT account_id FROM web_events WHERE channel = 'adwords') SELECT COALESCE(SUM(o.total_amt_usd), 0) FROM web_orders o JOIN ea ON o.account_id = ea.account_id WHERE o.occurred_at >= '2015-01-01' AND o.occurred_at < '2016-01-01'"
+    },
+    {
+      "id": "zs_web_10",
+      "family": "Z3_Web_SiblingChasm_Timestamp",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For orders in `web_orders` with `occurred_at` from January 1, 2016 through December 31, 2016 inclusive placed by accounts (`account_id`) that have at least one web event in `web_events` (at any time) with `channel = 'organic'`, count the exact number of orders (`order_id` in `web_orders`).",
+      "gold_sql": "WITH ea AS (SELECT DISTINCT account_id FROM web_events WHERE channel = 'organic') SELECT COUNT(*) FROM web_orders o JOIN ea ON o.account_id = ea.account_id WHERE o.occurred_at >= '2016-01-01' AND o.occurred_at < '2017-01-01'"
+    },
+    {
+      "id": "zs_web_11",
+      "family": "Z3_Web_SiblingChasm_Timestamp",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For orders in `web_orders` with `occurred_at` from January 1, 2014 through December 31, 2014 inclusive placed by accounts (`account_id`) that have at least one web event in `web_events` (at any time) with `channel = 'direct'`, compute the exact total `total_amt_usd` (`SUM(total_amt_usd)` across distinct qualifying `web_orders`).",
+      "gold_sql": "WITH ea AS (SELECT DISTINCT account_id FROM web_events WHERE channel = 'direct') SELECT COALESCE(SUM(o.total_amt_usd), 0) FROM web_orders o JOIN ea ON o.account_id = ea.account_id WHERE o.occurred_at >= '2014-01-01' AND o.occurred_at < '2015-01-01'"
+    },
+    {
+      "id": "zs_web_12",
+      "family": "Z3_Web_SiblingChasm_Timestamp",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For orders in `web_orders` with `occurred_at` from April 1, 2015 through September 30, 2015 inclusive placed by accounts (`account_id`) that have at least one web event in `web_events` (at any time) with `channel = 'organic'`, compute the exact total `total_amt_usd` (`SUM(total_amt_usd)` across distinct qualifying `web_orders`).",
+      "gold_sql": "WITH ea AS (SELECT DISTINCT account_id FROM web_events WHERE channel = 'organic') SELECT COALESCE(SUM(o.total_amt_usd), 0) FROM web_orders o JOIN ea ON o.account_id = ea.account_id WHERE o.occurred_at >= '2015-04-01' AND o.occurred_at < '2015-10-01'"
+    },
+    {
+      "id": "zs_web_13",
+      "family": "Z3_Web_SiblingChasm_Timestamp",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For orders in `web_orders` with `occurred_at` from March 1, 2016 through August 31, 2016 inclusive placed by accounts (`account_id`) that have at least one web event in `web_events` (at any time) with `channel = 'direct'`, count the exact number of orders (`order_id` in `web_orders`).",
+      "gold_sql": "WITH ea AS (SELECT DISTINCT account_id FROM web_events WHERE channel = 'direct') SELECT COUNT(*) FROM web_orders o JOIN ea ON o.account_id = ea.account_id WHERE o.occurred_at >= '2016-03-01' AND o.occurred_at < '2016-09-01'"
+    },
+    {
+      "id": "zs_web_14",
+      "family": "Z3_Web_SiblingChasm_Timestamp",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For orders in `web_orders` with `occurred_at` from May 1, 2016 through October 31, 2016 inclusive placed by accounts (`account_id`) that have at least one web event in `web_events` (at any time) with `channel = 'adwords'`, compute the exact total `total_amt_usd` (`SUM(total_amt_usd)` across distinct qualifying `web_orders`).",
+      "gold_sql": "WITH ea AS (SELECT DISTINCT account_id FROM web_events WHERE channel = 'adwords') SELECT COALESCE(SUM(o.total_amt_usd), 0) FROM web_orders o JOIN ea ON o.account_id = ea.account_id WHERE o.occurred_at >= '2016-05-01' AND o.occurred_at < '2016-11-01'"
+    },
+    {
+      "id": "zs_bb_01",
+      "family": "Z4_Baseball_MultiStint_SalaryChasm",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2005`, compute the exact total `salary` (`SUM(salary)` across distinct qualifying `bb_salary` rows in `year = 2005` and `league_id = 'AL'`) for players (`player_id`) who in `year = 2005` hit at least 10 total home runs (`SUM(hr) >= 10` in `bb_batting`) and played at least one game at position `pos = 'OF'` (`games >= 1` in `bb_fielding`).",
+      "gold_sql": "WITH bt AS (SELECT player_id FROM bb_batting WHERE year = 2005 GROUP BY player_id HAVING SUM(hr) >= 10), fd AS (SELECT DISTINCT player_id FROM bb_fielding WHERE year = 2005 AND pos = 'OF' AND games >= 1) SELECT COALESCE(SUM(s.salary), 0) FROM bb_salary s JOIN bt ON s.player_id = bt.player_id JOIN fd ON s.player_id = fd.player_id WHERE s.year = 2005 AND s.league_id = 'AL'"
+    },
+    {
+      "id": "zs_bb_02",
+      "family": "Z4_Baseball_MultiStint_SalaryChasm",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2006`, compute the exact total `salary` (`SUM(salary)` across distinct qualifying `bb_salary` rows in `year = 2006` and `league_id = 'NL'`) for players (`player_id`) who in `year = 2006` hit at least 8 total home runs (`SUM(hr) >= 8` in `bb_batting`) and played at least one game at position `pos = 'SS'` (`games >= 1` in `bb_fielding`).",
+      "gold_sql": "WITH bt AS (SELECT player_id FROM bb_batting WHERE year = 2006 GROUP BY player_id HAVING SUM(hr) >= 8), fd AS (SELECT DISTINCT player_id FROM bb_fielding WHERE year = 2006 AND pos = 'SS' AND games >= 1) SELECT COALESCE(SUM(s.salary), 0) FROM bb_salary s JOIN bt ON s.player_id = bt.player_id JOIN fd ON s.player_id = fd.player_id WHERE s.year = 2006 AND s.league_id = 'NL'"
+    },
+    {
+      "id": "zs_bb_03",
+      "family": "Z4_Baseball_MultiStint_SalaryChasm",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2007`, compute the exact total `salary` (`SUM(salary)` across distinct qualifying `bb_salary` rows in `year = 2007` and `league_id = 'AL'`) for players (`player_id`) who in `year = 2007` hit at least 10 total home runs (`SUM(hr) >= 10` in `bb_batting`) and played at least one game at position `pos = '2B'` (`games >= 1` in `bb_fielding`).",
+      "gold_sql": "WITH bt AS (SELECT player_id FROM bb_batting WHERE year = 2007 GROUP BY player_id HAVING SUM(hr) >= 10), fd AS (SELECT DISTINCT player_id FROM bb_fielding WHERE year = 2007 AND pos = '2B' AND games >= 1) SELECT COALESCE(SUM(s.salary), 0) FROM bb_salary s JOIN bt ON s.player_id = bt.player_id JOIN fd ON s.player_id = fd.player_id WHERE s.year = 2007 AND s.league_id = 'AL'"
+    },
+    {
+      "id": "zs_bb_04",
+      "family": "Z4_Baseball_MultiStint_SalaryChasm",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2008`, compute the exact total `salary` (`SUM(salary)` across distinct qualifying `bb_salary` rows in `year = 2008` and `league_id = 'NL'`) for players (`player_id`) who in `year = 2008` hit at least 12 total home runs (`SUM(hr) >= 12` in `bb_batting`) and played at least one game at position `pos = '3B'` (`games >= 1` in `bb_fielding`).",
+      "gold_sql": "WITH bt AS (SELECT player_id FROM bb_batting WHERE year = 2008 GROUP BY player_id HAVING SUM(hr) >= 12), fd AS (SELECT DISTINCT player_id FROM bb_fielding WHERE year = 2008 AND pos = '3B' AND games >= 1) SELECT COALESCE(SUM(s.salary), 0) FROM bb_salary s JOIN bt ON s.player_id = bt.player_id JOIN fd ON s.player_id = fd.player_id WHERE s.year = 2008 AND s.league_id = 'NL'"
+    },
+    {
+      "id": "zs_bb_05",
+      "family": "Z4_Baseball_MultiStint_SalaryChasm",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2009`, compute the exact total `salary` (`SUM(salary)` across distinct qualifying `bb_salary` rows in `year = 2009` and `league_id = 'AL'`) for players (`player_id`) who in `year = 2009` hit at least 15 total home runs (`SUM(hr) >= 15` in `bb_batting`) and played at least one game at position `pos = '1B'` (`games >= 1` in `bb_fielding`).",
+      "gold_sql": "WITH bt AS (SELECT player_id FROM bb_batting WHERE year = 2009 GROUP BY player_id HAVING SUM(hr) >= 15), fd AS (SELECT DISTINCT player_id FROM bb_fielding WHERE year = 2009 AND pos = '1B' AND games >= 1) SELECT COALESCE(SUM(s.salary), 0) FROM bb_salary s JOIN bt ON s.player_id = bt.player_id JOIN fd ON s.player_id = fd.player_id WHERE s.year = 2009 AND s.league_id = 'AL'"
+    },
+    {
+      "id": "zs_bb_06",
+      "family": "Z4_Baseball_MultiStint_SalaryChasm",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2010`, compute the exact total `salary` (`SUM(salary)` across distinct qualifying `bb_salary` rows in `year = 2010` and `league_id = 'NL'`) for players (`player_id`) who in `year = 2010` hit at least 10 total home runs (`SUM(hr) >= 10` in `bb_batting`) and played at least one game at position `pos = 'OF'` (`games >= 1` in `bb_fielding`).",
+      "gold_sql": "WITH bt AS (SELECT player_id FROM bb_batting WHERE year = 2010 GROUP BY player_id HAVING SUM(hr) >= 10), fd AS (SELECT DISTINCT player_id FROM bb_fielding WHERE year = 2010 AND pos = 'OF' AND games >= 1) SELECT COALESCE(SUM(s.salary), 0) FROM bb_salary s JOIN bt ON s.player_id = bt.player_id JOIN fd ON s.player_id = fd.player_id WHERE s.year = 2010 AND s.league_id = 'NL'"
+    },
+    {
+      "id": "zs_bb_07",
+      "family": "Z4_Baseball_MultiStint_SalaryChasm",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2011`, compute the exact total `salary` (`SUM(salary)` across distinct qualifying `bb_salary` rows in `year = 2011` and `league_id = 'AL'`) for players (`player_id`) who in `year = 2011` hit at least 8 total home runs (`SUM(hr) >= 8` in `bb_batting`) and played at least one game at position `pos = 'C'` (`games >= 1` in `bb_fielding`).",
+      "gold_sql": "WITH bt AS (SELECT player_id FROM bb_batting WHERE year = 2011 GROUP BY player_id HAVING SUM(hr) >= 8), fd AS (SELECT DISTINCT player_id FROM bb_fielding WHERE year = 2011 AND pos = 'C' AND games >= 1) SELECT COALESCE(SUM(s.salary), 0) FROM bb_salary s JOIN bt ON s.player_id = bt.player_id JOIN fd ON s.player_id = fd.player_id WHERE s.year = 2011 AND s.league_id = 'AL'"
+    },
+    {
+      "id": "zs_bb_08",
+      "family": "Z4_Baseball_MultiStint_SalaryChasm",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2012`, compute the exact total `salary` (`SUM(salary)` across distinct qualifying `bb_salary` rows in `year = 2012` and `league_id = 'NL'`) for players (`player_id`) who in `year = 2012` hit at least 10 total home runs (`SUM(hr) >= 10` in `bb_batting`) and played at least one game at position `pos = '2B'` (`games >= 1` in `bb_fielding`).",
+      "gold_sql": "WITH bt AS (SELECT player_id FROM bb_batting WHERE year = 2012 GROUP BY player_id HAVING SUM(hr) >= 10), fd AS (SELECT DISTINCT player_id FROM bb_fielding WHERE year = 2012 AND pos = '2B' AND games >= 1) SELECT COALESCE(SUM(s.salary), 0) FROM bb_salary s JOIN bt ON s.player_id = bt.player_id JOIN fd ON s.player_id = fd.player_id WHERE s.year = 2012 AND s.league_id = 'NL'"
+    },
+    {
+      "id": "zs_bb_09",
+      "family": "Z4_Baseball_MultiStint_SalaryChasm",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2013`, compute the exact total `salary` (`SUM(salary)` across distinct qualifying `bb_salary` rows in `year = 2013` and `league_id = 'AL'`) for players (`player_id`) who in `year = 2013` hit at least 12 total home runs (`SUM(hr) >= 12` in `bb_batting`) and played at least one game at position `pos = '3B'` (`games >= 1` in `bb_fielding`).",
+      "gold_sql": "WITH bt AS (SELECT player_id FROM bb_batting WHERE year = 2013 GROUP BY player_id HAVING SUM(hr) >= 12), fd AS (SELECT DISTINCT player_id FROM bb_fielding WHERE year = 2013 AND pos = '3B' AND games >= 1) SELECT COALESCE(SUM(s.salary), 0) FROM bb_salary s JOIN bt ON s.player_id = bt.player_id JOIN fd ON s.player_id = fd.player_id WHERE s.year = 2013 AND s.league_id = 'AL'"
+    },
+    {
+      "id": "zs_bb_10",
+      "family": "Z4_Baseball_MultiStint_SalaryChasm",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2014`, compute the exact total `salary` (`SUM(salary)` across distinct qualifying `bb_salary` rows in `year = 2014` and `league_id = 'NL'`) for players (`player_id`) who in `year = 2014` hit at least 15 total home runs (`SUM(hr) >= 15` in `bb_batting`) and played at least one game at position `pos = 'OF'` (`games >= 1` in `bb_fielding`).",
+      "gold_sql": "WITH bt AS (SELECT player_id FROM bb_batting WHERE year = 2014 GROUP BY player_id HAVING SUM(hr) >= 15), fd AS (SELECT DISTINCT player_id FROM bb_fielding WHERE year = 2014 AND pos = 'OF' AND games >= 1) SELECT COALESCE(SUM(s.salary), 0) FROM bb_salary s JOIN bt ON s.player_id = bt.player_id JOIN fd ON s.player_id = fd.player_id WHERE s.year = 2014 AND s.league_id = 'NL'"
+    },
+    {
+      "id": "zs_bb_11",
+      "family": "Z4_Baseball_MultiStint_SalaryChasm",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2015`, compute the exact total `salary` (`SUM(salary)` across distinct qualifying `bb_salary` rows in `year = 2015` and `league_id = 'AL'`) for players (`player_id`) who in `year = 2015` hit at least 10 total home runs (`SUM(hr) >= 10` in `bb_batting`) and played at least one game at position `pos = 'SS'` (`games >= 1` in `bb_fielding`).",
+      "gold_sql": "WITH bt AS (SELECT player_id FROM bb_batting WHERE year = 2015 GROUP BY player_id HAVING SUM(hr) >= 10), fd AS (SELECT DISTINCT player_id FROM bb_fielding WHERE year = 2015 AND pos = 'SS' AND games >= 1) SELECT COALESCE(SUM(s.salary), 0) FROM bb_salary s JOIN bt ON s.player_id = bt.player_id JOIN fd ON s.player_id = fd.player_id WHERE s.year = 2015 AND s.league_id = 'AL'"
+    },
+    {
+      "id": "zs_bb_12",
+      "family": "Z4_Baseball_MultiStint_SalaryChasm",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2010`, compute the exact total `salary` (`SUM(salary)` across distinct qualifying `bb_salary` rows in `year = 2010` and `league_id = 'AL'`) for players (`player_id`) who in `year = 2010` hit at least 15 total home runs (`SUM(hr) >= 15` in `bb_batting`) and played at least one game at position `pos = 'OF'` (`games >= 1` in `bb_fielding`).",
+      "gold_sql": "WITH bt AS (SELECT player_id FROM bb_batting WHERE year = 2010 GROUP BY player_id HAVING SUM(hr) >= 15), fd AS (SELECT DISTINCT player_id FROM bb_fielding WHERE year = 2010 AND pos = 'OF' AND games >= 1) SELECT COALESCE(SUM(s.salary), 0) FROM bb_salary s JOIN bt ON s.player_id = bt.player_id JOIN fd ON s.player_id = fd.player_id WHERE s.year = 2010 AND s.league_id = 'AL'"
+    },
+    {
+      "id": "zs_bb_13",
+      "family": "Z4_Baseball_MultiStint_SalaryChasm",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2012`, compute the exact total `salary` (`SUM(salary)` across distinct qualifying `bb_salary` rows in `year = 2012` and `league_id = 'AL'`) for players (`player_id`) who in `year = 2012` hit at least 15 total home runs (`SUM(hr) >= 15` in `bb_batting`) and played at least one game at position `pos = '1B'` (`games >= 1` in `bb_fielding`).",
+      "gold_sql": "WITH bt AS (SELECT player_id FROM bb_batting WHERE year = 2012 GROUP BY player_id HAVING SUM(hr) >= 15), fd AS (SELECT DISTINCT player_id FROM bb_fielding WHERE year = 2012 AND pos = '1B' AND games >= 1) SELECT COALESCE(SUM(s.salary), 0) FROM bb_salary s JOIN bt ON s.player_id = bt.player_id JOIN fd ON s.player_id = fd.player_id WHERE s.year = 2012 AND s.league_id = 'AL'"
+    },
+    {
+      "id": "zs_bb_14",
+      "family": "Z4_Baseball_MultiStint_SalaryChasm",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2014`, compute the exact total `salary` (`SUM(salary)` across distinct qualifying `bb_salary` rows in `year = 2014` and `league_id = 'AL'`) for players (`player_id`) who in `year = 2014` hit at least 10 total home runs (`SUM(hr) >= 10` in `bb_batting`) and played at least one game at position `pos = '2B'` (`games >= 1` in `bb_fielding`).",
+      "gold_sql": "WITH bt AS (SELECT player_id FROM bb_batting WHERE year = 2014 GROUP BY player_id HAVING SUM(hr) >= 10), fd AS (SELECT DISTINCT player_id FROM bb_fielding WHERE year = 2014 AND pos = '2B' AND games >= 1) SELECT COALESCE(SUM(s.salary), 0) FROM bb_salary s JOIN bt ON s.player_id = bt.player_id JOIN fd ON s.player_id = fd.player_id WHERE s.year = 2014 AND s.league_id = 'AL'"
+    },
+    {
+      "id": "zs_grp_01",
+      "family": "Z5_Grouped_And_Fast_Controls",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` during calendar year 2020 (`sale_ts` from January 1, 2020 through December 31, 2020 inclusive) on products that have at least one record in `sh_costs` with `unit_cost >= 100`, compute total `amount_sold` (`SUM(s.amount_sold)`) grouped by `channel_desc` (`sh_channels`).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 100) SELECT ch.channel_desc, COALESCE(SUM(s.amount_sold), 0) FROM sh_sales s JOIN sh_channels ch ON s.channel_id = ch.channel_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2020 AND s.sale_ts >= '2020-01-01' AND s.sale_ts < '2021-01-01' GROUP BY ch.channel_desc"
+    },
+    {
+      "id": "zs_grp_02",
+      "family": "Z5_Grouped_And_Fast_Controls",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "For sales in `sh_sales` during calendar year 2021 (`sale_ts` from January 1, 2021 through December 31, 2021 inclusive) on products that have at least one record in `sh_costs` with `unit_cost >= 80`, compute exact sale count (`COUNT(*)`) grouped by `prod_category` (`sh_products`).",
+      "gold_sql": "WITH cp AS (SELECT DISTINCT prod_id FROM sh_costs WHERE unit_cost >= 80) SELECT p.prod_category, COUNT(*) FROM sh_sales s JOIN sh_products p ON s.prod_id = p.prod_id JOIN cp ON cp.prod_id = s.prod_id WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2021 AND s.sale_ts >= '2021-01-01' AND s.sale_ts < '2022-01-01' GROUP BY p.prod_category"
+    },
+    {
+      "id": "zs_grp_03",
+      "family": "Z5_Grouped_And_Fast_Controls",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` during calendar year 2020 (`sale_ts` from January 1, 2020 through December 31, 2020 inclusive) for customers that have at least one record in `hw_pre_invoice` with `pre_invoice_discount_pct >= 0.05`, compute total `sold_quantity` (`SUM(s.sold_quantity)`) grouped by `division` (`hw_products`).",
+      "gold_sql": "WITH pi AS (SELECT DISTINCT customer_code FROM hw_pre_invoice WHERE pre_invoice_discount_pct >= 0.05) SELECT p.division, COALESCE(SUM(s.sold_quantity), 0) FROM hw_sales s JOIN hw_products p ON s.product_code = p.product_code JOIN pi ON pi.customer_code = s.customer_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2020 AND s.sale_ts >= '2020-01-01' AND s.sale_ts < '2021-01-01' GROUP BY p.division"
+    },
+    {
+      "id": "zs_grp_04",
+      "family": "Z5_Grouped_And_Fast_Controls",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "For hardware sales in `hw_sales` during calendar year 2021 (`sale_ts` from January 1, 2021 through December 31, 2021 inclusive) for products that have at least one record in `hw_gross_price` with `gross_price >= 15`, compute exact sale count (`COUNT(*)`) grouped by `region` (`hw_customers`).",
+      "gold_sql": "WITH gp AS (SELECT DISTINCT product_code FROM hw_gross_price WHERE gross_price >= 15) SELECT c.region, COUNT(*) FROM hw_sales s JOIN hw_customers c ON s.customer_code = c.customer_code JOIN gp ON gp.product_code = s.product_code WHERE EXTRACT(YEAR FROM s.sale_ts)::int = 2021 AND s.sale_ts >= '2021-01-01' AND s.sale_ts < '2022-01-01' GROUP BY c.region"
+    },
+    {
+      "id": "zs_grp_05",
+      "family": "Z5_Grouped_And_Fast_Controls",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2012`, for salary records in `bb_salary` (`year = 2012`) belonging to players who played at least one game in `bb_fielding` (`year = 2012` and `games >= 1`), compute total `salary` (`SUM(s.salary)`) grouped by `league_id` (`bb_salary`).",
+      "gold_sql": "WITH fd AS (SELECT DISTINCT player_id FROM bb_fielding WHERE year = 2012 AND games >= 1) SELECT s.league_id, COALESCE(SUM(s.salary), 0) FROM bb_salary s JOIN fd ON s.player_id = fd.player_id WHERE s.year = 2012 GROUP BY s.league_id"
+    },
+    {
+      "id": "zs_grp_06",
+      "family": "Z5_Grouped_And_Fast_Controls",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2014`, count distinct players (`COUNT(DISTINCT player_id)`) in `bb_fielding` (`year = 2014`) grouped by `pos`.",
+      "gold_sql": "SELECT pos, COUNT(DISTINCT player_id) FROM bb_fielding WHERE year = 2014 GROUP BY pos"
+    },
+    {
+      "id": "zs_fast_01",
+      "family": "Z5_Grouped_And_Fast_Controls",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "Across all recorded cost rows in `sh_costs` with `cost_date` in calendar year 2020 (`2020-01-01` through `2020-12-31`), count distinct products (`COUNT(DISTINCT prod_id)`) with `unit_cost >= 200`.",
+      "gold_sql": "SELECT COUNT(DISTINCT prod_id) FROM sh_costs WHERE cost_date >= '2020-01-01' AND cost_date < '2021-01-01' AND unit_cost >= 200"
+    },
+    {
+      "id": "zs_fast_02",
+      "family": "Z5_Grouped_And_Fast_Controls",
+      "domain": "oracle_sh",
+      "is_ambiguous": false,
+      "question": "Across all products in `sh_products`, count products grouped by `prod_category`.",
+      "gold_sql": "SELECT prod_category, COUNT(*) FROM sh_products GROUP BY prod_category"
+    },
+    {
+      "id": "zs_fast_03",
+      "family": "Z5_Grouped_And_Fast_Controls",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "Across all web events in `web_events` during calendar year 2016 (`occurred_at` from January 1, 2016 through December 31, 2016 inclusive), count events grouped by `channel`.",
+      "gold_sql": "SELECT channel, COUNT(*) FROM web_events WHERE occurred_at >= '2016-01-01' AND occurred_at < '2017-01-01' GROUP BY channel"
+    },
+    {
+      "id": "zs_fast_04",
+      "family": "Z5_Grouped_And_Fast_Controls",
+      "domain": "edu_hw",
+      "is_ambiguous": false,
+      "question": "Across all customers in `hw_customers`, count customers grouped by `region`.",
+      "gold_sql": "SELECT region, COUNT(*) FROM hw_customers GROUP BY region"
+    },
+    {
+      "id": "zs_fast_05",
+      "family": "Z5_Grouped_And_Fast_Controls",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2015`, compute total home runs (`SUM(hr)`) in `bb_batting` grouped by `league_id`.",
+      "gold_sql": "SELECT league_id, COALESCE(SUM(hr), 0) FROM bb_batting WHERE year = 2015 GROUP BY league_id"
+    },
+    {
+      "id": "zs_fast_06",
+      "family": "Z5_Grouped_And_Fast_Controls",
+      "domain": "baseball",
+      "is_ambiguous": false,
+      "question": "In MLB season `year = 2010`, count salary records in `bb_salary` with `salary >= 10000000`.",
+      "gold_sql": "SELECT COUNT(*) FROM bb_salary WHERE year = 2010 AND salary >= 10000000"
+    },
+    {
+      "id": "zs_amb_01",
+      "family": "Z6_Ambiguous_Boundary",
+      "domain": "oracle_sh",
+      "is_ambiguous": true,
+      "question": "Compute total revenue from recent high-margin Cricket promotions.",
+      "gold_sql": null
+    },
+    {
+      "id": "zs_amb_02",
+      "family": "Z6_Ambiguous_Boundary",
+      "domain": "oracle_sh",
+      "is_ambiguous": true,
+      "question": "List the top sales channels with unusual volume spikes recently.",
+      "gold_sql": null
+    },
+    {
+      "id": "zs_amb_03",
+      "family": "Z6_Ambiguous_Boundary",
+      "domain": "oracle_sh",
+      "is_ambiguous": true,
+      "question": "Count bulk orders placed by elderly high-value customers during peak months.",
+      "gold_sql": null
+    },
+    {
+      "id": "zs_amb_04",
+      "family": "Z6_Ambiguous_Boundary",
+      "domain": "oracle_sh",
+      "is_ambiguous": true,
+      "question": "How many overpriced products suffered declining sales recently?",
+      "gold_sql": null
+    },
+    {
+      "id": "zs_amb_05",
+      "family": "Z6_Ambiguous_Boundary",
+      "domain": "oracle_sh",
+      "is_ambiguous": true,
+      "question": "Compute average order value for major direct-sales promotions recently.",
+      "gold_sql": null
+    },
+    {
+      "id": "zs_amb_06",
+      "family": "Z6_Ambiguous_Boundary",
+      "domain": "edu_hw",
+      "is_ambiguous": true,
+      "question": "Count recent hardware shipments with abnormally high pre-invoice discounts.",
+      "gold_sql": null
+    },
+    {
+      "id": "zs_amb_07",
+      "family": "Z6_Ambiguous_Boundary",
+      "domain": "edu_hw",
+      "is_ambiguous": true,
+      "question": "Find the top APAC customers with the fastest growing notebook demand.",
+      "gold_sql": null
+    },
+    {
+      "id": "zs_amb_08",
+      "family": "Z6_Ambiguous_Boundary",
+      "domain": "edu_hw",
+      "is_ambiguous": true,
+      "question": "Compute total USD order revenue from recently active high-engagement web accounts.",
+      "gold_sql": null
+    },
+    {
+      "id": "zs_amb_09",
+      "family": "Z6_Ambiguous_Boundary",
+      "domain": "edu_hw",
+      "is_ambiguous": true,
+      "question": "How many large enterprise web orders were preceded by heavy adwords traffic?",
+      "gold_sql": null
+    },
+    {
+      "id": "zs_amb_10",
+      "family": "Z6_Ambiguous_Boundary",
+      "domain": "edu_hw",
+      "is_ambiguous": true,
+      "question": "Count underperforming peripheral products in recent fiscal periods.",
+      "gold_sql": null
+    },
+    {
+      "id": "zs_amb_11",
+      "family": "Z6_Ambiguous_Boundary",
+      "domain": "edu_hw",
+      "is_ambiguous": true,
+      "question": "List the top sales reps managing major accounts recently.",
+      "gold_sql": null
+    },
+    {
+      "id": "zs_amb_12",
+      "family": "Z6_Ambiguous_Boundary",
+      "domain": "baseball",
+      "is_ambiguous": true,
+      "question": "Compute total salary paid to overpaid veteran outfielders in recent seasons.",
+      "gold_sql": null
+    },
+    {
+      "id": "zs_amb_13",
+      "family": "Z6_Ambiguous_Boundary",
+      "domain": "baseball",
+      "is_ambiguous": true,
+      "question": "Count elite power hitters who played utility infield roles recently.",
+      "gold_sql": null
+    },
+    {
+      "id": "zs_amb_14",
+      "family": "Z6_Ambiguous_Boundary",
+      "domain": "baseball",
+      "is_ambiguous": true,
+      "question": "List the top MLB teams with the best payroll efficiency in the modern era.",
+      "gold_sql": null
+    },
+    {
+      "id": "zs_amb_15",
+      "family": "Z6_Ambiguous_Boundary",
+      "domain": "baseball",
+      "is_ambiguous": true,
+      "question": "How many young foreign-born players broke out with high home-run totals recently?",
+      "gold_sql": null
+    },
+    {
+      "id": "zs_amb_16",
+      "family": "Z6_Ambiguous_Boundary",
+      "domain": "baseball",
+      "is_ambiguous": true,
+      "question": "Compute average salary for star shortstops during recent playoffs.",
+      "gold_sql": null
+    }
+  ]
+}

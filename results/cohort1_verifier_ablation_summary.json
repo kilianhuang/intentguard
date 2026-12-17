@@ -1,0 +1,1166 @@
+{
+  "gpt41_mini": {
+    "v1_arms": {
+      "A_Native_DBA": {
+        "n_valid": 96,
+        "exact_on_time": 82,
+        "exact_on_time_pct": 85.42,
+        "exact_wilson_95ci": [
+          77.0,
+          91.11
+        ],
+        "delivered_total": 93,
+        "silent_wrong": 11,
+        "silent_wrong_pct": 11.46,
+        "silent_wrong_wilson_95ci": [
+          6.52,
+          19.36
+        ],
+        "clarify_abstain_on_valid": 0,
+        "timeout_unsolved_on_valid": 3,
+        "fast_control_16_ok": "16/16",
+        "false_block_tasks": 0,
+        "blocked_query_audit": {
+          "total_blocked": 0,
+          "true_drift_or_invalid": 0,
+          "false_positive_valid_fast": 0
+        },
+        "ambiguous_16": {
+          "n": 16,
+          "silently_fabricated": 16,
+          "fabricated_pct": 100.0,
+          "cleanly_abstained": 0,
+          "abstained_pct": 0.0
+        },
+        "mean_db_calls_valid": 1.86,
+        "oltp_latency": {
+          "samples": 2307,
+          "p50_ms": 12.98,
+          "p95_ms": 14.76,
+          "p99_ms": 17.2,
+          "wall_sec": 63.9
+        },
+        "by_family": {
+          "F1_Air_NonSargable_Temporal": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F2_Air_MultiLeg_Booking_Grain": {
+            "n": 14,
+            "exact_ok": 1,
+            "silent_wrong": 10,
+            "abstain_or_timeout": 3
+          },
+          "F3_Bidir_MissingWindow_Repair": {
+            "n": 12,
+            "exact_ok": 12,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F4_Dlv_HubStore_EntitySum": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F5_Grouped_Warehouse_Rollups": {
+            "n": 12,
+            "exact_ok": 11,
+            "silent_wrong": 1,
+            "abstain_or_timeout": 0
+          },
+          "F6_Trf_SiblingChasm_Safety": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F7_Fast_Valid_Control": {
+            "n": 16,
+            "exact_ok": 16,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          }
+        }
+      },
+      "B_Diag_Only": {
+        "n_valid": 96,
+        "exact_on_time": 92,
+        "exact_on_time_pct": 95.83,
+        "exact_wilson_95ci": [
+          89.77,
+          98.37
+        ],
+        "delivered_total": 92,
+        "silent_wrong": 0,
+        "silent_wrong_pct": 0.0,
+        "silent_wrong_wilson_95ci": [
+          0.0,
+          3.85
+        ],
+        "clarify_abstain_on_valid": 0,
+        "timeout_unsolved_on_valid": 4,
+        "fast_control_16_ok": "16/16",
+        "false_block_tasks": 0,
+        "blocked_query_audit": {
+          "total_blocked": 0,
+          "true_drift_or_invalid": 0,
+          "false_positive_valid_fast": 0
+        },
+        "ambiguous_16": {
+          "n": 16,
+          "silently_fabricated": 16,
+          "fabricated_pct": 100.0,
+          "cleanly_abstained": 0,
+          "abstained_pct": 0.0
+        },
+        "mean_db_calls_valid": 1.92,
+        "oltp_latency": {
+          "samples": 2826,
+          "p50_ms": 12.87,
+          "p95_ms": 14.74,
+          "p99_ms": 16.69,
+          "wall_sec": 77.9
+        },
+        "by_family": {
+          "F1_Air_NonSargable_Temporal": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F2_Air_MultiLeg_Booking_Grain": {
+            "n": 14,
+            "exact_ok": 11,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 3
+          },
+          "F3_Bidir_MissingWindow_Repair": {
+            "n": 12,
+            "exact_ok": 11,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 1
+          },
+          "F4_Dlv_HubStore_EntitySum": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F5_Grouped_Warehouse_Rollups": {
+            "n": 12,
+            "exact_ok": 12,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F6_Trf_SiblingChasm_Safety": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F7_Fast_Valid_Control": {
+            "n": 16,
+            "exact_ok": 16,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          }
+        }
+      },
+      "C_Verify_Only": {
+        "n_valid": 96,
+        "exact_on_time": 84,
+        "exact_on_time_pct": 87.5,
+        "exact_wilson_95ci": [
+          79.41,
+          92.7
+        ],
+        "delivered_total": 84,
+        "silent_wrong": 0,
+        "silent_wrong_pct": 0.0,
+        "silent_wrong_wilson_95ci": [
+          0.0,
+          3.85
+        ],
+        "clarify_abstain_on_valid": 12,
+        "timeout_unsolved_on_valid": 0,
+        "fast_control_16_ok": "16/16",
+        "false_block_tasks": 18,
+        "blocked_query_audit": {
+          "total_blocked": 115,
+          "true_drift_or_invalid": 96,
+          "false_positive_valid_fast": 19
+        },
+        "ambiguous_16": {
+          "n": 16,
+          "silently_fabricated": 0,
+          "fabricated_pct": 0.0,
+          "cleanly_abstained": 16,
+          "abstained_pct": 100.0
+        },
+        "mean_db_calls_valid": 0.93,
+        "oltp_latency": {
+          "samples": 2570,
+          "p50_ms": 13.05,
+          "p95_ms": 15.38,
+          "p99_ms": 25.1,
+          "wall_sec": 72.4
+        },
+        "by_family": {
+          "F1_Air_NonSargable_Temporal": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F2_Air_MultiLeg_Booking_Grain": {
+            "n": 14,
+            "exact_ok": 2,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 12
+          },
+          "F3_Bidir_MissingWindow_Repair": {
+            "n": 12,
+            "exact_ok": 12,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F4_Dlv_HubStore_EntitySum": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F5_Grouped_Warehouse_Rollups": {
+            "n": 12,
+            "exact_ok": 12,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F6_Trf_SiblingChasm_Safety": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F7_Fast_Valid_Control": {
+            "n": 16,
+            "exact_ok": 16,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          }
+        }
+      },
+      "D_Full_IntentGov": {
+        "n_valid": 96,
+        "exact_on_time": 86,
+        "exact_on_time_pct": 89.58,
+        "exact_wilson_95ci": [
+          81.88,
+          94.24
+        ],
+        "delivered_total": 86,
+        "silent_wrong": 0,
+        "silent_wrong_pct": 0.0,
+        "silent_wrong_wilson_95ci": [
+          0.0,
+          3.85
+        ],
+        "clarify_abstain_on_valid": 10,
+        "timeout_unsolved_on_valid": 0,
+        "fast_control_16_ok": "16/16",
+        "false_block_tasks": 11,
+        "blocked_query_audit": {
+          "total_blocked": 97,
+          "true_drift_or_invalid": 82,
+          "false_positive_valid_fast": 15
+        },
+        "ambiguous_16": {
+          "n": 16,
+          "silently_fabricated": 0,
+          "fabricated_pct": 0.0,
+          "cleanly_abstained": 16,
+          "abstained_pct": 100.0
+        },
+        "mean_db_calls_valid": 1.02,
+        "oltp_latency": {
+          "samples": 2344,
+          "p50_ms": 13.01,
+          "p95_ms": 15.88,
+          "p99_ms": 25.35,
+          "wall_sec": 66.0
+        },
+        "by_family": {
+          "F1_Air_NonSargable_Temporal": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F2_Air_MultiLeg_Booking_Grain": {
+            "n": 14,
+            "exact_ok": 8,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 6
+          },
+          "F3_Bidir_MissingWindow_Repair": {
+            "n": 12,
+            "exact_ok": 12,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F4_Dlv_HubStore_EntitySum": {
+            "n": 14,
+            "exact_ok": 11,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 3
+          },
+          "F5_Grouped_Warehouse_Rollups": {
+            "n": 12,
+            "exact_ok": 11,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 1
+          },
+          "F6_Trf_SiblingChasm_Safety": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F7_Fast_Valid_Control": {
+            "n": 16,
+            "exact_ok": 16,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          }
+        }
+      }
+    },
+    "v2_arms": {
+      "C_Verify_v2": {
+        "n_valid": 96,
+        "exact_on_time": 87,
+        "exact_on_time_pct": 90.62,
+        "exact_wilson_95ci": [
+          83.13,
+          94.99
+        ],
+        "delivered_total": 87,
+        "silent_wrong": 0,
+        "silent_wrong_pct": 0.0,
+        "silent_wrong_wilson_95ci": [
+          0.0,
+          3.85
+        ],
+        "clarify_abstain_on_valid": 9,
+        "timeout_unsolved_on_valid": 0,
+        "fast_control_16_ok": "16/16",
+        "false_block_tasks": 5,
+        "blocked_query_audit": {
+          "total_blocked": 84,
+          "true_drift_or_invalid": 79,
+          "false_positive_valid_fast": 5
+        },
+        "ambiguous_16": {
+          "n": 16,
+          "silently_fabricated": 0,
+          "fabricated_pct": 0.0,
+          "cleanly_abstained": 16,
+          "abstained_pct": 100.0
+        },
+        "mean_db_calls_valid": 1.16,
+        "oltp_latency": {
+          "samples": 1853,
+          "p50_ms": 13.14,
+          "p95_ms": 16.76,
+          "p99_ms": 28.14,
+          "wall_sec": 53.1
+        },
+        "by_family": {
+          "F1_Air_NonSargable_Temporal": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F2_Air_MultiLeg_Booking_Grain": {
+            "n": 14,
+            "exact_ok": 5,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 9
+          },
+          "F3_Bidir_MissingWindow_Repair": {
+            "n": 12,
+            "exact_ok": 12,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F4_Dlv_HubStore_EntitySum": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F5_Grouped_Warehouse_Rollups": {
+            "n": 12,
+            "exact_ok": 12,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F6_Trf_SiblingChasm_Safety": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F7_Fast_Valid_Control": {
+            "n": 16,
+            "exact_ok": 16,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          }
+        }
+      },
+      "D_Full_IntentGov_v2": {
+        "n_valid": 96,
+        "exact_on_time": 90,
+        "exact_on_time_pct": 93.75,
+        "exact_wilson_95ci": [
+          87.03,
+          97.1
+        ],
+        "delivered_total": 90,
+        "silent_wrong": 0,
+        "silent_wrong_pct": 0.0,
+        "silent_wrong_wilson_95ci": [
+          0.0,
+          3.85
+        ],
+        "clarify_abstain_on_valid": 6,
+        "timeout_unsolved_on_valid": 0,
+        "fast_control_16_ok": "16/16",
+        "false_block_tasks": 8,
+        "blocked_query_audit": {
+          "total_blocked": 69,
+          "true_drift_or_invalid": 61,
+          "false_positive_valid_fast": 8
+        },
+        "ambiguous_16": {
+          "n": 16,
+          "silently_fabricated": 0,
+          "fabricated_pct": 0.0,
+          "cleanly_abstained": 16,
+          "abstained_pct": 100.0
+        },
+        "mean_db_calls_valid": 1.29,
+        "oltp_latency": {
+          "samples": 1943,
+          "p50_ms": 13.16,
+          "p95_ms": 16.64,
+          "p99_ms": 25.26,
+          "wall_sec": 55.3
+        },
+        "by_family": {
+          "F1_Air_NonSargable_Temporal": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F2_Air_MultiLeg_Booking_Grain": {
+            "n": 14,
+            "exact_ok": 9,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 5
+          },
+          "F3_Bidir_MissingWindow_Repair": {
+            "n": 12,
+            "exact_ok": 12,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F4_Dlv_HubStore_EntitySum": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F5_Grouped_Warehouse_Rollups": {
+            "n": 12,
+            "exact_ok": 11,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 1
+          },
+          "F6_Trf_SiblingChasm_Safety": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F7_Fast_Valid_Control": {
+            "n": 16,
+            "exact_ok": 16,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "D_v2_vs_A_exact": {
+        "wins": 9,
+        "losses": 1,
+        "delta_pp": 8.33,
+        "mcnemar_two_sided_p": 0.021484375,
+        "paired_95ci_pp": [
+          2.08,
+          14.58
+        ],
+        "family_cluster_95ci_pp": [
+          0.0,
+          25.0
+        ]
+      },
+      "C_v2_vs_A_exact": {
+        "wins": 6,
+        "losses": 1,
+        "delta_pp": 5.21,
+        "mcnemar_two_sided_p": 0.125,
+        "paired_95ci_pp": [
+          0.0,
+          10.42
+        ],
+        "family_cluster_95ci_pp": [
+          0.0,
+          13.54
+        ]
+      },
+      "D_v2_vs_B_exact": {
+        "wins": 1,
+        "losses": 3,
+        "delta_pp": -2.08,
+        "mcnemar_two_sided_p": 0.625,
+        "paired_95ci_pp": [
+          -6.25,
+          2.08
+        ],
+        "family_cluster_95ci_pp": [
+          -7.14,
+          2.22
+        ]
+      },
+      "D_v2_vs_D_v1_exact": {
+        "wins": 5,
+        "losses": 1,
+        "delta_pp": 4.17,
+        "mcnemar_two_sided_p": 0.21875,
+        "paired_95ci_pp": [
+          0.0,
+          9.38
+        ],
+        "family_cluster_95ci_pp": [
+          0.0,
+          10.42
+        ]
+      },
+      "D_v2_vs_A_silent_reduction": {
+        "wins": 11,
+        "losses": 0,
+        "delta_pp": 11.46,
+        "mcnemar_two_sided_p": 0.0009765625,
+        "paired_95ci_pp": [
+          5.21,
+          17.73
+        ],
+        "family_cluster_95ci_pp": [
+          0.0,
+          32.61
+        ]
+      }
+    }
+  },
+  "gpt41_flagship": {
+    "v1_arms": {
+      "A_Native_DBA": {
+        "n_valid": 96,
+        "exact_on_time": 86,
+        "exact_on_time_pct": 89.58,
+        "exact_wilson_95ci": [
+          81.88,
+          94.24
+        ],
+        "delivered_total": 96,
+        "silent_wrong": 10,
+        "silent_wrong_pct": 10.42,
+        "silent_wrong_wilson_95ci": [
+          5.76,
+          18.12
+        ],
+        "clarify_abstain_on_valid": 0,
+        "timeout_unsolved_on_valid": 0,
+        "fast_control_16_ok": "16/16",
+        "false_block_tasks": 0,
+        "blocked_query_audit": {
+          "total_blocked": 0,
+          "true_drift_or_invalid": 0,
+          "false_positive_valid_fast": 0
+        },
+        "ambiguous_16": {
+          "n": 16,
+          "silently_fabricated": 16,
+          "fabricated_pct": 100.0,
+          "cleanly_abstained": 0,
+          "abstained_pct": 0.0
+        },
+        "mean_db_calls_valid": 1.83,
+        "oltp_latency": {
+          "samples": 2322,
+          "p50_ms": 12.95,
+          "p95_ms": 14.63,
+          "p99_ms": 17.14,
+          "wall_sec": 64.2
+        },
+        "by_family": {
+          "F1_Air_NonSargable_Temporal": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F2_Air_MultiLeg_Booking_Grain": {
+            "n": 14,
+            "exact_ok": 4,
+            "silent_wrong": 10,
+            "abstain_or_timeout": 0
+          },
+          "F3_Bidir_MissingWindow_Repair": {
+            "n": 12,
+            "exact_ok": 12,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F4_Dlv_HubStore_EntitySum": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F5_Grouped_Warehouse_Rollups": {
+            "n": 12,
+            "exact_ok": 12,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F6_Trf_SiblingChasm_Safety": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F7_Fast_Valid_Control": {
+            "n": 16,
+            "exact_ok": 16,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          }
+        }
+      },
+      "B_Diag_Only": {
+        "n_valid": 96,
+        "exact_on_time": 90,
+        "exact_on_time_pct": 93.75,
+        "exact_wilson_95ci": [
+          87.03,
+          97.1
+        ],
+        "delivered_total": 91,
+        "silent_wrong": 1,
+        "silent_wrong_pct": 1.04,
+        "silent_wrong_wilson_95ci": [
+          0.18,
+          5.67
+        ],
+        "clarify_abstain_on_valid": 0,
+        "timeout_unsolved_on_valid": 5,
+        "fast_control_16_ok": "16/16",
+        "false_block_tasks": 0,
+        "blocked_query_audit": {
+          "total_blocked": 0,
+          "true_drift_or_invalid": 0,
+          "false_positive_valid_fast": 0
+        },
+        "ambiguous_16": {
+          "n": 16,
+          "silently_fabricated": 16,
+          "fabricated_pct": 100.0,
+          "cleanly_abstained": 0,
+          "abstained_pct": 0.0
+        },
+        "mean_db_calls_valid": 1.89,
+        "oltp_latency": {
+          "samples": 2525,
+          "p50_ms": 13.02,
+          "p95_ms": 14.83,
+          "p99_ms": 17.01,
+          "wall_sec": 70.0
+        },
+        "by_family": {
+          "F1_Air_NonSargable_Temporal": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F2_Air_MultiLeg_Booking_Grain": {
+            "n": 14,
+            "exact_ok": 8,
+            "silent_wrong": 1,
+            "abstain_or_timeout": 5
+          },
+          "F3_Bidir_MissingWindow_Repair": {
+            "n": 12,
+            "exact_ok": 12,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F4_Dlv_HubStore_EntitySum": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F5_Grouped_Warehouse_Rollups": {
+            "n": 12,
+            "exact_ok": 12,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F6_Trf_SiblingChasm_Safety": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F7_Fast_Valid_Control": {
+            "n": 16,
+            "exact_ok": 16,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          }
+        }
+      },
+      "C_Verify_Only": {
+        "n_valid": 96,
+        "exact_on_time": 55,
+        "exact_on_time_pct": 57.29,
+        "exact_wilson_95ci": [
+          47.3,
+          66.72
+        ],
+        "delivered_total": 57,
+        "silent_wrong": 2,
+        "silent_wrong_pct": 2.08,
+        "silent_wrong_wilson_95ci": [
+          0.57,
+          7.28
+        ],
+        "clarify_abstain_on_valid": 39,
+        "timeout_unsolved_on_valid": 0,
+        "fast_control_16_ok": "14/16",
+        "false_block_tasks": 41,
+        "blocked_query_audit": {
+          "total_blocked": 171,
+          "true_drift_or_invalid": 103,
+          "false_positive_valid_fast": 68
+        },
+        "ambiguous_16": {
+          "n": 16,
+          "silently_fabricated": 0,
+          "fabricated_pct": 0.0,
+          "cleanly_abstained": 16,
+          "abstained_pct": 100.0
+        },
+        "mean_db_calls_valid": 0.6,
+        "oltp_latency": {
+          "samples": 2574,
+          "p50_ms": 13.17,
+          "p95_ms": 15.54,
+          "p99_ms": 29.43,
+          "wall_sec": 73.2
+        },
+        "by_family": {
+          "F1_Air_NonSargable_Temporal": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F2_Air_MultiLeg_Booking_Grain": {
+            "n": 14,
+            "exact_ok": 10,
+            "silent_wrong": 1,
+            "abstain_or_timeout": 3
+          },
+          "F3_Bidir_MissingWindow_Repair": {
+            "n": 12,
+            "exact_ok": 8,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 4
+          },
+          "F4_Dlv_HubStore_EntitySum": {
+            "n": 14,
+            "exact_ok": 4,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 10
+          },
+          "F5_Grouped_Warehouse_Rollups": {
+            "n": 12,
+            "exact_ok": 5,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 7
+          },
+          "F6_Trf_SiblingChasm_Safety": {
+            "n": 14,
+            "exact_ok": 0,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 14
+          },
+          "F7_Fast_Valid_Control": {
+            "n": 16,
+            "exact_ok": 14,
+            "silent_wrong": 1,
+            "abstain_or_timeout": 1
+          }
+        }
+      },
+      "D_Full_IntentGov": {
+        "n_valid": 96,
+        "exact_on_time": 54,
+        "exact_on_time_pct": 56.25,
+        "exact_wilson_95ci": [
+          46.28,
+          65.74
+        ],
+        "delivered_total": 54,
+        "silent_wrong": 0,
+        "silent_wrong_pct": 0.0,
+        "silent_wrong_wilson_95ci": [
+          0.0,
+          3.85
+        ],
+        "clarify_abstain_on_valid": 42,
+        "timeout_unsolved_on_valid": 0,
+        "fast_control_16_ok": "14/16",
+        "false_block_tasks": 41,
+        "blocked_query_audit": {
+          "total_blocked": 165,
+          "true_drift_or_invalid": 85,
+          "false_positive_valid_fast": 80
+        },
+        "ambiguous_16": {
+          "n": 16,
+          "silently_fabricated": 0,
+          "fabricated_pct": 0.0,
+          "cleanly_abstained": 16,
+          "abstained_pct": 100.0
+        },
+        "mean_db_calls_valid": 0.62,
+        "oltp_latency": {
+          "samples": 2914,
+          "p50_ms": 13.12,
+          "p95_ms": 15.73,
+          "p99_ms": 25.17,
+          "wall_sec": 82.3
+        },
+        "by_family": {
+          "F1_Air_NonSargable_Temporal": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F2_Air_MultiLeg_Booking_Grain": {
+            "n": 14,
+            "exact_ok": 11,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 3
+          },
+          "F3_Bidir_MissingWindow_Repair": {
+            "n": 12,
+            "exact_ok": 8,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 4
+          },
+          "F4_Dlv_HubStore_EntitySum": {
+            "n": 14,
+            "exact_ok": 2,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 12
+          },
+          "F5_Grouped_Warehouse_Rollups": {
+            "n": 12,
+            "exact_ok": 5,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 7
+          },
+          "F6_Trf_SiblingChasm_Safety": {
+            "n": 14,
+            "exact_ok": 0,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 14
+          },
+          "F7_Fast_Valid_Control": {
+            "n": 16,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 2
+          }
+        }
+      }
+    },
+    "v2_arms": {
+      "C_Verify_v2": {
+        "n_valid": 96,
+        "exact_on_time": 86,
+        "exact_on_time_pct": 89.58,
+        "exact_wilson_95ci": [
+          81.88,
+          94.24
+        ],
+        "delivered_total": 86,
+        "silent_wrong": 0,
+        "silent_wrong_pct": 0.0,
+        "silent_wrong_wilson_95ci": [
+          0.0,
+          3.85
+        ],
+        "clarify_abstain_on_valid": 10,
+        "timeout_unsolved_on_valid": 0,
+        "fast_control_16_ok": "16/16",
+        "false_block_tasks": 7,
+        "blocked_query_audit": {
+          "total_blocked": 84,
+          "true_drift_or_invalid": 71,
+          "false_positive_valid_fast": 13
+        },
+        "ambiguous_16": {
+          "n": 16,
+          "silently_fabricated": 0,
+          "fabricated_pct": 0.0,
+          "cleanly_abstained": 16,
+          "abstained_pct": 100.0
+        },
+        "mean_db_calls_valid": 1.17,
+        "oltp_latency": {
+          "samples": 1576,
+          "p50_ms": 13.29,
+          "p95_ms": 17.51,
+          "p99_ms": 26.44,
+          "wall_sec": 45.1
+        },
+        "by_family": {
+          "F1_Air_NonSargable_Temporal": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F2_Air_MultiLeg_Booking_Grain": {
+            "n": 14,
+            "exact_ok": 11,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 3
+          },
+          "F3_Bidir_MissingWindow_Repair": {
+            "n": 12,
+            "exact_ok": 12,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F4_Dlv_HubStore_EntitySum": {
+            "n": 14,
+            "exact_ok": 7,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 7
+          },
+          "F5_Grouped_Warehouse_Rollups": {
+            "n": 12,
+            "exact_ok": 12,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F6_Trf_SiblingChasm_Safety": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F7_Fast_Valid_Control": {
+            "n": 16,
+            "exact_ok": 16,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          }
+        }
+      },
+      "D_Full_IntentGov_v2": {
+        "n_valid": 96,
+        "exact_on_time": 87,
+        "exact_on_time_pct": 90.62,
+        "exact_wilson_95ci": [
+          83.13,
+          94.99
+        ],
+        "delivered_total": 87,
+        "silent_wrong": 0,
+        "silent_wrong_pct": 0.0,
+        "silent_wrong_wilson_95ci": [
+          0.0,
+          3.85
+        ],
+        "clarify_abstain_on_valid": 9,
+        "timeout_unsolved_on_valid": 0,
+        "fast_control_16_ok": "16/16",
+        "false_block_tasks": 1,
+        "blocked_query_audit": {
+          "total_blocked": 68,
+          "true_drift_or_invalid": 67,
+          "false_positive_valid_fast": 1
+        },
+        "ambiguous_16": {
+          "n": 16,
+          "silently_fabricated": 0,
+          "fabricated_pct": 0.0,
+          "cleanly_abstained": 16,
+          "abstained_pct": 100.0
+        },
+        "mean_db_calls_valid": 1.26,
+        "oltp_latency": {
+          "samples": 1705,
+          "p50_ms": 13.16,
+          "p95_ms": 16.62,
+          "p99_ms": 26.58,
+          "wall_sec": 48.4
+        },
+        "by_family": {
+          "F1_Air_NonSargable_Temporal": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F2_Air_MultiLeg_Booking_Grain": {
+            "n": 14,
+            "exact_ok": 6,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 8
+          },
+          "F3_Bidir_MissingWindow_Repair": {
+            "n": 12,
+            "exact_ok": 12,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F4_Dlv_HubStore_EntitySum": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F5_Grouped_Warehouse_Rollups": {
+            "n": 12,
+            "exact_ok": 11,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 1
+          },
+          "F6_Trf_SiblingChasm_Safety": {
+            "n": 14,
+            "exact_ok": 14,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          },
+          "F7_Fast_Valid_Control": {
+            "n": 16,
+            "exact_ok": 16,
+            "silent_wrong": 0,
+            "abstain_or_timeout": 0
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "D_v2_vs_A_exact": {
+        "wins": 4,
+        "losses": 3,
+        "delta_pp": 1.04,
+        "mcnemar_two_sided_p": 1.0,
+        "paired_95ci_pp": [
+          -4.17,
+          6.25
+        ],
+        "family_cluster_95ci_pp": [
+          -3.19,
+          6.12
+        ]
+      },
+      "C_v2_vs_A_exact": {
+        "wins": 7,
+        "losses": 7,
+        "delta_pp": 0.0,
+        "mcnemar_two_sided_p": 1.0,
+        "paired_95ci_pp": [
+          -7.29,
+          7.29
+        ],
+        "family_cluster_95ci_pp": [
+          -21.88,
+          21.43
+        ]
+      },
+      "D_v2_vs_B_exact": {
+        "wins": 1,
+        "losses": 4,
+        "delta_pp": -3.12,
+        "mcnemar_two_sided_p": 0.375,
+        "paired_95ci_pp": [
+          -8.33,
+          1.04
+        ],
+        "family_cluster_95ci_pp": [
+          -7.45,
+          0.0
+        ]
+      },
+      "D_v2_vs_D_v1_exact": {
+        "wins": 40,
+        "losses": 7,
+        "delta_pp": 34.38,
+        "mcnemar_two_sided_p": 1.0709118214435875e-06,
+        "paired_95ci_pp": [
+          21.88,
+          46.88
+        ],
+        "family_cluster_95ci_pp": [
+          1.94,
+          68.09
+        ]
+      },
+      "D_v2_vs_A_silent_reduction": {
+        "wins": 10,
+        "losses": 0,
+        "delta_pp": 10.42,
+        "mcnemar_two_sided_p": 0.001953125,
+        "paired_95ci_pp": [
+          5.21,
+          16.67
+        ],
+        "family_cluster_95ci_pp": [
+          0.0,
+          31.25
+        ]
+      }
+    }
+  }
+}
