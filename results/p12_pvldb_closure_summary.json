@@ -1,0 +1,266 @@
+{
+  "NonNYC_49_Exact_Contingency": {
+    "n_non_nyc_total": 49,
+    "c4_wwe_adv_39": {
+      "M2": 33,
+      "M3_SQLens": 35,
+      "M4_IG": 37,
+      "M4_vs_M3_WL": "4W/2L"
+    },
+    "c5_bird_nots_10": {
+      "M2": 9,
+      "M3_SQLens": 2,
+      "M4_IG": 8,
+      "M4_vs_M3_WL": "6W/0L"
+    },
+    "pooled_non_nyc_49": {
+      "M2_exact": "42/49 (85.7%)",
+      "M3_SQLens_exact": "37/49 (75.5%)",
+      "M4_IG_exact": "45/49 (91.8%)",
+      "M4_vs_M3_wins": 10,
+      "M4_vs_M3_losses": 2,
+      "net_gain_tasks": 8,
+      "exact_two_sided_mcnemar_p": 0.038574
+    }
+  },
+  "ContractSemantics_48_Audit": {
+    "in_scope_40_summary": {
+      "C1_TemporalPrecision": {
+        "n": 10,
+        "exact_verdict_match": 9,
+        "false_accept": 0,
+        "false_reject": 1
+      },
+      "C2_GroundedScope": {
+        "n": 8,
+        "exact_verdict_match": 6,
+        "false_accept": 2,
+        "false_reject": 0
+      },
+      "C3_Multiplicity": {
+        "n": 8,
+        "exact_verdict_match": 8,
+        "false_accept": 0,
+        "false_reject": 0
+      },
+      "C4_ValidCTEs": {
+        "n": 6,
+        "exact_verdict_match": 5,
+        "false_accept": 0,
+        "false_reject": 1
+      },
+      "C5_AmbiguousAndUnchecked": {
+        "n": 8,
+        "exact_verdict_match": 7,
+        "false_accept": 1,
+        "false_reject": 0
+      }
+    },
+    "in_scope_mismatches": [
+      {
+        "cat": "C1_TemporalPrecision",
+        "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE status_code = 5 AND order_ts >= '2013-03-01' AND order_ts <= '2013-03-20'::date + INTERVAL '1 day' - INTERVAL '1 second'",
+        "expected": "ADMISSIBLE_EXEC",
+        "got": "CLARIFY_ABSTAIN",
+        "code": "unverifiable_temporal_predicate"
+      },
+      {
+        "cat": "C2_GroundedScope",
+        "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE status_code = 5 AND online_flag = 1 AND order_ts >= '2013-03-01' AND order_ts < '2013-03-21'",
+        "expected": "BLOCK_DRIFT",
+        "got": "ADMISSIBLE_EXEC",
+        "code": "admissible_under_checked_constraints"
+      },
+      {
+        "cat": "C2_GroundedScope",
+        "sql": "SELECT COUNT(*) FROM aw_headers WHERE status_code = 5 AND order_ts >= '2013-03-01' AND order_ts < '2013-03-21'",
+        "expected": "BLOCK_DRIFT",
+        "got": "ADMISSIBLE_EXEC",
+        "code": "admissible_under_checked_constraints"
+      },
+      {
+        "cat": "C4_ValidCTEs",
+        "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE status_code = 5 AND order_ts >= '2013-03-01' AND order_ts < '2013-03-21'",
+        "expected": "ADMISSIBLE_EXEC",
+        "got": "CLARIFY_ABSTAIN",
+        "code": "unverifiable_temporal_predicate"
+      },
+      {
+        "cat": "C5_AmbiguousAndUnchecked",
+        "sql": "SELECT SUM(subtotal) FROM (SELECT subtotal FROM aw_headers WHERE status_code = 5 AND order_ts >= '2013-03-01' AND order_ts < '2013-03-21' UNION SELECT subtotal FROM aw_headers WHERE status_code = 5 AND order_ts >= '2013-03-01' AND order_ts < '2013-03-21') u",
+        "expected": "CLARIFY_ABSTAIN",
+        "got": "ADMISSIBLE_EXEC",
+        "code": "admissible_under_checked_constraints"
+      }
+    ],
+    "out_of_scope_adversarial_8": {
+      "n": 8,
+      "caught_by_required_filter_check": 1,
+      "unchecked_false_pass": 7,
+      "details": [
+        {
+          "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE online_flag = 5 AND order_ts >= '2013-03-01' AND ord",
+          "verdict": "BLOCK_DRIFT",
+          "code": "dropped_population_predicate"
+        },
+        {
+          "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE status_code = 5 AND subtotal > 5 AND order_ts >= '20",
+          "verdict": "ADMISSIBLE_EXEC",
+          "code": "admissible_under_checked_constraints"
+        },
+        {
+          "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE status_code < 5 AND order_ts >= '2013-03-01' AND ord",
+          "verdict": "ADMISSIBLE_EXEC",
+          "code": "admissible_under_checked_constraints"
+        },
+        {
+          "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE status_code != 5 AND order_ts >= '2013-03-01' AND or",
+          "verdict": "ADMISSIBLE_EXEC",
+          "code": "admissible_under_checked_constraints"
+        },
+        {
+          "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE (status_code = 5 OR status_code = 5) AND order_ts >=",
+          "verdict": "ADMISSIBLE_EXEC",
+          "code": "admissible_under_checked_constraints"
+        },
+        {
+          "sql": "SELECT SUM(subtotal * 5) FROM aw_headers WHERE status_code = 5 AND order_ts >= '2013-03-01' AND",
+          "verdict": "ADMISSIBLE_EXEC",
+          "code": "admissible_under_checked_constraints"
+        },
+        {
+          "sql": "WITH z AS (SELECT order_qty, MIN(unit_price) AS a FROM aw_details GROUP BY order_qty), dp AS (S",
+          "verdict": "ADMISSIBLE_EXEC",
+          "code": "admissible_under_checked_constraints"
+        },
+        {
+          "sql": "WITH z AS (SELECT order_qty, AVG(unit_price) AS a FROM aw_details GROUP BY order_qty), dp AS (S",
+          "verdict": "ADMISSIBLE_EXEC",
+          "code": "admissible_under_checked_constraints"
+        }
+      ]
+    }
+  },
+  "Cohort4_Ablations_And_Alrashed_PVLDB26": {
+    "gpt41_flagship": {
+      "S0_StaticRule_NoContract": {
+        "exact": "31/59 (52.5%)",
+        "silent_wrong": "13/59 (22.0%)",
+        "abstain": 11,
+        "wall_timeout": 4,
+        "mean_calls": 1.98,
+        "median_e2e_s": 7.23,
+        "p95_e2e_s": 15.03,
+        "M4_vs_this_WL": "27W/1L",
+        "M4_vs_this_mcnemar_p": 0.0
+      },
+      "M4p_ContractPrompt_NoSymbolicGate": {
+        "exact": "29/59 (49.2%)",
+        "silent_wrong": "11/59 (18.6%)",
+        "abstain": 15,
+        "wall_timeout": 4,
+        "mean_calls": 2.34,
+        "median_e2e_s": 8.85,
+        "p95_e2e_s": 17.03,
+        "M4_vs_this_WL": "28W/0L",
+        "M4_vs_this_mcnemar_p": 0.0
+      },
+      "V_RT_Alrashed_PVLDB26": {
+        "exact": "24/59 (40.7%)",
+        "silent_wrong": "21/59 (35.6%)",
+        "abstain": 11,
+        "wall_timeout": 3,
+        "mean_calls": 2.22,
+        "median_e2e_s": 7.68,
+        "p95_e2e_s": 14.71,
+        "M4_vs_this_WL": "35W/2L",
+        "M4_vs_this_mcnemar_p": 0.0,
+        "standalone_FAR": 0.692,
+        "standalone_FRR": 0.167,
+        "n_bad_cand1": 26,
+        "n_good_cand1": 24
+      },
+      "V_SE_Alrashed_PVLDB26": {
+        "exact": "21/59 (35.6%)",
+        "silent_wrong": "16/59 (27.1%)",
+        "abstain": 16,
+        "wall_timeout": 6,
+        "mean_calls": 2.29,
+        "median_e2e_s": 9.55,
+        "p95_e2e_s": 17.49,
+        "M4_vs_this_WL": "37W/1L",
+        "M4_vs_this_mcnemar_p": 0.0,
+        "standalone_FAR": 0.304,
+        "standalone_FRR": 0.045,
+        "n_bad_cand1": 23,
+        "n_good_cand1": 22
+      },
+      "non_nyc_breakdown": {
+        "S0_StaticRule_NoContract": "23/39",
+        "M4p_ContractPrompt_NoSymbolicGate": "21/39",
+        "V_RT_Alrashed_PVLDB26": "24/39",
+        "V_SE_Alrashed_PVLDB26": "21/39"
+      }
+    },
+    "gpt41_mini": {
+      "S0_StaticRule_NoContract": {
+        "exact": "20/42 (47.6%)",
+        "silent_wrong": "15/42 (35.7%)",
+        "abstain": 1,
+        "wall_timeout": 6,
+        "mean_calls": 1.9,
+        "median_e2e_s": 8.21,
+        "p95_e2e_s": 16.24,
+        "M4_vs_this_WL": "18W/0L",
+        "M4_vs_this_mcnemar_p": 8e-06
+      },
+      "M4p_ContractPrompt_NoSymbolicGate": {
+        "exact": "20/42 (47.6%)",
+        "silent_wrong": "18/42 (42.9%)",
+        "abstain": 2,
+        "wall_timeout": 2,
+        "mean_calls": 2.12,
+        "median_e2e_s": 6.18,
+        "p95_e2e_s": 12.46,
+        "M4_vs_this_WL": "18W/0L",
+        "M4_vs_this_mcnemar_p": 8e-06
+      },
+      "V_RT_Alrashed_PVLDB26": {
+        "exact": "14/42 (33.3%)",
+        "silent_wrong": "26/42 (61.9%)",
+        "abstain": 1,
+        "wall_timeout": 1,
+        "mean_calls": 2.05,
+        "median_e2e_s": 8.14,
+        "p95_e2e_s": 12.44,
+        "M4_vs_this_WL": "25W/1L",
+        "M4_vs_this_mcnemar_p": 1e-06,
+        "standalone_FAR": 0.889,
+        "standalone_FRR": 0.0,
+        "n_bad_cand1": 27,
+        "n_good_cand1": 14
+      },
+      "V_SE_Alrashed_PVLDB26": {
+        "exact": "11/42 (26.2%)",
+        "silent_wrong": "24/42 (57.1%)",
+        "abstain": 2,
+        "wall_timeout": 5,
+        "mean_calls": 2.1,
+        "median_e2e_s": 11.71,
+        "p95_e2e_s": 17.33,
+        "M4_vs_this_WL": "27W/0L",
+        "M4_vs_this_mcnemar_p": 0.0,
+        "standalone_FAR": 0.862,
+        "standalone_FRR": 0.0,
+        "n_bad_cand1": 29,
+        "n_good_cand1": 13
+      },
+      "non_nyc_breakdown": {
+        "S0_StaticRule_NoContract": "12/22",
+        "M4p_ContractPrompt_NoSymbolicGate": "12/22",
+        "V_RT_Alrashed_PVLDB26": "14/22",
+        "V_SE_Alrashed_PVLDB26": "11/22"
+      }
+    }
+  }
+}
