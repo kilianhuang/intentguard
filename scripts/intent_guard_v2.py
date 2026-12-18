@@ -1,4 +1,4 @@
-#!python3
+#!/usr/bin/env python3
 """IntentGuard v2: Question-Grounded & Type-Aware Runtime SQL Scope Verifier.
 
 Upgrades `IntentGuard v1` (Closed-World Allowlist) with three domain-general compiler invariants:
@@ -19,15 +19,16 @@ from __future__ import annotations
 import dataclasses
 from dataclasses import dataclass
 import datetime as dt
-import glob
 import json
+from pathlib import Path
 import re
 import sys
 from typing import Any
 
-for _sp in glob.glob("./.venv_eval/lib/python*/site-packages"):
-    if _sp not in sys.path:
-        sys.path.append(_sp)
+for _anc in Path(__file__).resolve().parents:
+    for _sp in _anc.glob(".venv_eval/lib/python*/site-packages"):
+        if str(_sp) not in sys.path:
+            sys.path.append(str(_sp))
 
 import sqlglot
 from sqlglot import exp

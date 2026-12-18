@@ -1,4 +1,4 @@
-#!python3
+#!/usr/bin/env python3
 """IntentGuard v4: Constraint-Admissible Runtime Scope & Multiplicity Verifier.
 
 Extends `IntentGuard v3` with:
@@ -12,13 +12,14 @@ Extends `IntentGuard v3` with:
 """
 from __future__ import annotations
 
-import glob
+from pathlib import Path
 import re
 import sys
 
-for _sp in glob.glob("./.venv_eval/lib/python*/site-packages"):
-    if _sp not in sys.path:
-        sys.path.append(_sp)
+for _anc in Path(__file__).resolve().parents:
+    for _sp in _anc.glob(".venv_eval/lib/python*/site-packages"):
+        if str(_sp) not in sys.path:
+            sys.path.append(str(_sp))
 
 import sqlglot
 from sqlglot import exp
