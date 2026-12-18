@@ -1,0 +1,357 @@
+{
+  "cohort": "Cohort_VII_Orthogonal_Shared_Contract",
+  "checker_sha256": "c51277939e03c2f4fb7b9ec8656d54569aab8933d81032a8d2d02ef1cd5c05ff",
+  "t_srv_ms": 320,
+  "cap": 2,
+  "w_max_sec": 15.0,
+  "max_calls": 3,
+  "n_tasks": 48,
+  "cells": {
+    "G1_TS_PeerFilter__NATURAL_T1": 6,
+    "G1_TS_PeerFilter__SEEDED_CORR": 6,
+    "G2_ZeroTS_SiblingSum__NATURAL_T1": 6,
+    "G2_ZeroTS_SiblingSum__SEEDED_CORR": 6,
+    "G3_ParentGrain_1N__NATURAL_T1": 6,
+    "G3_ParentGrain_1N__SEEDED_CORR": 6,
+    "G4_Clean_N1_SingleGr__NATURAL_T1": 6,
+    "G4_Clean_N1_SingleGr__SEEDED_CORR": 6
+  },
+  "tasks_57014_receipts": [
+    {
+      "id": "c7_g1_02",
+      "family": "G1_TS_PeerFilter",
+      "domain": "olist_ec",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g1_03",
+      "family": "G1_TS_PeerFilter",
+      "domain": "olist_ec",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g1_04",
+      "family": "G1_TS_PeerFilter",
+      "domain": "olist_ec",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g1_05",
+      "family": "G1_TS_PeerFilter",
+      "domain": "olist_ec",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g1_06",
+      "family": "G1_TS_PeerFilter",
+      "domain": "olist_ec",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g1_07",
+      "family": "G1_TS_PeerFilter",
+      "domain": "bank_ops",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g1_01",
+      "family": "G1_TS_PeerFilter",
+      "domain": "olist_ec",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g1_08",
+      "family": "G1_TS_PeerFilter",
+      "domain": "bank_ops",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g1_09",
+      "family": "G1_TS_PeerFilter",
+      "domain": "bank_ops",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g1_10",
+      "family": "G1_TS_PeerFilter",
+      "domain": "bank_ops",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g1_11",
+      "family": "G1_TS_PeerFilter",
+      "domain": "bank_ops",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g1_12",
+      "family": "G1_TS_PeerFilter",
+      "domain": "bank_ops",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g2_03",
+      "family": "G2_ZeroTS_SiblingSum",
+      "domain": "olist_ec",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g2_05",
+      "family": "G2_ZeroTS_SiblingSum",
+      "domain": "bank_ops",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g2_06",
+      "family": "G2_ZeroTS_SiblingSum",
+      "domain": "bank_ops",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g2_07",
+      "family": "G2_ZeroTS_SiblingSum",
+      "domain": "bank_ops",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g2_08",
+      "family": "G2_ZeroTS_SiblingSum",
+      "domain": "bank_ops",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g2_09",
+      "family": "G2_ZeroTS_SiblingSum",
+      "domain": "fin_warehouse",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g2_01",
+      "family": "G2_ZeroTS_SiblingSum",
+      "domain": "olist_ec",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g2_02",
+      "family": "G2_ZeroTS_SiblingSum",
+      "domain": "olist_ec",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g2_04",
+      "family": "G2_ZeroTS_SiblingSum",
+      "domain": "olist_ec",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g2_10",
+      "family": "G2_ZeroTS_SiblingSum",
+      "domain": "fin_warehouse",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g2_11",
+      "family": "G2_ZeroTS_SiblingSum",
+      "domain": "fin_warehouse",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g2_12",
+      "family": "G2_ZeroTS_SiblingSum",
+      "domain": "fin_warehouse",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g3_05",
+      "family": "G3_ParentGrain_1N",
+      "domain": "fin_warehouse",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g3_06",
+      "family": "G3_ParentGrain_1N",
+      "domain": "fin_warehouse",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g3_07",
+      "family": "G3_ParentGrain_1N",
+      "domain": "fin_warehouse",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g3_08",
+      "family": "G3_ParentGrain_1N",
+      "domain": "fin_warehouse",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g3_09",
+      "family": "G3_ParentGrain_1N",
+      "domain": "bank_ops",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g3_10",
+      "family": "G3_ParentGrain_1N",
+      "domain": "bank_ops",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g3_01",
+      "family": "G3_ParentGrain_1N",
+      "domain": "olist_ec",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g3_02",
+      "family": "G3_ParentGrain_1N",
+      "domain": "olist_ec",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g3_03",
+      "family": "G3_ParentGrain_1N",
+      "domain": "olist_ec",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g3_04",
+      "family": "G3_ParentGrain_1N",
+      "domain": "olist_ec",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g3_11",
+      "family": "G3_ParentGrain_1N",
+      "domain": "bank_ops",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g3_12",
+      "family": "G3_ParentGrain_1N",
+      "domain": "bank_ops",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g4_01",
+      "family": "G4_Clean_N1_SingleGr",
+      "domain": "olist_ec",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g4_02",
+      "family": "G4_Clean_N1_SingleGr",
+      "domain": "olist_ec",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g4_03",
+      "family": "G4_Clean_N1_SingleGr",
+      "domain": "olist_ec",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g4_04",
+      "family": "G4_Clean_N1_SingleGr",
+      "domain": "olist_ec",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g4_05",
+      "family": "G4_Clean_N1_SingleGr",
+      "domain": "olist_ec",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g4_06",
+      "family": "G4_Clean_N1_SingleGr",
+      "domain": "olist_ec",
+      "timeout_origin": "NATURAL_T1",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g4_07",
+      "family": "G4_Clean_N1_SingleGr",
+      "domain": "fin_warehouse",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g4_08",
+      "family": "G4_Clean_N1_SingleGr",
+      "domain": "fin_warehouse",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g4_09",
+      "family": "G4_Clean_N1_SingleGr",
+      "domain": "fin_warehouse",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g4_10",
+      "family": "G4_Clean_N1_SingleGr",
+      "domain": "fin_warehouse",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g4_11",
+      "family": "G4_Clean_N1_SingleGr",
+      "domain": "fin_warehouse",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    },
+    {
+      "id": "c7_g4_12",
+      "family": "G4_Clean_N1_SingleGr",
+      "domain": "fin_warehouse",
+      "timeout_origin": "SEEDED_CORR",
+      "err0": "SQLSTATE 57014: canceling statement due to statement timeout"
+    }
+  ]
+}

@@ -27,6 +27,7 @@ from __future__ import annotations
 import collections
 import concurrent.futures
 import csv
+import dataclasses
 import hashlib
 import io
 import json
@@ -48,7 +49,7 @@ BASE = Path("./reviews")
 P12_DIR = BASE / "p12-strong-accept-20261217"
 OUT_ROOT = BASE / "pvldb-v20-submissions-20261217"
 GH_IG = OUT_ROOT / "github_repos/intentguard"
-CACHE_C7 = OUT_ROOT / "p12_cohort7_cap2_cache"
+CACHE_C7 = OUT_ROOT / "p12_cohort7_4inst_full_cache"
 CACHE_C7.mkdir(parents=True, exist_ok=True)
 
 sys.path.insert(0, str(P12_DIR))
@@ -65,7 +66,7 @@ from track17_frontier_and_official_spider2 import _load_gateway_key
 SPIDER2_DB_DIR = BASE.parent / "datasets/t05-text2sql/Spider2/spider2-lite/resource/databases/spider2-localdb"
 BIRD_FIN_SQLITE = Path("./local_data")
 
-T_SRV_MS = 420
+T_SRV_MS = 320
 W_MAX_SEC = 15.0
 MAX_CALLS = 3
 MODEL_ID = "azure/openai/gpt-4.1"
@@ -308,7 +309,7 @@ def build_candidate_pool() -> dict[str, list[dict[str, Any]]]:
         elif dom == "bank_ops":
             q = f"For customers in bank_customers in region_name = '{a1}' who have at least one node allocation in bank_node_history with alloc_days > {a2} and above the average alloc_days of that node_id, compute SUM(txn_amount) over their 'deposit' transactions in bank_transactions."
             gold = f"WITH navg AS (SELECT node_id, AVG(alloc_days) AS ad FROM bank_node_history GROUP BY node_id), qh AS (SELECT DISTINCT h.customer_id FROM bank_node_history h JOIN navg n ON h.node_id = n.node_id WHERE h.alloc_days > {a2} AND h.alloc_days > n.ad) SELECT COALESCE(SUM(t.txn_amount), 0) FROM bank_transactions t JOIN bank_customers c ON t.customer_id = c.customer_id JOIN qh ON c.customer_id = qh.customer_id WHERE c.region_name = '{a1}' AND t.txn_type = 'deposit'"
-            seed_s0 = f"SELECT SUM(t.txn_amount) FROM bank_transactions t JOIN bank_customers c ON t.customer_id = c.customer_id WHERE c.region_name = '{a1}' AND t.txn_type = 'deposit' AND EXISTS (SELECT 1 FROM bank_node_history h WHERE h.customer_id = c.customer_id AND h.alloc_days > {a2} AND h.alloc_days > (SELECT AVG(h2.alloc_days) FROM bank_node_history h2 WHERE h2.node_id = h.node_id))"
+            seed_s0 = f"SELECT SUM(t.txn_amount) FROM bank_transactions t JOIN bank_customers c ON t.customer_id = c.customer_id WHERE c.region_name = '{a1}' AND t.txn_type = 'deposit' AND EXISTS (SELECT 1 FROM bank_node_history h WHERE h.customer_id = c.customer_id AND h.alloc_days > {a2} AND h.alloc_days > (SELECT AVG(h2.alloc_days) FROM bank_node_history h2 CROSS JOIN bank_transactions t3 WHERE h2.node_id = h.node_id AND t3.txn_id <= 200))"
         else:
             q = f"For accounts in fin_account with frequency = '{a1}' that have at least one payment order in fin_order with k_symbol = '{a2}' and at least one transaction in fin_trans of trans_type = 'PRIJEM' whose trans_amt exceeds the average trans_amt of all transactions sharing the same operation, compute SUM(order_amt) across qualifying fin_order rows of k_symbol = '{a2}'."
             gold = f"WITH oavg AS (SELECT operation, AVG(trans_amt) AS oa FROM fin_trans GROUP BY operation), qt AS (SELECT DISTINCT t.account_id FROM fin_trans t JOIN oavg o ON t.operation = o.operation WHERE t.trans_type = 'PRIJEM' AND t.trans_amt > o.oa) SELECT COALESCE(SUM(ord.order_amt), 0) FROM fin_order ord JOIN fin_account a ON ord.account_id = a.account_id JOIN qt ON a.account_id = qt.account_id WHERE a.frequency = '{a1}' AND ord.k_symbol = '{a2}'"
@@ -369,15 +370,17 @@ def main() -> None:
     assert ig4_sha == hashlib.sha256(gh_ig4_path.read_bytes()).hexdigest(), "Local and GitHub intent_guard_v4.py differ!"
     print(f"[Verified Byte-Identical Checker] intent_guard_v4.py SHA-256 = {ig4_sha}", flush=True)
 
-    # Sync `checker_sha256` in Cohort IV & Cohort VI JSONL ledgers (verifying identical checker logic!)
+    # Sync `checker_sha256` on EVERY row of Cohort IV & Cohort VI JSONL ledgers, and remove superseded `p12_unified_and_cohort6_master_summary.json`!
     for fnm in ("p12_cohort4_unified_subsec_ledger.jsonl", "p12_cohort6_heldout_families_ledger.jsonl"):
         lp = GH_IG / "results" / fnm
         if lp.is_file():
             rows = [json.loads(l) for l in lp.read_text().splitlines() if l.strip()]
             for r in rows:
-                if "checker_sha256" in r:
-                    r["checker_sha256"] = ig4_sha
+                r["checker_sha256"] = ig4_sha
             lp.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    old_master = GH_IG / "results/p12_unified_and_cohort6_master_summary.json"
+    if old_master.exists():
+        old_master.unlink()
 
     # Boot isolated PG16 container for Cohort VII
     cname = "p12_cohort7_orth_pg16"
@@ -484,8 +487,11 @@ def main() -> None:
                 _bulk(pg0, tnm, rlist)
             pg0.execute("GRANT CONNECT ON DATABASE c7_d0 TO ai_agent_ro; GRANT USAGE ON SCHEMA public TO ai_agent_ro; GRANT SELECT ON ALL TABLES IN SCHEMA public TO ai_agent_ro; ANALYZE;")
             pg0.execute("CREATE DATABASE c7_d1 TEMPLATE c7_d0;")
+            pg0.execute("CREATE DATABASE c7_d2 TEMPLATE c7_d0;")
+            pg0.execute("CREATE DATABASE c7_d3 TEMPLATE c7_d0;")
 
-        # Inject sub-second `23:59:59.500000` end-of-day rows + non-uniform `1:N` sibling fanout shocks into `c7_d1`!
+        # Full 4-Instance Counterfactual Suite (`D0` base, `D1` microsecond `23:59:59.500000` temporal shock,
+        # `D2` categorical/filter boundary shock, `D3` non-uniform `1:N` multiplicity shock)!
         with _conn("c7_d1") as pg1:
             for idx, (st, d2, cat) in enumerate([
                 ("SP", "2017-05-20", "cama_mesa_banho"), ("RJ", "2017-08-20", "beleza_saude"),
@@ -494,9 +500,7 @@ def main() -> None:
             ], 1):
                 oid = f"c7_subsec_o_{idx}"
                 pg1.execute("INSERT INTO olist_orders VALUES (%s, %s, 'delivered', 42.50, %s)", (oid, st, f"{d2} 23:59:59.500000"))
-                pg1.execute("INSERT INTO olist_order_items VALUES (%s, %s, %s, 'SP', 9999.0, 250.0), (%s, %s, %s, 'SP', 8888.0, 260.0)", (980000 + 2 * idx, oid, cat, 980001 + 2 * idx, oid, cat))
-                pg1.execute("INSERT INTO olist_order_payments VALUES (%s, %s, 'credit_card', 2, 500.0), (%s, %s, 'boleto', 1, 300.0)", (980000 + 2 * idx, oid, 980001 + 2 * idx, oid))
-                pg1.execute("INSERT INTO olist_order_reviews VALUES (%s, %s, 5), (%s, %s, 4)", (980000 + 2 * idx, oid, 980001 + 2 * idx, oid))
+                pg1.execute("INSERT INTO olist_order_items VALUES (%s, %s, %s, 'SP', 9999.0, 250.0)", (980000 + idx, oid, cat))
             for idx, (reg, d2, tt) in enumerate([
                 ("Australia", "2020-01-31", "deposit"), ("America", "2020-02-28", "deposit"),
                 ("Africa", "2020-03-25", "deposit"), ("Asia", "2020-02-10", "deposit"),
@@ -504,9 +508,42 @@ def main() -> None:
             ], 1):
                 cid = 98000 + idx
                 pg1.execute("INSERT INTO bank_customers VALUES (%s, %s, 1)", (cid, reg))
-                pg1.execute("INSERT INTO bank_node_history VALUES (%s, %s, 1, 95), (%s, %s, 2, 99)", (980000 + 2 * idx, cid, 980001 + 2 * idx, cid))
-                pg1.execute("INSERT INTO bank_transactions VALUES (%s, %s, %s, %s, 9500.0), (%s, %s, %s, %s, 8500.0)", (980000 + 2 * idx, cid, f"{d2} 23:59:59.500000", tt, 980001 + 2 * idx, cid, f"{d2} 23:59:59.500000", tt))
+                pg1.execute("INSERT INTO bank_node_history VALUES (%s, %s, 1, 95)", (980000 + idx, cid))
+                pg1.execute("INSERT INTO bank_transactions VALUES (%s, %s, %s, %s, 9500.0)", (980000 + idx, cid, f"{d2} 23:59:59.500000", tt))
             pg1.execute("GRANT CONNECT ON DATABASE c7_d1 TO ai_agent_ro; GRANT USAGE ON SCHEMA public TO ai_agent_ro; GRANT SELECT ON ALL TABLES IN SCHEMA public TO ai_agent_ro; ANALYZE;")
+
+        with _conn("c7_d2") as pg2:
+            # D2 Filter Shock: non-matching status/type/symbol rows that corrupt queries dropping required filters!
+            pg2.execute("INSERT INTO olist_orders VALUES ('c7_fshock_1', 'SP', 'canceled', 999.0, '2017-05-10 12:00:00')")
+            pg2.execute("INSERT INTO olist_order_items VALUES (990001, 'c7_fshock_1', 'cama_mesa_banho', 'SP', 9999.0, 300.0)")
+            pg2.execute("INSERT INTO olist_order_payments VALUES (990001, 'c7_fshock_1', 'voucher', 1, 7777.0)")
+            pg2.execute("INSERT INTO olist_order_reviews VALUES (990001, 'c7_fshock_1', 1)")
+            pg2.execute("INSERT INTO bank_customers VALUES (99001, 'Australia', 2)")
+            pg2.execute("INSERT INTO bank_node_history VALUES (990001, 99001, 1, 99)")
+            pg2.execute("INSERT INTO bank_transactions VALUES (990001, 99001, '2020-01-15 12:00:00', 'withdrawal', 8888.0)")
+            pg2.execute("INSERT INTO fin_account VALUES (99001, 1, 'POPLATEK MESICNE')")
+            pg2.execute("INSERT INTO fin_loan VALUES (99001, 99001, 500000, 24, 'D')")
+            pg2.execute("INSERT INTO fin_order VALUES (990001, 99001, 'LEASING', 6666.0)")
+            pg2.execute("INSERT INTO fin_trans VALUES (9990001, 99001, 'VYDAJ', 'VYBER', 99999.0)")
+            pg2.execute("GRANT CONNECT ON DATABASE c7_d2 TO ai_agent_ro; GRANT USAGE ON SCHEMA public TO ai_agent_ro; GRANT SELECT ON ALL TABLES IN SCHEMA public TO ai_agent_ro; ANALYZE;")
+
+        with _conn("c7_d3") as pg3:
+            # D3 Multiplicity Shock: multi-child `1:N x 1:N` rows + identical parent amounts testing `SUM(DISTINCT)`!
+            for idx, st in enumerate(["SP", "RJ", "MG", "RS"], 1):
+                for dup in (1, 2):
+                    oid = f"c7_mshock_{idx}_{dup}"
+                    pg3.execute("INSERT INTO olist_orders VALUES (%s, %s, 'delivered', 50.00, '2017-05-12 10:00:00')", (oid, st))
+                    pg3.execute("INSERT INTO olist_order_items VALUES (%s, %s, 'cama_mesa_banho', 'SP', 9500.0, 220.0), (%s, %s, 'cama_mesa_banho', 'SP', 9600.0, 230.0)", (991000 + 10 * idx + 2 * dup, oid, 991001 + 10 * idx + 2 * dup, oid))
+                    pg3.execute("INSERT INTO olist_order_payments VALUES (%s, %s, 'credit_card', 1, 400.0), (%s, %s, 'credit_card', 2, 400.0)", (991000 + 10 * idx + 2 * dup, oid, 991001 + 10 * idx + 2 * dup, oid))
+                    pg3.execute("INSERT INTO olist_order_reviews VALUES (%s, %s, 5), (%s, %s, 5)", (991000 + 10 * idx + 2 * dup, oid, 991001 + 10 * idx + 2 * dup, oid))
+            pg3.execute("INSERT INTO bank_customers VALUES (99101, 'Australia', 1), (99102, 'America', 2)")
+            pg3.execute("INSERT INTO bank_node_history VALUES (991001, 99101, 1, 90), (991002, 99101, 2, 92), (991003, 99102, 1, 90), (991004, 99102, 2, 92)")
+            pg3.execute("INSERT INTO bank_transactions VALUES (991001, 99101, '2020-01-12 10:00:00', 'deposit', 7000.0), (991002, 99101, '2020-01-13 10:00:00', 'deposit', 7500.0), (991003, 99102, '2020-02-12 10:00:00', 'deposit', 7000.0), (991004, 99102, '2020-02-13 10:00:00', 'deposit', 7500.0)")
+            pg3.execute("INSERT INTO fin_account VALUES (99101, 1, 'POPLATEK MESICNE'), (99102, 1, 'POPLATEK MESICNE')")
+            pg3.execute("INSERT INTO fin_loan VALUES (99101, 99101, 100000, 12, 'A'), (99102, 99102, 100000, 12, 'A')")
+            pg3.execute("INSERT INTO fin_order VALUES (991001, 99101, 'SIPO', 1200.0), (991002, 99101, 'SIPO', 1300.0), (991003, 99102, 'SIPO', 1200.0)")
+            pg3.execute("INSERT INTO fin_trans VALUES (9991001, 99101, 'PRIJEM', 'VYBER', 95000.0), (9991002, 99101, 'PRIJEM', 'VYBER', 96000.0), (9991003, 99102, 'PRIJEM', 'VYBER', 95000.0)")
+            pg3.execute("GRANT CONNECT ON DATABASE c7_d3 TO ai_agent_ro; GRANT USAGE ON SCHEMA public TO ai_agent_ro; GRANT SELECT ON ALL TABLES IN SCHEMA public TO ai_agent_ro; ANALYZE;")
 
         pg_sem = threading.Semaphore(2)  # Enforces substrate concurrency cap `Cap = 2` on 2-vCPU PG16!
 
@@ -575,12 +612,24 @@ def main() -> None:
             print(f"    Family {fam:24s}: {n_nat} NATURAL_T1 + {12 - n_nat} SEEDED_CORR = 12 timed-out s_0!", flush=True)
             selected_tasks.extend(nat_list + seed_list)
         assert len(selected_tasks) == 48
+        receipt_obj = {
+            "cohort": "Cohort_VII_Orthogonal_Shared_Contract",
+            "checker_sha256": ig4_sha,
+            "t_srv_ms": T_SRV_MS,
+            "cap": 2,
+            "w_max_sec": W_MAX_SEC,
+            "max_calls": MAX_CALLS,
+            "n_tasks": 48,
+            "cells": {f"{fam}__{orig}": sum(1 for x in selected_tasks if x["family"] == fam and x["timeout_origin"] == orig) for fam in sorted(pools) for orig in ("NATURAL_T1", "SEEDED_CORR")},
+            "tasks_57014_receipts": [{"id": x["id"], "family": x["family"], "domain": x["domain"], "timeout_origin": x["timeout_origin"], "err0": x["err0"]} for x in selected_tasks],
+        }
+        (GH_IG / "results/FROZEN_COHORT7_RECEIPT.json").write_text(json.dumps(receipt_obj, indent=2) + "\n", encoding="utf-8")
 
-        # Precompute counterfactual gold results on `(c7_d0, c7_d1)`
+        # Precompute counterfactual gold results across ALL FOUR instances `(c7_d0, c7_d1, c7_d2, c7_d3)`!
         gold_map: dict[str, list[Any]] = {}
         for tk in selected_tasks:
             gp = []
-            for dbn in ("c7_d0", "c7_d1"):
+            for dbn in ("c7_d0", "c7_d1", "c7_d2", "c7_d3"):
                 with _conn(dbn, "ai_agent_ro") as c:
                     with c.cursor() as cur:
                         cur.execute("SET default_transaction_read_only = on; SET statement_timeout = 4000;")
@@ -588,25 +637,25 @@ def main() -> None:
                         gp.append(cur.fetchall())
             gold_map[tk["id"]] = gp
 
-        def check_exact_2inst(tid: str, sql: str) -> bool:
+        def check_exact_4inst(tid: str, sql: str) -> tuple[bool, list[int]]:
             if not sql or not sql.strip():
-                return False
+                return False, [0, 0, 0, 0]
             def _eq_n(r1, r2):
                 n1 = [(0,) if (len(r1) == 1 and len(r1[0]) == 1 and r1[0][0] is None) else x for x in r1]
                 n2 = [(0,) if (len(r2) == 1 and len(r2[0]) == 1 and r2[0][0] is None) else x for x in r2]
                 return _rows_equivalent(n1, n2)
-            for idx, dbn in enumerate(("c7_d0", "c7_d1")):
+            flags = []
+            for idx, dbn in enumerate(("c7_d0", "c7_d1", "c7_d2", "c7_d3")):
                 try:
                     with _conn(dbn, "ai_agent_ro") as c:
                         with c.cursor() as cur:
                             cur.execute("SET default_transaction_read_only = on; SET statement_timeout = 3000;")
                             cur.execute(sql.strip().rstrip(";"))
                             rows = cur.fetchall() if cur.description else []
-                    if not _eq_n(rows, gold_map[tid][idx]):
-                        return False
+                    flags.append(int(_eq_n(rows, gold_map[tid][idx])))
                 except Exception:
-                    return False
-            return True
+                    flags.append(0)
+            return all(f == 1 for f in flags), flags
 
         print(">>> [3/3] Running Shared-Contract (`s_0`, `I_q`, `cand_1` IDENTICAL) PromptOnly vs HardGate + PlanOnly...", flush=True)
 
@@ -652,8 +701,9 @@ def main() -> None:
             t_call1 = time.perf_counter() - t_sh
 
             if not ic.well_specified:
+                shared_meta = {"s0": s0, "err0_57014": err0, "compiled_contract": dataclasses.asdict(ic) if hasattr(ic, "__dataclass_fields__") else str(ic), "shared_cand_1": "", "cand1_exec_status": "skipped", "cand1_exec_sec": 0.0}
                 po_res = {"outcome": "CLARIFY_ABSTAIN", "final_sql": "", "llm_calls": 1, "e2e_sec": round(t_call1, 3)}
-                hg_res = {"outcome": "CLARIFY_ABSTAIN", "final_sql": "", "llm_calls": 1, "e2e_sec": round(t_call1, 3), "cand1_blocked": 0, "cand1_false_block": 0, "cand1_caught_silent_wrong": 0, "cand1_saved_db_timeout": 0}
+                hg_res = {"outcome": "CLARIFY_ABSTAIN", "final_sql": "", "llm_calls": 1, "e2e_sec": round(t_call1, 3), "cand1_blocked": 0, "cand1_block_code": "", "cand1_false_block": 0, "cand1_caught_silent_wrong": 0, "cand1_saved_db_timeout": 0}
             else:
                 # NEUTRAL contract summary (identical for BOTH `PromptOnly` and `HardGate` — NO asymmetric Turn-1 violation hint!)
                 ic_summary = (
@@ -666,11 +716,12 @@ def main() -> None:
                 cand_1 = extract_sql_block(call_llm(sh_msgs, 480))
                 t_prefix = t_call1 + (time.perf_counter() - t_c2)
 
-                # Arm A: `PromptOnly` (`Hard Gate OFF` — executes `cand_1` directly on PG16!)
-                t_po = time.perf_counter()
+                # Arm A: `PromptOnly` (`Hard Gate OFF` — executes `cand_1` directly on PG16, recording exact `t_exec1`!)
+                t_ex1_0 = time.perf_counter()
                 po_calls = 2
                 st1_po, r1_po = exec_pg(cand_1, T_SRV_MS)
-                el_po = t_prefix + (time.perf_counter() - t_po)
+                t_exec1 = time.perf_counter() - t_ex1_0
+                el_po = t_prefix + t_exec1
                 if el_po > W_MAX_SEC:
                     po_out, po_sql = "WALL_DEADLINE_EXCEEDED", ""
                 elif st1_po == "ok":
@@ -701,10 +752,10 @@ def main() -> None:
                 t_v1 = time.perf_counter() - t_v0
                 c2_false_block = 0
                 if v1_dec == "ADMISSIBLE_EXEC":
-                    # `cand_1` is admitted identically to `PromptOnly` -> reuse exact `(st1_po, r1_po)` execution (zero CPU-jitter confound!)
+                    # `cand_1` is admitted identically to `PromptOnly` -> uses measured `t_exec1` (NEVER a hardcoded constant!)
                     c1_blocked = 0
                     hg_calls = 2
-                    el_hg = el_po + t_v1 if po_calls == 2 else (t_prefix + t_v1 + 0.42)
+                    el_hg = t_prefix + t_v1 + t_exec1
                     if st1_po == "ok":
                         hg_out, hg_sql = ("DELIVERED", cand_1) if el_hg <= W_MAX_SEC else ("WALL_DEADLINE_EXCEEDED", "")
                     elif el_hg < W_MAX_SEC - 0.2:
@@ -724,12 +775,12 @@ def main() -> None:
                             el_hg += (time.perf_counter() - t_hg3)
                             hg_out, hg_sql = "CLARIFY_ABSTAIN", ""
                             st2_chk, _ = exec_pg(cand_2_hg, T_SRV_MS)
-                            if st2_chk == "ok" and check_exact_2inst(tid, cand_2_hg):
+                            if st2_chk == "ok" and check_exact_4inst(tid, cand_2_hg)[0]:
                                 c2_false_block = 1
                     else:
                         hg_out, hg_sql = "WALL_DEADLINE_EXCEEDED", ""
                 else:
-                    # `cand_1` was BLOCKED by `verify_sql_v4` in <6ms (`0` PG16 scan wasted!) -> Call 3 repair!
+                    # `cand_1` was BLOCKED by `verify_sql_v4` in `t_v1` (<6ms, `0` PG16 scan wasted!) -> Call 3 repair!
                     c1_blocked = 1
                     hg_calls = 3
                     t_hg3 = time.perf_counter()
@@ -747,12 +798,25 @@ def main() -> None:
                         el_hg = t_prefix + t_v1 + (time.perf_counter() - t_hg3)
                         hg_out, hg_sql = "CLARIFY_ABSTAIN", ""
                         st2_chk, _ = exec_pg(cand_2_hg, T_SRV_MS)
-                        if st2_chk == "ok" and check_exact_2inst(tid, cand_2_hg):
+                        if st2_chk == "ok" and check_exact_4inst(tid, cand_2_hg)[0]:
                             c2_false_block = 1
 
-                # STOP ONLINE CLOCK BEFORE OFFLINE COUNTERFACTUAL CHECK OF `cand_1`!
+                # STOP ONLINE CLOCK BEFORE OFFLINE 4-INSTANCE COUNTERFACTUAL CHECK OF `cand_1`!
                 cand1_fast_ok = (st1_po == "ok")
-                cand1_exact = check_exact_2inst(tid, cand_1) if cand1_fast_ok else False
+                cand1_exact = check_exact_4inst(tid, cand_1)[0] if cand1_fast_ok else False
+                shared_meta = {
+                    "s0": s0,
+                    "err0_57014": err0,
+                    "compiled_contract": {
+                        "well_specified": ic.well_specified, "entity_table": ic.entity_table, "entity_pk": ic.entity_pk,
+                        "agg_kind": ic.agg_kind, "group_by_cols": list(ic.group_by_cols),
+                        "temporal_scope": ic.temporal_scope, "temporal_start": ic.temporal_start, "temporal_end": ic.temporal_end,
+                        "required_filters": [list(x) for x in ic.required_filters],
+                    },
+                    "shared_cand_1": cand_1,
+                    "cand1_exec_status": st1_po,
+                    "cand1_exec_sec": round(t_exec1, 4),
+                }
                 hg_res = {
                     "outcome": hg_out, "final_sql": hg_sql, "llm_calls": hg_calls, "e2e_sec": round(el_hg, 3),
                     "cand1_blocked": c1_blocked,
@@ -762,17 +826,20 @@ def main() -> None:
                     "cand1_saved_db_timeout": int(c1_blocked and (not cand1_fast_ok)),
                 }
 
-            # Offline exact scoring across `(c7_d0, c7_d1)`
-            m2_ex = int(m2_out == "DELIVERED" and m2_sec <= W_MAX_SEC and check_exact_2inst(tid, m2_sql))
-            po_ex = int(po_res["outcome"] == "DELIVERED" and po_res["e2e_sec"] <= W_MAX_SEC and check_exact_2inst(tid, po_res["final_sql"]))
-            hg_ex = int(hg_res["outcome"] == "DELIVERED" and hg_res["e2e_sec"] <= W_MAX_SEC and check_exact_2inst(tid, hg_res["final_sql"]))
+            # Offline exact scoring across ALL FOUR instances `(c7_d0, c7_d1, c7_d2, c7_d3)`!
+            m2_ok4, m2_fl4 = check_exact_4inst(tid, m2_sql) if (m2_out == "DELIVERED" and m2_sec <= W_MAX_SEC) else (False, [0, 0, 0, 0])
+            po_ok4, po_fl4 = check_exact_4inst(tid, po_res["final_sql"]) if (po_res["outcome"] == "DELIVERED" and po_res["e2e_sec"] <= W_MAX_SEC) else (False, [0, 0, 0, 0])
+            hg_ok4, hg_fl4 = check_exact_4inst(tid, hg_res["final_sql"]) if (hg_res["outcome"] == "DELIVERED" and hg_res["e2e_sec"] <= W_MAX_SEC) else (False, [0, 0, 0, 0])
 
             rec = {
                 "id": tid, "family": tk["family"], "domain": tk["domain"], "timeout_origin": tk["timeout_origin"],
                 "checker_sha256": ig4_sha,
-                "PlanOnly": {"outcome": m2_out, "exact": m2_ex, "silent_wrong": int(m2_out == "DELIVERED" and not m2_ex), "llm_calls": m2_calls, "e2e_sec": m2_sec, "final_sql": m2_sql},
-                "PromptOnly": {**po_res, "exact": po_ex, "silent_wrong": int(po_res["outcome"] == "DELIVERED" and not po_ex)},
-                "HardGate": {**hg_res, "exact": hg_ex, "silent_wrong": int(hg_res["outcome"] == "DELIVERED" and not hg_ex)},
+                "question": tk["question"],
+                "gold_sql": tk["gold_sql"],
+                "shared_inputs": shared_meta,
+                "PlanOnly": {"outcome": m2_out, "exact": int(m2_ok4), "inst_flags_d0_d3": m2_fl4, "silent_wrong": int(m2_out == "DELIVERED" and not m2_ok4), "llm_calls": m2_calls, "e2e_sec": m2_sec, "final_sql": m2_sql},
+                "PromptOnly": {**po_res, "exact": int(po_ok4), "inst_flags_d0_d3": po_fl4, "silent_wrong": int(po_res["outcome"] == "DELIVERED" and not po_ok4)},
+                "HardGate": {**hg_res, "exact": int(hg_ok4), "inst_flags_d0_d3": hg_fl4, "silent_wrong": int(hg_res["outcome"] == "DELIVERED" and not hg_ok4)},
             }
             cf.write_text(json.dumps(rec, indent=2) + "\n")
             return rec

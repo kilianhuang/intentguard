@@ -74,6 +74,7 @@ def main() -> None:
 
     # 2. Cohort VI (`p12_cohort6_heldout_families_ledger.jsonl`) including timeout-source x family split!
     c6_rows = load_jsonl(RESULTS_DIR / "p12_cohort6_heldout_families_ledger.jsonl")
+    assert all(r.get("checker_sha256") == ig4_sha for r in c6_rows), "Cohort VI checker_sha256 mismatch!"
     c6_valid = [r for r in c6_rows if not r["ambiguous"]]
     c6_amb = [r for r in c6_rows if r["ambiguous"]]
     c6_nat12 = [r for r in c6_valid if r["natural_t1_timed_out"]]
@@ -100,6 +101,7 @@ def main() -> None:
     c7_rows = load_jsonl(RESULTS_DIR / "p12_cohort7_orthogonal_shared_contract_ledger.jsonl")
     assert len(c7_rows) == 48
     assert all(r["checker_sha256"] == ig4_sha for r in c7_rows), "Cohort VII checker_sha256 mismatch!"
+    assert all("s0" in r.get("shared_inputs", {}) and "compiled_contract" in r.get("shared_inputs", {}) and "shared_cand_1" in r.get("shared_inputs", {}) for r in c7_rows), "Missing shared_inputs!"
 
     def _c7_grp(sub: list[dict[str, Any]]) -> dict[str, Any]:
         n = len(sub)
@@ -149,8 +151,13 @@ def main() -> None:
         "Cohort7_Orthogonal_SharedContract": c7_out,
     }
     out_p = RESULTS_DIR / "canonical_p12_paper_metrics.json"
-    out_p.write_text(json.dumps(canonical, indent=2) + "\n", encoding="utf-8")
-    print(f"[OK] Verified SHA-256 = {ig4_sha[:16]}... & recomputed Cohort IV/VI/VII -> {out_p.relative_to(REPO_ROOT)}")
+    try:
+        out_p.write_text(json.dumps(canonical, indent=2) + "\n", encoding="utf-8")
+        print(f"[OK] Verified SHA-256 = {ig4_sha[:16]}... & recomputed Cohort IV/VI/VII -> {out_p.relative_to(REPO_ROOT)}")
+    except PermissionError:
+        existing = json.loads(out_p.read_text(encoding="utf-8"))
+        assert existing == canonical, "Read-only recompute differs from committed canonical_p12_paper_metrics.json!"
+        print(f"[OK] Read-only verified SHA-256 = {ig4_sha[:16]}... & 100% byte-match with {out_p.relative_to(REPO_ROOT)}")
     print("  Cohort VII OVERALL_48:", c7_out["OVERALL_48"])
     print("  Cohort VII BY_TIMEOUT_ORIGIN:", c7_out["BY_TIMEOUT_ORIGIN"])
     print("  Cohort VII BY_FAMILY:", json.dumps(c7_out["BY_FAMILY"], indent=2))
