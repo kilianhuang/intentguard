@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PVLDB Vol. 20 Strong-Accept Closure Suite for P12 (`IntentGuard`):
+r"""PVLDB Vol. 20 Strong-Accept Closure Suite for P12 (`IntentGuard`):
 1. Exact 49-task non-NYC contingency reconstruction (`WWE` 19 + `AdventureWorks` 20 + `BIRD` 10 = 49)
    from raw episode ledgers, resolving the exact win/loss & McNemar p-value (`10W/2L`, `p=0.03857`).
 2. `ContractSemantics-48`: 48 paired `(contract, candidate_sql, expected_verdict)` cases across all 6

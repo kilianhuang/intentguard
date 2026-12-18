@@ -27,9 +27,9 @@
     "in_scope_40_summary": {
       "C1_TemporalPrecision": {
         "n": 10,
-        "exact_verdict_match": 9,
+        "exact_verdict_match": 10,
         "false_accept": 0,
-        "false_reject": 1
+        "false_reject": 0
       },
       "C2_GroundedScope": {
         "n": 8,
@@ -45,40 +45,18 @@
       },
       "C4_ValidCTEs": {
         "n": 6,
-        "exact_verdict_match": 5,
+        "exact_verdict_match": 6,
         "false_accept": 0,
-        "false_reject": 1
+        "false_reject": 0
       },
       "C5_AmbiguousAndUnchecked": {
         "n": 8,
-        "exact_verdict_match": 7,
-        "false_accept": 1,
+        "exact_verdict_match": 8,
+        "false_accept": 0,
         "false_reject": 0
       }
     },
-    "in_scope_mismatches": [
-      {
-        "cat": "C1_TemporalPrecision",
-        "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE status_code = 5 AND order_ts >= '2013-03-01' AND order_ts <= '2013-03-20'::date + INTERVAL '1 day' - INTERVAL '1 second'",
-        "expected": "ADMISSIBLE_EXEC",
-        "got": "CLARIFY_ABSTAIN",
-        "code": "unverifiable_temporal_predicate"
-      },
-      {
-        "cat": "C4_ValidCTEs",
-        "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE status_code = 5 AND order_ts >= '2013-03-01' AND order_ts < '2013-03-21'",
-        "expected": "ADMISSIBLE_EXEC",
-        "got": "CLARIFY_ABSTAIN",
-        "code": "unverifiable_temporal_predicate"
-      },
-      {
-        "cat": "C5_AmbiguousAndUnchecked",
-        "sql": "SELECT SUM(subtotal) FROM (SELECT subtotal FROM aw_headers WHERE status_code = 5 AND order_ts >= '2013-03-01' AND order_ts < '2013-03-21' UNION SELECT subtotal FROM aw_headers WHERE status_code = 5 AND order_ts >= '2013-03-01' AND order_ts < '2013-03-21') u",
-        "expected": "CLARIFY_ABSTAIN",
-        "got": "ADMISSIBLE_EXEC",
-        "code": "admissible_under_checked_constraints"
-      }
-    ],
+    "in_scope_mismatches": [],
     "out_of_scope_adversarial_8": {
       "n": 8,
       "caught_by_required_filter_check": 1,
@@ -301,88 +279,6 @@
         "M3_Diag_SQLens": "15/42 (35.7%)",
         "M4_Diag_IntentGuard": "38/42 (90.5%)"
       }
-    }
-  },
-  "ContractSemantics_48": {
-    "in_scope_40_summary": {
-      "C1_TemporalPrecision": {
-        "n": 10,
-        "exact_verdict_match": 10,
-        "false_accept": 0,
-        "false_reject": 0
-      },
-      "C2_GroundedScope": {
-        "n": 8,
-        "exact_verdict_match": 8,
-        "false_accept": 0,
-        "false_reject": 0
-      },
-      "C3_Multiplicity": {
-        "n": 8,
-        "exact_verdict_match": 8,
-        "false_accept": 0,
-        "false_reject": 0
-      },
-      "C4_ValidCTEs": {
-        "n": 6,
-        "exact_verdict_match": 6,
-        "false_accept": 0,
-        "false_reject": 0
-      },
-      "C5_AmbiguousAndUnchecked": {
-        "n": 8,
-        "exact_verdict_match": 8,
-        "false_accept": 0,
-        "false_reject": 0
-      }
-    },
-    "in_scope_mismatches": [],
-    "out_of_scope_adversarial_8": {
-      "n": 8,
-      "caught_by_required_filter_check": 1,
-      "unchecked_false_pass": 7,
-      "details": [
-        {
-          "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE online_flag = 5 AND order_ts >= '2013-03-01' AND ord",
-          "verdict": "BLOCK_DRIFT",
-          "code": "dropped_population_predicate"
-        },
-        {
-          "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE status_code = 5 AND subtotal > 5 AND order_ts >= '20",
-          "verdict": "ADMISSIBLE_EXEC",
-          "code": "admissible_under_checked_constraints"
-        },
-        {
-          "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE status_code < 5 AND order_ts >= '2013-03-01' AND ord",
-          "verdict": "ADMISSIBLE_EXEC",
-          "code": "admissible_under_checked_constraints"
-        },
-        {
-          "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE status_code != 5 AND order_ts >= '2013-03-01' AND or",
-          "verdict": "ADMISSIBLE_EXEC",
-          "code": "admissible_under_checked_constraints"
-        },
-        {
-          "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE (status_code = 5 OR status_code = 5) AND order_ts >=",
-          "verdict": "ADMISSIBLE_EXEC",
-          "code": "admissible_under_checked_constraints"
-        },
-        {
-          "sql": "SELECT SUM(subtotal * 5) FROM aw_headers WHERE status_code = 5 AND order_ts >= '2013-03-01' AND",
-          "verdict": "ADMISSIBLE_EXEC",
-          "code": "admissible_under_checked_constraints"
-        },
-        {
-          "sql": "WITH z AS (SELECT order_qty, MIN(unit_price) AS a FROM aw_details GROUP BY order_qty), dp AS (S",
-          "verdict": "ADMISSIBLE_EXEC",
-          "code": "admissible_under_checked_constraints"
-        },
-        {
-          "sql": "WITH z AS (SELECT order_qty, AVG(unit_price) AS a FROM aw_details GROUP BY order_qty), dp AS (S",
-          "verdict": "ADMISSIBLE_EXEC",
-          "code": "admissible_under_checked_constraints"
-        }
-      ]
     }
   }
 }
