@@ -2,7 +2,7 @@
 """Orthogonal Shared-Contract Mechanism Isolation (`Cohort VII`) + Frozen SHA-256 Verification for P12 (`IntentGuard`):
 
 Addresses Astra's two exact requirements for PVLDB Accept:
-1. Verifies byte-identical `intent_guard_v4.py` (`sha256 = c5127793...`) across local and `github_repos/intentguard/scripts/`
+1. Verifies byte-identical `intent_guard_v4.py` (`sha256 = f5c4c64e...`) across local and `github_repos/intentguard/scripts/`
    and syncs `checker_sha256` across Cohort IV, VI, and VII ledgers.
 2. Runs Orthogonal Held-Out `Cohort VII` (`N = 48` tasks = `4` Question Families x `2` Timeout Origins
    [`6` Genuine Natural Turn-1 Timeouts + `6` Seeded Correlated Timeouts inside EVERY family = `12`/family])

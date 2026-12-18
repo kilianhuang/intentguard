@@ -302,5 +302,87 @@
         "M4_Diag_IntentGuard": "38/42 (90.5%)"
       }
     }
+  },
+  "ContractSemantics_48": {
+    "in_scope_40_summary": {
+      "C1_TemporalPrecision": {
+        "n": 10,
+        "exact_verdict_match": 10,
+        "false_accept": 0,
+        "false_reject": 0
+      },
+      "C2_GroundedScope": {
+        "n": 8,
+        "exact_verdict_match": 8,
+        "false_accept": 0,
+        "false_reject": 0
+      },
+      "C3_Multiplicity": {
+        "n": 8,
+        "exact_verdict_match": 8,
+        "false_accept": 0,
+        "false_reject": 0
+      },
+      "C4_ValidCTEs": {
+        "n": 6,
+        "exact_verdict_match": 6,
+        "false_accept": 0,
+        "false_reject": 0
+      },
+      "C5_AmbiguousAndUnchecked": {
+        "n": 8,
+        "exact_verdict_match": 8,
+        "false_accept": 0,
+        "false_reject": 0
+      }
+    },
+    "in_scope_mismatches": [],
+    "out_of_scope_adversarial_8": {
+      "n": 8,
+      "caught_by_required_filter_check": 1,
+      "unchecked_false_pass": 7,
+      "details": [
+        {
+          "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE online_flag = 5 AND order_ts >= '2013-03-01' AND ord",
+          "verdict": "BLOCK_DRIFT",
+          "code": "dropped_population_predicate"
+        },
+        {
+          "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE status_code = 5 AND subtotal > 5 AND order_ts >= '20",
+          "verdict": "ADMISSIBLE_EXEC",
+          "code": "admissible_under_checked_constraints"
+        },
+        {
+          "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE status_code < 5 AND order_ts >= '2013-03-01' AND ord",
+          "verdict": "ADMISSIBLE_EXEC",
+          "code": "admissible_under_checked_constraints"
+        },
+        {
+          "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE status_code != 5 AND order_ts >= '2013-03-01' AND or",
+          "verdict": "ADMISSIBLE_EXEC",
+          "code": "admissible_under_checked_constraints"
+        },
+        {
+          "sql": "SELECT SUM(subtotal) FROM aw_headers WHERE (status_code = 5 OR status_code = 5) AND order_ts >=",
+          "verdict": "ADMISSIBLE_EXEC",
+          "code": "admissible_under_checked_constraints"
+        },
+        {
+          "sql": "SELECT SUM(subtotal * 5) FROM aw_headers WHERE status_code = 5 AND order_ts >= '2013-03-01' AND",
+          "verdict": "ADMISSIBLE_EXEC",
+          "code": "admissible_under_checked_constraints"
+        },
+        {
+          "sql": "WITH z AS (SELECT order_qty, MIN(unit_price) AS a FROM aw_details GROUP BY order_qty), dp AS (S",
+          "verdict": "ADMISSIBLE_EXEC",
+          "code": "admissible_under_checked_constraints"
+        },
+        {
+          "sql": "WITH z AS (SELECT order_qty, AVG(unit_price) AS a FROM aw_details GROUP BY order_qty), dp AS (S",
+          "verdict": "ADMISSIBLE_EXEC",
+          "code": "admissible_under_checked_constraints"
+        }
+      ]
+    }
   }
 }

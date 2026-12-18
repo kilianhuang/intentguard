@@ -109,11 +109,11 @@ def _extract_temporal_bounds_v3(
                 )
                 lo = _lit_str(pred.args.get("low"))
                 hi = _lit_str(pred.args.get("high"))
-                if kind in ("date", "timestamp", "iso_ts") and lo and hi and re.match(r"^\d{4}-\d{2}-\d{2}", lo) and re.match(r"^\d{4}-\d{2}-\d{2}", hi):
+                if kind in ("date", "timestamp", "timestamp_sec", "iso_ts") and lo and hi and re.match(r"^\d{4}-\d{2}-\d{2}", lo) and re.match(r"^\d{4}-\d{2}-\d{2}", hi):
                     _merge_low(lo[:10])
-                    if "23:59" in hi or kind == "date" or cast_to_date:
+                    if ("23:59" in hi and kind != "timestamp") or kind == "date" or cast_to_date:
                         _merge_high(_add_days(hi[:10], 1))
-                    elif kind == "timestamp" and len(hi.strip()) == 10:
+                    elif kind in ("timestamp", "timestamp_sec") and len(hi.strip()) == 10:
                         ts_midnight_trunc_col = cn
                         _merge_high(hi[:10])
                     else:
@@ -202,20 +202,20 @@ def _extract_temporal_bounds_v3(
                     elif op_cls is exp.LT:
                         _merge_high(f"{y_ref:04d}-{mo:02d}-01")
                 continue
-            if kind in ("date", "timestamp", "iso_ts") and re.match(r"^\d{4}-\d{2}-\d{2}", lit):
+            if kind in ("date", "timestamp", "timestamp_sec", "iso_ts") and re.match(r"^\d{4}-\d{2}-\d{2}", lit):
                 d10 = lit[:10]
                 eff_is_date = (kind == "date") or lhs_is_date_cast
                 if op_cls is exp.GTE:
                     _merge_low(d10)
                 elif op_cls is exp.GT:
-                    if "23:59" in lit or eff_is_date:
+                    if ("23:59" in lit and kind != "timestamp") or eff_is_date:
                         _merge_low(_add_days(d10, 1))
                     else:
                         _merge_low(d10)
                 elif op_cls is exp.LT:
                     _merge_high(d10)
                 elif op_cls is exp.LTE:
-                    if "23:59" in lit or eff_is_date or kind == "iso_ts":
+                    if ("23:59" in lit and kind != "timestamp") or eff_is_date or kind == "iso_ts":
                         _merge_high(_add_days(d10, 1))
                     else:
                         ts_midnight_trunc_col = cn
@@ -298,39 +298,174 @@ def _extract_temporal_bounds_v3(
 def _check_relational_multiplicity_v3(
     parsed: exp.Select, contract: GroundedIntentContract, schema: SchemaMeta
 ) -> tuple[bool, str]:
-    """Exact 3-Case Relational Multiplicity Algebra (`|M| = 0, 1, >= 2` non-unique joined relations)."""
-    cte_unique_keys: dict[str, set[tuple[str, ...]]] = {}
-    cte_cols: dict[str, set[str]] = {}
-    for cte in parsed.find_all(exp.CTE):
-        alias = cte.alias_or_name.lower()
-        sub = cte.this
+    """Bottom-up superkey propagation across CTEs/subqueries + 3-case join multiplicity (`|M| = 0, 1, >= 2`)."""
+    all_uk: dict[str, set[tuple[str, ...]]] = {k: set(v) for k, v in schema.unique_keys.items()}
+    all_tcols: dict[str, set[str]] = {k: set(v) for k, v in schema.table_cols.items()}
+    cte_origin_tbl: dict[str, str] = {}
+
+    def _analyze_select_joins(sel: exp.Select) -> tuple[bool, list[tuple[str, str]], list[tuple[str, str]]]:
+        from_cl = sel.args.get("from_") or sel.args.get("from")
+        joins = sel.args.get("joins") or []
+        if not from_cl:
+            return False, [], []
+        rels: list[tuple[str, str]] = []
+        alias_eq_cols: dict[str, set[str]] = {}
+
+        def _reg(node: exp.Expression) -> tuple[str, str] | None:
+            if isinstance(node, exp.Table):
+                tn = node.name.lower()
+                al = (node.alias or node.name).lower()
+                rels.append((al, tn))
+                return al, tn
+            if isinstance(node, exp.Subquery):
+                al = (node.alias or f"_sub_{len(rels)}").lower()
+                _propagate_relation_keys(al, node.this)
+                rels.append((al, al))
+                return al, al
+            return None
+
+        _reg(from_cl.this)
+        for j in joins:
+            if j.args.get("on") is None and not j.args.get("using"):
+                return True, rels, rels
+            _reg(j.this)
+
+        alias_to_tbl = dict(rels)
+        for j in joins:
+            j_al = (j.this.alias or getattr(j.this, "name", "") or "").lower()
+            for u_ident in (j.args.get("using") or []):
+                uc = u_ident.name.lower()
+                if j_al in alias_to_tbl:
+                    alias_eq_cols.setdefault(j_al, set()).add(uc)
+                for pal, ptn in rels:
+                    if pal != j_al and uc in all_tcols.get(ptn, set()):
+                        alias_eq_cols.setdefault(pal, set()).add(uc)
+
+        def _scan_conjunctive_eqs(cond: exp.Expression | None) -> None:
+            if cond is None:
+                return
+            if isinstance(cond, exp.Paren):
+                _scan_conjunctive_eqs(cond.this)
+            elif isinstance(cond, exp.And):
+                _scan_conjunctive_eqs(cond.left)
+                _scan_conjunctive_eqs(cond.right)
+            elif isinstance(cond, exp.EQ):
+                l_e, r_e = cond.left, cond.right
+                if isinstance(l_e, exp.Column) and isinstance(r_e, exp.Column):
+                    for side in (l_e, r_e):
+                        tq = (side.table or "").lower()
+                        cn = side.name.lower()
+                        if tq in alias_to_tbl:
+                            alias_eq_cols.setdefault(tq, set()).add(cn)
+                        elif not tq:
+                            for al, tn in rels:
+                                if cn in all_tcols.get(tn, set()):
+                                    alias_eq_cols.setdefault(al, set()).add(cn)
+                else:
+                    for col_side, expr_side in ((l_e, r_e), (r_e, l_e)):
+                        if isinstance(col_side, exp.Column):
+                            tq = (col_side.table or "").lower()
+                            cn = col_side.name.lower()
+                            target_als = [tq] if tq in alias_to_tbl else ([al for al, tn in rels if cn in all_tcols.get(tn, set())] if not tq else [])
+                            if len(target_als) == 1:
+                                tal = target_als[0]
+                                refs_self = any(
+                                    ((c.table or "").lower() == tal)
+                                    for c in expr_side.find_all(exp.Column)
+                                    if c.find_ancestor(exp.Select) is sel
+                                )
+                                if not refs_self:
+                                    alias_eq_cols.setdefault(tal, set()).add(cn)
+
+        for j in joins:
+            _scan_conjunctive_eqs(j.args.get("on"))
+        w_cl = sel.args.get("where")
+        if w_cl is not None:
+            _scan_conjunctive_eqs(w_cl.this)
+
+        many_r: list[tuple[str, str]] = []
+        for al, tn in rels:
+            eq_c = alias_eq_cols.get(al, set())
+            uks = all_uk.get(tn, set())
+            if not (uks and any(set(uk).issubset(eq_c) for uk in uks)):
+                many_r.append((al, tn))
+        return False, rels, many_r
+
+    def _proj_map(sel: exp.Select, rels: list[tuple[str, str]]) -> tuple[set[str], dict[tuple[str, str], str]]:
+        pnames: set[str] = set()
+        src_to_out: dict[tuple[str, str], str] = {}
+        alias_to_tbl = dict(rels)
+        for e in sel.expressions:
+            if isinstance(e, exp.Star):
+                for al, tn in rels:
+                    for cn in all_tcols.get(tn, set()):
+                        pnames.add(cn)
+                        src_to_out[(al, cn)] = cn
+            else:
+                out_nm = e.alias_or_name.lower() if e.alias_or_name else ""
+                if out_nm:
+                    pnames.add(out_nm)
+                inner = e.this if isinstance(e, exp.Alias) else e
+                if isinstance(inner, exp.Column) and out_nm:
+                    cn = inner.name.lower()
+                    tq = (inner.table or "").lower()
+                    if tq in alias_to_tbl:
+                        src_to_out[(tq, cn)] = out_nm
+                    elif not tq:
+                        for al, tn in rels:
+                            if cn in all_tcols.get(tn, set()) or len(rels) == 1:
+                                src_to_out[(al, cn)] = out_nm
+        return pnames, src_to_out
+
+    def _propagate_relation_keys(alias: str, sub: exp.Expression | None) -> None:
+        if sub is None:
+            return
+        if isinstance(sub, (exp.Union, exp.Intersect, exp.Except)):
+            # Non-ALL set operators (`UNION`, `INTERSECT`, `EXCEPT`) deduplicate full output rows
+            is_distinct_setop = bool(sub.args.get("distinct", True))
+            left_sel = sub.left if isinstance(sub.left, exp.Select) else None
+            if left_sel is not None:
+                pnames = {c.alias_or_name.lower() for c in left_sel.expressions if c.alias_or_name}
+                all_tcols[alias] = pnames
+                if is_distinct_setop and pnames:
+                    all_uk.setdefault(alias, set()).add(tuple(sorted(pnames)))
+            return
         if not isinstance(sub, exp.Select):
-            continue
-        pnames = {c.alias_or_name.lower() for c in sub.expressions if c.alias_or_name}
-        cte_cols[alias] = pnames
+            return
+        has_cj, rels, many_r = _analyze_select_joins(sub)
+        pnames, src_to_out = _proj_map(sub, rels)
+        all_tcols[alias] = pnames
         if sub.args.get("distinct"):
             proj = tuple(sorted(pnames))
             if proj:
-                cte_unique_keys.setdefault(alias, set()).add(proj)
+                all_uk.setdefault(alias, set()).add(proj)
         elif sub.args.get("group"):
-            grp_cols = tuple(sorted(c.name.lower() for c in sub.args["group"].find_all(exp.Column)))
+            grp_cols = [c.name.lower() for c in sub.args["group"].find_all(exp.Column)]
             if grp_cols:
-                cte_unique_keys.setdefault(alias, set()).add(grp_cols)
-                if len(grp_cols) == 1:
-                    for e in sub.expressions:
-                        if isinstance(e, exp.Alias) and isinstance(e.this, exp.Column) and e.this.name.lower() == grp_cols[0]:
-                            cte_unique_keys[alias].add((e.alias.lower(),))
-        else:
-            sub_joins = sub.args.get("joins") or []
-            sub_from = sub.args.get("from_") or sub.args.get("from")
-            if not sub_joins and sub_from and isinstance(sub_from.this, exp.Table):
-                btbl = sub_from.this.name.lower()
-                if "*" in [e.sql() for e in sub.expressions]:
-                    pnames = set(schema.table_cols.get(btbl, set()))
-                    cte_cols[alias] = pnames
-                for uk in schema.unique_keys.get(btbl, set()):
-                    if set(uk).issubset(pnames):
-                        cte_unique_keys.setdefault(alias, set()).add(uk)
+                mapped = []
+                for gc in grp_cols:
+                    out_c = next((v for (_, sc), v in src_to_out.items() if sc == gc), gc if gc in pnames else None)
+                    if out_c:
+                        mapped.append(out_c)
+                if len(mapped) == len(grp_cols):
+                    all_uk.setdefault(alias, set()).add(tuple(sorted(set(mapped))))
+        elif not has_cj and rels:
+            # Key preservation across 0-join filters, 1:1 joins (`|M|==0`), and N:1 lookup joins (`|M|==1`)!
+            preserved_rels = rels if len(many_r) == 0 else (many_r if len(many_r) == 1 else [])
+            if len(preserved_rels) == 1:
+                _, orig_tn = preserved_rels[0]
+                cte_origin_tbl[alias] = cte_origin_tbl.get(orig_tn, orig_tn)
+            for pal, ptn in preserved_rels:
+                for uk in all_uk.get(ptn, set()):
+                    if all((pal, col_k) in src_to_out for col_k in uk):
+                        out_uk = tuple(sorted({src_to_out[(pal, col_k)] for col_k in uk}))
+                        all_uk.setdefault(alias, set()).add(out_uk)
+
+    with_cl = parsed.args.get("with_") or parsed.args.get("with")
+    if with_cl is not None and not with_cl.args.get("recursive"):
+        for cte in with_cl.expressions:
+            if isinstance(cte, exp.CTE):
+                _propagate_relation_keys(cte.alias_or_name.lower(), cte.this)
 
     from_cl = parsed.args.get("from_") or parsed.args.get("from")
     joins = parsed.args.get("joins") or []
@@ -349,66 +484,10 @@ def _check_relational_multiplicity_v3(
     if not vuln_aggs:
         return True, ""
 
-    all_uk = {**schema.unique_keys, **cte_unique_keys}
-    all_tcols = {**schema.table_cols, **cte_cols}
-
-    # Build relation list `[(alias, table_name)]` and collect equality join columns per alias across ALL `JOIN ... ON` clauses
-    rels: list[tuple[str, str]] = []
-    alias_eq_cols: dict[str, set[str]] = {}
-
-    def _reg_rel(node: exp.Expression) -> tuple[str, str] | None:
-        if isinstance(node, exp.Table):
-            tn = node.name.lower()
-            al = (node.alias or node.name).lower()
-            rels.append((al, tn))
-            return al, tn
-        if isinstance(node, exp.Subquery):
-            al = (node.alias or "sub").lower()
-            sub = node.this
-            if isinstance(sub, exp.Select):
-                if sub.args.get("distinct"):
-                    proj = tuple(sorted(c.alias_or_name.lower() for c in sub.expressions if c.alias_or_name))
-                    if proj:
-                        all_uk.setdefault(al, set()).add(proj)
-                elif sub.args.get("group"):
-                    gc = tuple(sorted(c.name.lower() for c in sub.args["group"].find_all(exp.Column)))
-                    if gc:
-                        all_uk.setdefault(al, set()).add(gc)
-            rels.append((al, al))
-            return al, al
-        return None
-
-    _reg_rel(from_cl.this)
-    for j in joins:
-        if j.args.get("on") is None:
-            return False, f"Unguarded CROSS JOIN with `{j.this.sql()}` causes Cartesian fanout."
-        _reg_rel(j.this)
-
+    has_cross, rels, many_rels = _analyze_select_joins(parsed)
+    if has_cross:
+        return False, "Unguarded CROSS JOIN causes Cartesian fanout."
     alias_to_tbl = dict(rels)
-    for j in joins:
-        on_expr = j.args.get("on")
-        if on_expr is None:
-            continue
-        for eq in on_expr.find_all(exp.EQ):
-            if isinstance(eq.left, exp.Column) and isinstance(eq.right, exp.Column):
-                for side in (eq.left, eq.right):
-                    tq = (side.table or "").lower()
-                    cn = side.name.lower()
-                    if tq in alias_to_tbl:
-                        alias_eq_cols.setdefault(tq, set()).add(cn)
-                    elif not tq:
-                        for al, tn in rels:
-                            if cn in all_tcols.get(tn, set()):
-                                alias_eq_cols.setdefault(al, set()).add(cn)
-
-    # Identify relations whose join columns do NOT cover any unique key of that relation (`many_rels`)
-    many_rels: list[tuple[str, str]] = []
-    for al, tn in rels:
-        eq_c = alias_eq_cols.get(al, set())
-        uks = all_uk.get(tn, set())
-        is_uniq = any(set(uk).issubset(eq_c) for uk in uks) if uks else False
-        if not is_uniq:
-            many_rels.append((al, tn))
 
     # Case 1: |M| == 0 -> all relations joined on unique keys (1:1)
     if len(many_rels) == 0:
@@ -425,17 +504,16 @@ def _check_relational_multiplicity_v3(
 
     # Case 3: |M| == 1 -> Exact grain of the single child relation `(child_al, child_tn)`!
     child_al, child_tn = many_rels[0]
+    eff_child_tn = cte_origin_tbl.get(child_tn, child_tn)
     for fn in vuln_aggs:
         if isinstance(fn, exp.Count):
-            # Safe iff the user's target entity_table IS `child_tn`!
-            if contract.entity_table and contract.entity_table != child_tn:
+            if contract.entity_table and contract.entity_table != eff_child_tn:
                 return (
                     False,
                     f"`COUNT(*)` over `{contract.entity_table}` joined with 1:N table `{child_tn}` overcounts `{contract.entity_table}`! "
                     f"Use `COUNT(DISTINCT {contract.entity_pk})` or pre-aggregate `{child_tn}` in a `WITH` CTE.",
                 )
         elif isinstance(fn, (exp.Sum, exp.Avg)):
-            # Safe iff all summed/averaged columns belong to `child_al` / `child_tn` (NOT the 1-side parent!)
             for col in fn.find_all(exp.Column):
                 tq = (col.table or "").lower()
                 cn = col.name.lower()
@@ -501,6 +579,13 @@ def verify_sql_v3(
                 return ("BLOCK_DRIFT", "outer_limit_mismatch", "Unexpected outer LIMIT on scalar aggregate.")
         if "row_number" in s_low:
             return ("CLARIFY_ABSTAIN", "indeterminate_window_slicing", "Window `ROW_NUMBER()` slicing before aggregation cannot be statically certified.")
+        for u_node in parsed.find_all(exp.Union):
+            if bool(u_node.args.get("distinct", True)):
+                l_sel = u_node.left if isinstance(u_node.left, exp.Select) else None
+                u_proj = {c.alias_or_name.lower() for c in (l_sel.expressions if l_sel else []) if c.alias_or_name}
+                epk = (contract.entity_pk or "").lower()
+                if not (epk and epk in u_proj):
+                    return ("CLARIFY_ABSTAIN", "indeterminate_union_scope", "Deduplicating `UNION` without primary key cannot be statically certified.")
 
     outer_grp = parsed.args.get("group")
     if contract.agg_kind == "SCALAR_AGG":

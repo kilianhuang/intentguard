@@ -20,6 +20,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = REPO_ROOT / "results"
 IG4_PATH = REPO_ROOT / "scripts/intent_guard_v4.py"
+IG3_PATH = REPO_ROOT / "scripts/intent_guard_v3.py"
 
 
 def exact_mcnemar_p(w: int, l: int) -> float:
@@ -37,6 +38,7 @@ def load_jsonl(p: Path) -> list[dict[str, Any]]:
 
 def main() -> None:
     ig4_sha = hashlib.sha256(IG4_PATH.read_bytes()).hexdigest()
+    ig3_sha = hashlib.sha256(IG3_PATH.read_bytes()).hexdigest()
 
     # 1. Cohort IV (`p12_cohort4_unified_subsec_ledger.jsonl`)
     c4_rows = load_jsonl(RESULTS_DIR / "p12_cohort4_unified_subsec_ledger.jsonl")
@@ -97,11 +99,11 @@ def main() -> None:
             "exact_p": round(exact_mcnemar_p(w, l), 6),
         }
 
-    # 3. Orthogonal Shared-Contract Cohort VII (`p12_cohort7_orthogonal_shared_contract_ledger.jsonl`)
-    c7_rows = load_jsonl(RESULTS_DIR / "p12_cohort7_orthogonal_shared_contract_ledger.jsonl")
-    assert len(c7_rows) == 48
-    assert all(r["checker_sha256"] == ig4_sha for r in c7_rows), "Cohort VII checker_sha256 mismatch!"
-    assert all("s0" in r.get("shared_inputs", {}) and "compiled_contract" in r.get("shared_inputs", {}) and "shared_cand_1" in r.get("shared_inputs", {}) for r in c7_rows), "Missing shared_inputs!"
+    # 3. Orthogonal Shared-Contract Cohort VII (`p12_cohort7_orthogonal_shared_contract_ledger.jsonl`: `48` gpt-4.1 + `48` gpt-4.1-mini = `96` rows!)
+    c7_all = load_jsonl(RESULTS_DIR / "p12_cohort7_orthogonal_shared_contract_ledger.jsonl")
+    assert len(c7_all) in (48, 96)
+    assert all(r["checker_sha256"] == ig4_sha for r in c7_all), "Cohort VII checker_sha256 mismatch!"
+    assert all("s0" in r.get("shared_inputs", {}) and "compiled_contract" in r.get("shared_inputs", {}) and "shared_cand_1" in r.get("shared_inputs", {}) for r in c7_all), "Missing shared_inputs!"
 
     def _c7_grp(sub: list[dict[str, Any]]) -> dict[str, Any]:
         n = len(sub)
@@ -130,22 +132,23 @@ def main() -> None:
             "mcnemar_p": round(exact_mcnemar_p(w, l), 6),
         }
 
+    c7_flag = [r for r in c7_all if r.get("model", "gpt41_flagship") == "gpt41_flagship"]
+    c7_mini = [r for r in c7_all if r.get("model") == "gpt41_mini"]
     c7_out = {
         "checker_sha256": ig4_sha,
-        "OVERALL_48": _c7_grp(c7_rows),
-        "BY_TIMEOUT_ORIGIN": {
-            orig: _c7_grp([r for r in c7_rows if r["timeout_origin"] == orig])
-            for orig in ("NATURAL_T1", "SEEDED_CORR")
+        "gpt41_flagship_48": {
+            "OVERALL_48": _c7_grp(c7_flag),
+            "BY_TIMEOUT_ORIGIN": {orig: _c7_grp([r for r in c7_flag if r["timeout_origin"] == orig]) for orig in ("NATURAL_T1", "SEEDED_CORR")},
+            "BY_FAMILY": {fam: _c7_grp([r for r in c7_flag if r["family"] == fam]) for fam in sorted({r["family"] for r in c7_flag})},
         },
-        "BY_FAMILY": {
-            fam: _c7_grp([r for r in c7_rows if r["family"] == fam])
-            for fam in sorted({r["family"] for r in c7_rows})
-        },
+        "gpt41_mini_48": _c7_grp(c7_mini) if c7_mini else {},
+        "POOLED_96": _c7_grp(c7_all),
     }
 
     canonical = {
         "frozen_checker_file": "scripts/intent_guard_v4.py",
         "frozen_checker_sha256": ig4_sha,
+        "frozen_v3_core_sha256": ig3_sha,
         "Cohort4_Unified_Subsec": c4_out,
         "Cohort6_HeldOut_Families": {"checker_sha256": ig4_sha, "methods": c6_methods},
         "Cohort7_Orthogonal_SharedContract": c7_out,
@@ -158,9 +161,10 @@ def main() -> None:
         existing = json.loads(out_p.read_text(encoding="utf-8"))
         assert existing == canonical, "Read-only recompute differs from committed canonical_p12_paper_metrics.json!"
         print(f"[OK] Read-only verified SHA-256 = {ig4_sha[:16]}... & 100% byte-match with {out_p.relative_to(REPO_ROOT)}")
-    print("  Cohort VII OVERALL_48:", c7_out["OVERALL_48"])
-    print("  Cohort VII BY_TIMEOUT_ORIGIN:", c7_out["BY_TIMEOUT_ORIGIN"])
-    print("  Cohort VII BY_FAMILY:", json.dumps(c7_out["BY_FAMILY"], indent=2))
+    print("  Cohort VI:", json.dumps(c6_methods, indent=2))
+    print("  Cohort VII Flagship 48:", json.dumps(c7_out["gpt41_flagship_48"], indent=2))
+    print("  Cohort VII Mini 48:", c7_out["gpt41_mini_48"])
+    print("  Cohort VII Pooled 96:", c7_out["POOLED_96"])
 
 
 if __name__ == "__main__":

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""IntentGuard v4: Constraint-Admissible Runtime Scope & Multiplicity Verifier.
+"""IntentGuard v4 (Bottom-Up CTE Superkey & Precision-Aware Verifier):
 
 Extends `IntentGuard v3` with:
   1. PostgreSQL `DATE + INTERVAL '1 day'` / `- INTERVAL '1 second'` temporal expression normalization
-     (preventing false blocks on idiomatic interval-arithmetic end-of-day bounds).
+     across `DATE`, `TIMESTAMP(0)`, and microsecond `TIMESTAMP(6)`, plus bottom-up CTE/subquery superkey
+     propagation across `SELECT DISTINCT`, `GROUP BY`, `1:1` / `N:1` lookup joins, and `USING` clauses.
   2. Unauthorized `SUM(DISTINCT col)` / `AVG(DISTINCT col)` detection (preventing silent value-level
      deduplication when agents flatten 1:N joins and try to hide fanout via `SUM(DISTINCT subtotal)`!).
   3. Explicit epistemic status codes (`ADMISSIBLE_EXEC` / `BLOCK_DRIFT` / `CLARIFY_ABSTAIN`),

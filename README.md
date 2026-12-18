@@ -7,7 +7,7 @@ This repository contains the frozen checker, per-query JSONL ledgers, and zero-A
 
 The single frozen symbolic checker evaluated across Cohorts IV, VI, and VII is `scripts/intent_guard_v4.py`:
 
-- **Exact SHA-256 (`scripts/intent_guard_v4.py`)**: `c51277939e03c2f4fb7b9ec8656d54569aab8933d81032a8d2d02ef1cd5c05ff`
+- **Exact SHA-256 (`scripts/intent_guard_v4.py`)**: `f5c4c64eea082d2aabe4ca6b1f3a7b6128422cf8687f021c7800eb7c8cbac49f` (`scripts/intent_guard_v3.py`: `6dc2cfc5d8814bdf852c115ddc031fe776634b8364922859cdc69c2c9ded1133`)
 
 Run a single standard-library command to verify this exact SHA-256 against every committed JSONL record and deterministically recompute all Cohort IV, Cohort VI (including the `12` natural Turn-1 timeouts in `F4–F5` vs. `18` seeded correlated timeouts in `F1–F3`), and Orthogonal Shared-Contract Cohort VII tables:
 

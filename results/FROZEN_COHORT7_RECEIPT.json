@@ -1,6 +1,6 @@
 {
   "cohort": "Cohort_VII_Orthogonal_Shared_Contract",
-  "checker_sha256": "c51277939e03c2f4fb7b9ec8656d54569aab8933d81032a8d2d02ef1cd5c05ff",
+  "checker_sha256": "f5c4c64eea082d2aabe4ca6b1f3a7b6128422cf8687f021c7800eb7c8cbac49f",
   "t_srv_ms": 320,
   "cap": 2,
   "w_max_sec": 15.0,
