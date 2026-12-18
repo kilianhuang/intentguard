@@ -154,7 +154,7 @@ def main() -> None:
     try:
         out_p.write_text(json.dumps(canonical, indent=2) + "\n", encoding="utf-8")
         print(f"[OK] Verified SHA-256 = {ig4_sha[:16]}... & recomputed Cohort IV/VI/VII -> {out_p.relative_to(REPO_ROOT)}")
-    except PermissionError:
+    except OSError:
         existing = json.loads(out_p.read_text(encoding="utf-8"))
         assert existing == canonical, "Read-only recompute differs from committed canonical_p12_paper_metrics.json!"
         print(f"[OK] Read-only verified SHA-256 = {ig4_sha[:16]}... & 100% byte-match with {out_p.relative_to(REPO_ROOT)}")
